@@ -228,8 +228,8 @@ def summary(cases):
                         'sound_nonempty_cases':sum(bool(r['rule']) and all(not h['false_accept'] for h in r['held']) for r in records),
                         'false_accept_cases':sum(any(h['false_accept'] for h in r['held']) for r in records),
                         'positive':sum(h['positive'] for h in held),'accepted_positive':sum(h['accepted_positive'] for h in held),
-                        'false_accept':sum(h['false_accept'] for h in held),'total_clauses':sum(r['clauses'] for r in records),
-                        'total_literals':sum(r['literals'] for r in records)}
+                        'false_accept':sum(h['false_accept'] for h in held),
+                        'total_clauses':sum(r['clauses'] for r in records),'total_literals':sum(r['literals'] for r in records)}
     return output
 
 

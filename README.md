@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.4.0**
+**Structural mathematical discovery — v0.5.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -15,10 +15,12 @@ python research/m00_pilot.py
 mkdir -p reports
 python -m aletheia.structural > reports/m02.json
 python -m aletheia.repair > reports/m03.json
+python -m aletheia.factor > reports/m04.json
 python -m aletheia record research/journal.json research/M00.json
 python -m aletheia record research/journal.json research/M01.json
 python -m aletheia record research/journal.json research/M02.json
 python -m aletheia record research/journal.json research/M03.json
+python -m aletheia record research/journal.json research/M04.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -63,15 +65,20 @@ Mean coverage over three seeds, out of 128; fixed syntax bound 9 and per-search 
 
 A finite-mask synthesis engine enumerates minimal sufficient conjunctions in a fixed predicate grammar, with nonvacuity and a conclusion-only exclusion gate for conditional statements. It compares unconditional, single-atom, greedy, exact and disjunctive repair on disjoint finite models. DNF recovers 18765/18933 valid held-out lattice assignments with zero false accepts, but misses 168 positives in a product lattice; in modular rings, exact and disjunctive repair each accept 28 counterexamples to a square-equality implication. These failures motivate factor-aware and proof-oriented discovery rather than unrestricted empirical guard selection. See [plan](research/M03-plan.md) and [results and proofs](research/M03.md).
 
+## M04: certified finite decomposition
+
+Generic operation-table congruence discovery recovers direct factors, with independently checked joint projection isomorphisms. In eight lattice models the frozen M03 rules recover 76185/78657 positives globally and 78657/78657 after factor-local lifting, with zero false accepts. In nine modular rings the naive local sign disjunction accepts 72 counterexamples; shared-witness intersection is exact on all 412 square-equal pairs. All 17 factor-size multisets match the known-coordinate oracle. The engine uses complete small finite operation tables; it is not a scalable integer factorization algorithm or a formal proof checker. See [plan](research/M04-plan.md) and [results and proofs](research/M04.md).
+
 ## Scope and roadmap
 
 - M00: [probabilistic coverage](research/M00.md), written proofs and exact finite validation.
 - M01: implemented bounded concept induction and controlled benchmark.
 - M02: cumulative library induction, stronger prior-library baselines, cross-algebra transfer and scoped identity audit.
 - M03: counterexample-driven bounded hypothesis repair, cross-model tests, and product-composition obstruction.
-- M04 (next): factor-aware representations, model-level hypotheses, anti-unification and shared proof DAGs. Context-conditioned activation remains open.
-- M05: pinned Lean integration with actual checker evidence and axiom auditing.
-- M06: model-guided proposal adapters and genuine open research.
+- M04: opaque finite factor discovery, checked product isomorphisms, model-level reducedness and compositional witness consistency.
+- M05 (next): anti-unification, proof factorization, reusable lemma schemas and checked proof DAGs. Context-conditioned activation remains open.
+- M06: pinned Lean integration with actual checker evidence and axiom auditing.
+- M07: model-guided proposal adapters and genuine open research.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
 

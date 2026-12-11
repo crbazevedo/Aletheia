@@ -11,12 +11,14 @@ python -m unittest discover -s tests -v
 python -m aletheia benchmark --seed 0 --out reports/m01-seed0.json
 python -m aletheia benchmark --seed 1 --out reports/m01-seed1.json
 python -m aletheia benchmark --seed 2 --out reports/m01-seed2.json
+python research/m00_pilot.py
+python -m aletheia record research/journal.json research/M00.json
 python -m aletheia record research/journal.json research/M01.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
 
-Record M01 only once in a given journal. The journal is single-writer, locally hash-chained and atomically replaced. It detects accidental corruption and rejects duplicate node IDs, dangling hyperedges and claims of formal certification. It is not a security boundary or proof checker. Evidence fields are references, not validated certificates.
+Each immutable round in research/ is recorded only once per journal, in order. Git tracks the source round records; the derived journal is local. The journal is single-writer, locally hash-chained and atomically replaced. It detects accidental corruption and rejects duplicate node IDs, dangling hyperedges and claims of formal certification. It is not a security boundary or proof checker. Evidence fields are references, not validated certificates.
 
 ## Architecture
 
@@ -43,7 +45,7 @@ The matched comparison relaxes direct syntax bound to 64 and matches the selecte
 
 ## Scope and roadmap
 
-- M00: prior illustrative probability-coverage pilot.
+- M00: [probabilistic coverage](research/M00.md), written proofs and exact finite validation.
 - M01: implemented bounded concept induction and controlled benchmark.
 - M02: multi-round library induction, amortized search and strong prior-library baselines; move to a distinct held-out algebra/domain.
 - M03: typed multi-sorted ASTs, anti-unification, equivalences and persistent proof DAGs.

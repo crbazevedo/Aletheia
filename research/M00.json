@@ -1,0 +1,21 @@
+{
+  "question": "Which common structure captures expected hypervolume, marginal contributions and preservation of alternatives?",
+  "theory": "Classical probability, finite candidate sets, measurable events on a common probability space.",
+  "baseline": "Retrospective illustrative synthesis; no measured comparison against existing theory.",
+  "next_question": "Generalize the conditional covariance obstruction to continuous multiobjective coverage with partial feedback; compare adaptive submodularity literature.",
+  "nodes": [
+    {"id":"M00.D1","kind":"definition","status":"known_result","statement":"Weighted probabilistic coverage F(S)=P(union of E_i for i in S).","evidence":["Standard coverage functions; proofs in research/M00.md"]},
+    {"id":"M00.T1","kind":"theorem","status":"proof_written","statement":"Coverage is monotone submodular; marginal gain is the probability of E_i outside the previously covered union.","evidence":["research/M00.md","research/m00_pilot.py"]},
+    {"id":"M00.T2","kind":"theorem","status":"proof_written","statement":"For random X_i in the unit cube and independent uniform aspiration A, expected hypervolume with origin reference is coverage probability of {A <= X_i} componentwise.","evidence":["research/M00.md","research/m00_pilot.py"]},
+    {"id":"M00.T3","kind":"theorem","status":"proof_written","statement":"For bounded nonnegative utility and independent uniform threshold, coverage probability equals expected maximum utility divided by the bound.","evidence":["research/M00.md"]},
+    {"id":"M00.X1","kind":"conjecture","status":"refuted","statement":"Static coverage implies adaptive submodularity.","evidence":["Two equiprobable worlds (1,0) and (0,1): marginal success rises from 1/2 to 1 after the other item fails.","research/m00_pilot.py"]},
+    {"id":"M00.T4","kind":"theorem","status":"proof_written","statement":"For single-target binary coverage with observed success indicators, adaptive submodularity holds iff pairwise success-indicator conditional covariances are nonnegative after every feasible all-failure history for each pair whose next failure is possible.","evidence":["research/M00.md","research/m00_pilot.py"]}
+  ],
+  "edges":[
+    {"premises":["M00.D1"],"conclusion":"M00.T1","assumptions":["Fixed events, common probability space"],"status":"proof_written","evidence":["research/M00.md"]},
+    {"premises":["M00.D1"],"conclusion":"M00.T2","assumptions":["Independent uniform aspiration, unit cube, origin reference"],"status":"proof_written","evidence":["research/M00.md"]},
+    {"premises":["M00.D1"],"conclusion":"M00.T3","assumptions":["Uniform independent threshold, bounded nonnegative utility"],"status":"proof_written","evidence":["research/M00.md"]}
+  ],
+  "decisions":[{"candidate":"Probabilistic coverage","decision":"promote as known structure"},{"candidate":"Independence approximation","decision":"reject as general model"},{"candidate":"Automatic adaptive diminishing returns","decision":"reject"}],
+  "limitations":["Known coverage structure; novelty of covariance characterization not established.","Written proof, no Lean certification.","Finite exact tests are not a blind discovery benchmark."]
+}

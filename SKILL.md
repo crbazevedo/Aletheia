@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.3.0
+version: 0.4.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -23,6 +23,10 @@ Use separate proposer, prover, adversary, experimentalist, formalist and synthes
 ## Structural transfer gate
 
 Separate a definition (syntax, arity, dependencies), its interpretation in a model, an identity (statement and explicit theory or domain), and its evidence. Never treat finite-model semantic collisions as universal identities. A transfer benchmark must freeze the library before evaluation; record both held-out success and failure. Test a null library, a fixed expert library, and the learned library; distinguish fixed syntax bounds, equal inference work, total learning plus inference work, and actual amortized work. On failure record a countermodel and seek a sufficient hypothesis; do not promote the repaired identity until its new scope is checked. Do not infer causal mechanisms from coverage alone.
+
+## Counterexample repair gate
+
+Given P => Q, distinguish positive active instances P and Q from negative active instances P and not Q. Fix the hypothesis grammar before inspecting held-out models. Search sufficient guards as hitting sets of predicates false on counterexamples; require a positive witness and, for conditional statements, exclude guards that imply the conclusion alone in source models. Retain minimal guards and compare with abstaining unconditional, single-predicate and greedy baselines. Record false accepts separately from missed positives, rule complexity, and domain scope. A larger DNF can overfit. Explicitly distinguish source sufficiency, held-out tests and proof. A condition exact on all tested factors may be incomplete on their product: a global shared disjunct is not the same as factor-specific disjuncts. Consider model-level properties, decompositions and proof transfer before declaring a general law. See research/M03.md.
 
 ## State
 

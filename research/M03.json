@@ -1,0 +1,130 @@
+{
+  "question": "Can counterexamples induce nonvacuous sufficient hypotheses that transfer to held-out models?",
+  "theory": "Finite De Morgan chains and their product, and finite commutative rings Z/nZ; fixed domain predicate vocabularies.",
+  "baseline": "Abstaining unconditional law, single predicate, greedy conjunction; exact bounded conjunction and DNF union of source-minimal admissible clauses. Frozen evaluation as in M03-plan.md.",
+  "next_question": "M04: factor-aware structural representation, anti-unification and premise/proof factorization; discover reusable model-level hypotheses and verify transfer by proofs.",
+  "nodes": [
+    {
+      "id": "M03.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "On a finite source pool a conjunction is sufficient iff it hits every set of atoms false on a counterexample; bounded enumeration with admissibility and minimal-subset pruning finds all inclusion-minimal admissible sufficient conjunctions in the fixed positive-literal vocabulary.",
+      "evidence": [
+        "research/M03.md",
+        "tests/test_repair.py naive enumeration check"
+      ]
+    },
+    {
+      "id": "M03.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Lattice held-out accepted positives/18933: unconditional 12599, single and greedy 16119, exact 16431, DNF 18765. All zero false accepts. DNF misses 168 positives in product only.",
+      "evidence": [
+        "reports/m03.json (reproducible SHA256 ada92d3ead6ee95d3b51068ac4c5fe7862d99b52a51447c770bd13d50707579a)",
+        "research/M03.md"
+      ]
+    },
+    {
+      "id": "M03.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Ring held-out accepted positives/2947: unconditional 1345, single and greedy 2268, exact 2280, DNF 2399. Exact and DNF each have 28 false accepts on square equality; other methods zero.",
+      "evidence": [
+        "reports/m03.json",
+        "research/M03.md"
+      ]
+    },
+    {
+      "id": "M03.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "In a lattice with order-reversing involution, x<=y and x<=not y imply x meet not x = x meet y meet not y.",
+      "evidence": [
+        "research/M03.md"
+      ]
+    },
+    {
+      "id": "M03.T3",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For relations and clauses interpreted componentwise, a global disjunction of conjunctive guards on a product accepts a subset of the product of the corresponding local disjunctions; inclusion can be strict when factors need different clauses.",
+      "evidence": [
+        "research/M03.md; distributivity of product over indexed unions with independent indices"
+      ]
+    },
+    {
+      "id": "M03.X1",
+      "kind": "counterexample",
+      "status": "finite_tested",
+      "statement": "The learned DNF is incomplete on K3 x K4 for x meet not x = y meet not y at x=(0,1), y=(0,2).",
+      "evidence": [
+        "reports/m03.json",
+        "research/M03.md"
+      ]
+    },
+    {
+      "id": "M03.X2",
+      "kind": "counterexample",
+      "status": "finite_tested",
+      "statement": "Guard nonunit(a) and a,b nonzero is insufficient for square equality implying equality or opposition: a=2,b=4 modulo 12.",
+      "evidence": [
+        "reports/m03.json",
+        "research/M03.md"
+      ]
+    },
+    {
+      "id": "M03.T4",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "In a commutative ring with identity, a^2=b^2 and (unit(a-b) or unit(a+b)) imply a=b or a=-b.",
+      "evidence": [
+        "research/M03.md; factorization and multiplication by inverse"
+      ]
+    },
+    {
+      "id": "M03.H1",
+      "kind": "conjecture",
+      "status": "hypothesis",
+      "statement": "Factor-aware and model-level hypotheses, coupled to shared proof mechanisms, can increase transfer and reduce accidental finite classifications."
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M03.E1",
+        "M03.E2",
+        "M03.T3"
+      ],
+      "conclusion": "M03.H1",
+      "assumptions": [
+        "Empirical motivation only; no general guarantee"
+      ],
+      "status": "hypothesis"
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Exact conjunction repair",
+      "decision": "retain as candidate generation",
+      "reason": "Eight related lattice cases improve coverage without new false accepts."
+    },
+    {
+      "candidate": "Union of all minimal clauses",
+      "decision": "retain only as finite lattice classification; repair for transfer",
+      "reason": "28 held-out arithmetic false accepts; complex DNF and product incompleteness."
+    },
+    {
+      "candidate": "Model-level and factor-aware reasoning",
+      "decision": "prioritize",
+      "reason": "Product/union obstruction and square-zero abstention reveal limitations of pointwise language."
+    }
+  ],
+  "limitations": [
+    "Predefined predicate grammars include expert unit and Boolean-element predicates.",
+    "Finite-model test, not formal proof of transferred rules.",
+    "Correlated lattice cases; related product models.",
+    "Holdout results used to motivate post-hoc proofs, not independent validation of repaired algorithm.",
+    "No Lean certification.",
+    "18 local tests passed after recovering the unchanged journal module from M02."
+  ]
+}

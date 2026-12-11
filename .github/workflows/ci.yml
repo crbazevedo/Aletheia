@@ -20,9 +20,12 @@ jobs:
             python -m aletheia benchmark --seed "$seed" --out "reports/m01-seed$seed.json"
           done
           python -m aletheia.structural > reports/m02.json
+          python -m aletheia.repair > reports/m03.json
+          echo 'ada92d3ead6ee95d3b51068ac4c5fe7862d99b52a51447c770bd13d50707579a  reports/m03.json' | sha256sum -c -
           python -m aletheia record research/journal.json research/M00.json
           python -m aletheia record research/journal.json research/M01.json
           python -m aletheia record research/journal.json research/M02.json
+          python -m aletheia record research/journal.json research/M03.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

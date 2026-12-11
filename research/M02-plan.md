@@ -1,0 +1,13 @@
+# M02 — Pre-execution plan
+
+Question: can a cumulative term library learned in the two-element Boolean algebra improve synthesis on unseen targets and transfer to a non-Boolean algebra, without treating finite semantic equality as a universal identity?
+
+Hypotheses: H0 direct search suffices; H1 two successive learned abstractions improve bounded coverage or paid syntax compression; H2 their definitions transfer to a three-element De Morgan chain but some Boolean identities do not.
+
+Benchmark 1: seeds 0,1,2; three-variable 256 Boolean truth tables, shuffled into two disjoint 64-target training batches and 128 holdout targets. In each round mine normalized subtrees of size 3–7 and arity 1–2 from solutions of the current batch only, with support >=2; retain up to 8 candidates. Select on batch coverage then incremental paid compression, including null. Allow previously learned definitions in new bodies. Two rounds maximum. Search bound 9, cap 30000 primitive vector operations per search.
+
+Benchmark 2: freeze each learned library and evaluate on the three-element chain {0,1,2}, meet=min and negation=2-x, on 3 variables. Targets: 128 distinct functions sampled with the corresponding seed from the fixed public family of disjunctions of 1–3 conjunctions of 1–2 distinct literals; deduplicate extensionally. No chain target participates in learning. Additionally enumerate bounded Boolean term equalities (two variables, bound 7) and audit all against the chain, recording counterexample assignments.
+
+Baselines: direct NOT/AND; fixed expert OR, implication, NOR, NAND, XOR and XNOR library (no tuning to targets). Fixed-bound comparison at 9 nodes and 30000 primitive vector operations; additional direct and expert searches at bound 64 with cap equal to training search work plus 30000 for each seed. Report training work, inference work, coverage, common-target syntax compression charging library definitions once, and transfer failures. Costs count primitive vector applications plus variable initialization, not wall time, proposal generation, target generation or validation. No blinding or independent theorem-family novelty claimed.
+
+Decision: retain cumulative induction if fixed-bound coverage or paid compression improves over direct in a majority of seeds in both domains; do not claim superiority to expert library or compute efficiency unless supported by those comparisons. Require exact checking of every returned witness and reject any cross-algebra identity with a counterexample. Report negative findings and scope. This plan is committed before executing the new benchmark.

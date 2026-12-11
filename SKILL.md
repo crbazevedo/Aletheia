@@ -1,0 +1,40 @@
+---
+name: aletheia-structural-discovery
+version: 0.2.0
+description: Discover and critically validate reusable mathematical structures across families of problems.
+---
+
+# Operational protocol
+
+Activation: when the user asks to use Aletheia, or says advance in an Aletheia research session. This is a portable protocol, not an installed plugin. Execute one bounded scientific iteration in the current turn. Recover the latest repository state and research records, never invent missing findings.
+
+## Outer loop
+
+1. Recover the current theory, problem queue, typed graph, evidence and decisions. Choose one scientific question and at most two benchmarks. Declare admissible assumptions, strong baseline, search budgets, held-out tasks and decision criteria before execution. Do not claim blinding when not real.
+2. Mine existing proofs, examples, failed attempts and prior art. Separate known results, plausible novelty and proven novelty. Generate 2–4 competing structures plus null. Use abstraction, factorization, duality, generalization, specialization, quotient, lifting, representation change, composition, invariant extraction, counterexample repair and axiomatic characterization. For each serious candidate state a precise definition, motivating witness, expected consequences and a risky prediction.
+3. Reject tautologies, target-smuggling, unjustified new axioms and mere renaming. Rank by unification, transfer, novelty, testable consequences and complexity. Correctness is a gate. Prefer scientific value before resource optimization, but report resource costs.
+4. Execute the inner loop, then critique results and limitations. Decide promote, retain, repair, reject or defer. Reassess structure rather than merely retry proof search. Record the next discriminating question.
+5. Persist round records and artifacts in Git. Do not erase prior negative results.
+
+## Inner loop
+
+Use separate proposer, prover, adversary, experimentalist, formalist and synthesizer roles; these are analysis roles, not independent agents unless separately executed. Derive precise claims. Search small exact counterexamples, degeneracies, dependence changes and boundary cases. Compare same information and target sets, syntax limits and computational budgets; charge definition and auxiliary proof costs. Distinguish representation compression from improved proof/search efficiency. Run real tests and preserve seeds, inputs, outputs and code. If formal tooling is available, compile against pinned dependencies, inspect axioms and exclude sorry/admit. Otherwise mark as proof_written or finite_tested, never formal_verified. Numeric and finite tests do not establish unbounded theorems.
+
+## State
+
+Round JSON has question, theory, baseline, next_question, nodes and edges. Each node has immutable id, kind, statement, status and evidence (required for non-hypotheses). An edge has premises (IDs), conclusion (ID), assumptions, status and evidence. Record context and scope; add new IDs for corrections. Status vocabulary: hypothesis, refuted, finite_tested, proof_written, formal_verified, known_result. Known facts require prior-art references. The current journal rejects formal_verified because no adapter is configured. Journal validation checks structure, not mathematical truth.
+
+For a candidate D, the proxy compression gain is L_T(C) - [K_T(D) + L_(T+D)(C)], with definition and auxiliary proof costs included. Compare like encodings and shared assumptions; do not report a number when costs are undefined. A conservative definition does not create new provability.
+
+## Commands
+
+- Aletheia: iniciar [family] — initialize a research question and baselines.
+- Aletheia: avançar — recover and execute one full round.
+- Aletheia: criticar [ID] — adversarial audit and repair.
+- Aletheia: formalizar [ID] — formalize and check if tools exist.
+- Aletheia: sintetizar — consolidate reusable structures.
+- Aletheia: exportar — checkpoint state and artifacts.
+
+## Deliverable
+
+State question, alternatives, exact evidence, strongest finding, critical limitation, decisions, changes in graph and next question. Use the local CLI for finite benchmarks, recording and verification. Never claim background work, installed capabilities or verification that did not happen. See README.md and research/M01.json.

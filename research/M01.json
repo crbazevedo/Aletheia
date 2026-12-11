@@ -1,0 +1,72 @@
+{
+  "question": "Can an induced operator compress and extend bounded Boolean expression synthesis on held-out truth tables?",
+  "theory": "Finite Boolean algebra on three variables; AND and NOT; exact extensional truth tables.",
+  "baseline": "Same grammar without induced macro, size <= 9, per-search budget 100000; additional relaxed-size direct grammar matched to selected evaluation count.",
+  "next_question": "M02: learn a reusable library over multiple rounds and measure amortized costs; compare known primitive libraries and transfer to a different algebra.",
+  "nodes": [
+    {
+      "id": "M01.D1",
+      "kind": "operator",
+      "status": "known_result",
+      "statement": "Implication: not(and(x,not(y))); NOR: and(not(x),not(y)).",
+      "evidence": [
+        "Classical Boolean algebra; truth-table check in aletheia/engine.py"
+      ]
+    },
+    {
+      "id": "M01.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Fixed-size holdout coverage 44/76, 48/80, 42/74; net node savings 65,63,29 including definition cost.",
+      "evidence": [
+        "python -m aletheia benchmark --seed 0/1/2 --out reports/m01-seedN.json",
+        "report SHA256: c1707a476356ef2f486bcd70041c9c73bd79b3f6ee5fe51408e0236f12b1788f; e58a5b777f6e7b6f50880e214828069246023d0af0e60ab08f93eac58e56cdbf; 2042e177e29cfb0b701b7f3cbec6cdcf816d72917e36a454319de81a3b3ec19b"
+      ]
+    },
+    {
+      "id": "M01.X1",
+      "kind": "counterexample",
+      "status": "finite_tested",
+      "statement": "Matching actual candidate evaluations and relaxing direct syntax limit gives direct/augmented 91/76, 93/80, 70/74: no general compute advantage.",
+      "evidence": [
+        "Same three benchmark executions; see README.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M01.D1"
+      ],
+      "conclusion": "M01.E1",
+      "assumptions": [
+        "3 inputs",
+        "bounded search",
+        "seeded disjoint target split"
+      ],
+      "status": "finite_tested",
+      "evidence": [
+        "Benchmark reports and hashes"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Learn one normalized subtree macro",
+      "decision": "retain",
+      "reason": "Positive fixed-size transfer but additional search overhead."
+    },
+    {
+      "candidate": "General compute advantage",
+      "decision": "reject for this pilot",
+      "reason": "Two of three matched comparisons favor the direct baseline."
+    }
+  ],
+  "limitations": [
+    "Known concepts only; no novelty claimed.",
+    "Truth tables from same domain, not independent theorem families.",
+    "Selection cost not included in evaluation-matched comparison.",
+    "No Lean adapter or external model execution.",
+    "Local execution: six unit tests passed."
+  ]
+}

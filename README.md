@@ -1,3 +1,57 @@
 # Aletheia
 
-Structural mathematical discovery. A reproducible research protocol and bounded concept-induction engine.
+**Structural mathematical discovery — v0.2.0**
+
+Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite Boolean-algebra pilot, not a general theorem prover.
+
+## Quick start (Python 3.10+; standard library only)
+
+```sh
+python -m unittest discover -s tests -v
+python -m aletheia benchmark --seed 0 --out reports/m01-seed0.json
+python -m aletheia benchmark --seed 1 --out reports/m01-seed1.json
+python -m aletheia benchmark --seed 2 --out reports/m01-seed2.json
+python -m aletheia record research/journal.json research/M01.json
+python -m aletheia verify research/journal.json
+python -m aletheia show research/journal.json
+```
+
+Record M01 only once in a given journal. The journal is single-writer, locally hash-chained and atomically replaced. It detects accidental corruption and rejects duplicate node IDs, dangling hyperedges and claims of formal certification. It is not a security boundary or proof checker. Evidence fields are references, not validated certificates.
+
+## Architecture
+
+1. Recover a typed scientific state and predeclare the problem family, theory, budget and baseline.
+2. Generate candidate definitions and a null alternative. In the pilot, mine alpha-normalized subtrees of training solutions.
+3. Search with the fixed base grammar and augmented grammar; verify truth-table semantics exhaustively.
+4. Select on training tasks only, with coverage gain then paid syntax compression. Evaluate on disjoint holdout targets.
+5. Critique computational costs, confounding factors and counterexamples. Record candidates, negative findings, evidence and next question.
+6. Repeat in the outer loop; preserve prior claims with immutable IDs.
+
+See [SKILL.md](SKILL.md) for the complete operational protocol. [AGENTS.md](AGENTS.md) describes use in coding agents and ChatGPT.
+
+## M01: initial controlled experiment
+
+The 256 Boolean functions of three inputs are split into 128 training and 128 held-out truth tables for each seed. Base grammar NOT/AND, cost bound 9 AST nodes, candidate limit 12, evaluation cap 100,000 per search. Candidate definition cost is charged in compression. No holdout target contributes to candidate generation or ranking. All synthesis uses exact semantics. These are transparent splits of the same finite domain, not independent scientific problems or a blinded evaluation.
+
+| Seed | Selected abstraction | Fixed-size direct / augmented | Evaluation-matched direct / augmented | Net nodes saved on common fixed-size holdout |
+|---|---|---:|---:|---:|
+| 0 | implication | 44 / 76 | 91 / 76 | 65 |
+| 1 | implication | 48 / 80 | 93 / 80 | 63 |
+| 2 | NOR | 42 / 74 | 70 / 74 | 29 |
+
+The matched comparison relaxes direct syntax bound to 64 and matches the selected search's candidate-evaluation count; it does not charge the augmented method's extra selection work. Candidate evaluations are not identical wall-clock costs. Selection required 19,801, 19,801 and 20,832 evaluations respectively. **The pilot rediscovers known operators and demonstrates representational compression, but does not establish better compute efficiency.** See research/M01.json for the research decision and reproduction hashes.
+
+## Scope and roadmap
+
+- M00: prior illustrative probability-coverage pilot.
+- M01: implemented bounded concept induction and controlled benchmark.
+- M02: multi-round library induction, amortized search and strong prior-library baselines; move to a distinct held-out algebra/domain.
+- M03: typed multi-sorted ASTs, anti-unification, equivalences and persistent proof DAGs.
+- M04: pinned Lean integration with actual checker evidence and axiom auditing.
+- M05: model-guided proposal adapters and genuine open research.
+
+No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
+
+## Related work
+
+Colton, Bundy & Walsh (1999), Automatic Concept Formation in Pure Mathematics; Ellis et al. (2021), DreamCoder (doi:10.1145/3453483.3454080); Johansson & Smallbone (2021), Conjectures, Tests and Proofs (arXiv:2109.03721). Aletheia's overall scientific novelty is not yet established.

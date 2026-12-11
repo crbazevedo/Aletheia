@@ -1,0 +1,172 @@
+{
+  "question": "Can opaque finite-algebra factor discovery and witness-aware transport repair M03's product-composition obstruction?",
+  "theory": "Finite algebras of arity <=2 with full operation tables, congruence quotients, direct products, term equalities; finite De Morgan chains/products and modular commutative rings.",
+  "baseline": "Global frozen M03 DNF vs discovered factor-local DNF vs known-coordinate oracle; naive local disjunction vs shared-witness intersection vs direct global truth and CRT oracle.",
+  "next_question": "M05: anti-unification and proof factorization; induce reusable lemma schemas with explicit variable substitution and checked proof DAGs, building on M04 transport.",
+  "nodes": [
+    {
+      "id": "M04.D1",
+      "kind": "structure",
+      "status": "known_result",
+      "statement": "Finite direct-product decomposition via congruence quotients with bijective joint projection; recursively compose projection maps.",
+      "evidence": [
+        "Standard universal algebra; construction and written proof in research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Stability of an equivalence under all basic unary translations implies congruence; principal pair closure is least and join closure of all principals enumerates all finite congruences absent cap.",
+      "evidence": [
+        "research/M04.md",
+        "tests/test_factor.py independent partition enumerator"
+      ]
+    },
+    {
+      "id": "M04.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For a finite direct product and a disjunction of conjunctions of term equalities, the global formula holds iff the intersection of locally satisfying clause-index sets is nonempty.",
+      "evidence": [
+        "research/M04.md; structural induction on terms and injective joint projection"
+      ]
+    },
+    {
+      "id": "M04.T3",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "If a target equality is implied locally by a disjunction of guards in each factor, factor-specific guard choices imply the global equality; exact local classification implies exact product classification.",
+      "evidence": [
+        "research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.T4",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "A commutative ring is reduced iff it has no nonzero square-zero elements; a direct product of commutative rings is reduced iff all factors are reduced.",
+      "evidence": [
+        "research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All 17 expected factor-size multisets recovered (10 nontrivial, 7 single factors); all 43 recursive congruence enumerations complete; 2211 pair closures, 14907 final certificate operation checks.",
+      "evidence": [
+        "reports/m04.json; reproducible SHA256 f10231a0d1cfb62a809c48a8c5583c77dbe2f4cb15f31731cb586f2cf5609ddb",
+        "aletheia/factor.py"
+      ]
+    },
+    {
+      "id": "M04.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Frozen M03 lattice rules accept 76185/78657 positives globally and 78657/78657 after discovered factor-local lifting. Zero false accepts; exact oracle agreement. 2472 recovered positives (168 regression, 2304 on other models).",
+      "evidence": [
+        "reports/m04.json",
+        "research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "On 412 square-equal ring pairs, 274 satisfy global sign disjunction. Naive factor-local OR falsely accepts 72; shared sign intersection recovers exactly the 274. All reducedness classifications agree.",
+      "evidence": [
+        "reports/m04.json",
+        "research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.X1",
+      "kind": "counterexample",
+      "status": "finite_tested",
+      "statement": "Modulo 12, 7 and 11 have equal squares and a local sign in every CRT factor but no common sign: opposite modulo 3, equal modulo 4.",
+      "evidence": [
+        "reports/m04.json",
+        "research/M04.md"
+      ]
+    },
+    {
+      "id": "M04.H1",
+      "kind": "conjecture",
+      "status": "hypothesis",
+      "statement": "Anti-unification of proof mechanisms with explicit substitutions and certified dependencies will enable reuse across the structurally related problems identified by factorization."
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M04.D1"
+      ],
+      "conclusion": "M04.T2",
+      "assumptions": [
+        "Same signature; joint quotient map is an isomorphism; finite disjunctions of conjunctions of term equalities"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M04.md"
+      ]
+    },
+    {
+      "premises": [
+        "M04.D1"
+      ],
+      "conclusion": "M04.T3",
+      "assumptions": [
+        "Target is a term equality; local sufficiency of guard disjunction in each factor"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M04.md"
+      ]
+    },
+    {
+      "premises": [
+        "M03.T3",
+        "M04.T2",
+        "M04.T3",
+        "M04.E2",
+        "M04.E3"
+      ],
+      "conclusion": "M04.H1",
+      "assumptions": [
+        "Empirical motivation, not a proof"
+      ],
+      "status": "hypothesis"
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Opaque finite factor discovery with independent isomorphism certificates",
+      "decision": "retain",
+      "reason": "All expected sizes and oracle predictions match; all certificates pass."
+    },
+    {
+      "candidate": "Factor-local guard lifting for equality targets",
+      "decision": "retain under local validity",
+      "reason": "2472 positives recovered without new false accepts."
+    },
+    {
+      "candidate": "Naive local OR for global disjunctive conclusion",
+      "decision": "reject",
+      "reason": "72 counterexamples; shared witness intersection gives exact global truth."
+    },
+    {
+      "candidate": "Shared symbolic proof DAGs and anti-unification",
+      "decision": "defer to M05",
+      "reason": "M04 isolated decomposition and composition; no proof-schema induction implemented yet."
+    }
+  ],
+  "limitations": [
+    "Constructed small finite models and fully available operation tables, one main relabeling seed; additional seeds in unit tests.",
+    "Congruence search cap 512 per recursive subproblem; no scalable or infinite-algebra claim.",
+    "The verifier checks explicit isomorphisms, not search completeness or indecomposability logs.",
+    "Frozen predicates and ring target formulas are manually supplied; no new mathematical theorem claimed.",
+    "No Lean certification; written proofs and finite certificates only.",
+    "24 local tests pass; deterministic report hash matches two executions."
+  ]
+}

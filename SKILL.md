@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.4.0
+version: 0.5.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -27,6 +27,10 @@ Separate a definition (syntax, arity, dependencies), its interpretation in a mod
 ## Counterexample repair gate
 
 Given P => Q, distinguish positive active instances P and Q from negative active instances P and not Q. Fix the hypothesis grammar before inspecting held-out models. Search sufficient guards as hitting sets of predicates false on counterexamples; require a positive witness and, for conditional statements, exclude guards that imply the conclusion alone in source models. Retain minimal guards and compare with abstaining unconditional, single-predicate and greedy baselines. Record false accepts separately from missed positives, rule complexity, and domain scope. A larger DNF can overfit. Explicitly distinguish source sufficiency, held-out tests and proof. A condition exact on all tested factors may be incomplete on their product: a global shared disjunct is not the same as factor-specific disjuncts. Consider model-level properties, decompositions and proof transfer before declaring a general law. See research/M03.md.
+
+## Factorization and compositional inference gate
+
+When transfer fails, consider quotient maps, direct products and alternative representations. Discover candidates independently of the target law and verify the certificate separately: signatures, joint bijection, and preservation of every operation. Record bounded search completeness separately from certificate validity; absence of a split after a cap is not indecomposability. For a single target term equality, factor-specific sufficient guards can be combined when local sufficiency is established. For a global disjunction of conjunctions of term equalities, compute the intersection of local clause-index witness sets, not merely their individual nonemptiness. Distinguish finite-model verification, a written generic proof of the transport rule, and proof of the local hypotheses. Do not extrapolate to arbitrary first-order formulas. See research/M04.md.
 
 ## State
 

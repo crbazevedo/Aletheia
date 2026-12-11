@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.3.0**
+**Structural mathematical discovery — v0.4.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -14,9 +14,11 @@ python -m aletheia benchmark --seed 2 --out reports/m01-seed2.json
 python research/m00_pilot.py
 mkdir -p reports
 python -m aletheia.structural > reports/m02.json
+python -m aletheia.repair > reports/m03.json
 python -m aletheia record research/journal.json research/M00.json
 python -m aletheia record research/journal.json research/M01.json
 python -m aletheia record research/journal.json research/M02.json
+python -m aletheia record research/journal.json research/M03.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -57,14 +59,19 @@ Two rounds induce nested definitions over a base signature. The second definitio
 
 Mean coverage over three seeds, out of 128; fixed syntax bound 9 and per-search primitive vector-work cap 30000. Direct search wins all six relaxed-bound, inference-work-matched comparisons. 32 of 75 captured Boolean term-equality collisions fail in the chain. The library rediscovers known concepts, not new mathematical theorems. See [predeclared plan](research/M02-plan.md), [full findings](research/M02.md), and [round record](research/M02.json).
 
+## M03: counterexample-driven hypothesis repair
+
+A finite-mask synthesis engine enumerates minimal sufficient conjunctions in a fixed predicate grammar, with nonvacuity and a conclusion-only exclusion gate for conditional statements. It compares unconditional, single-atom, greedy, exact and disjunctive repair on disjoint finite models. DNF recovers 18765/18933 valid held-out lattice assignments with zero false accepts, but misses 168 positives in a product lattice; in modular rings, exact and disjunctive repair each accept 28 counterexamples to a square-equality implication. These failures motivate factor-aware and proof-oriented discovery rather than unrestricted empirical guard selection. See [plan](research/M03-plan.md) and [results and proofs](research/M03.md).
+
 ## Scope and roadmap
 
 - M00: [probabilistic coverage](research/M00.md), written proofs and exact finite validation.
 - M01: implemented bounded concept induction and controlled benchmark.
 - M02: cumulative library induction, stronger prior-library baselines, cross-algebra transfer and scoped identity audit.
-- M03: scope-conditioned concept activation, hypothesis repair from counterexamples, typed multi-sorted ASTs, anti-unification and persistent proof DAGs.
-- M04: pinned Lean integration with actual checker evidence and axiom auditing.
-- M05: model-guided proposal adapters and genuine open research.
+- M03: counterexample-driven bounded hypothesis repair, cross-model tests, and product-composition obstruction.
+- M04 (next): factor-aware representations, model-level hypotheses, anti-unification and shared proof DAGs. Context-conditioned activation remains open.
+- M05: pinned Lean integration with actual checker evidence and axiom auditing.
+- M06: model-guided proposal adapters and genuine open research.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
 

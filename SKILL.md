@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.2.0
+version: 0.3.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -14,11 +14,15 @@ Activation: when the user asks to use Aletheia, or says advance in an Aletheia r
 2. Mine existing proofs, examples, failed attempts and prior art. Separate known results, plausible novelty and proven novelty. Generate 2–4 competing structures plus null. Use abstraction, factorization, duality, generalization, specialization, quotient, lifting, representation change, composition, invariant extraction, counterexample repair and axiomatic characterization. For each serious candidate state a precise definition, motivating witness, expected consequences and a risky prediction.
 3. Reject tautologies, target-smuggling, unjustified new axioms and mere renaming. Rank by unification, transfer, novelty, testable consequences and complexity. Correctness is a gate. Prefer scientific value before resource optimization, but report resource costs.
 4. Execute the inner loop, then critique results and limitations. Decide promote, retain, repair, reject or defer. Reassess structure rather than merely retry proof search. Record the next discriminating question.
-5. Persist round records and artifacts in Git. Do not erase prior negative results.
+5. Persist round records and artifacts in Git. Do not erase prior negative results. Commit the experimental plan before execution when feasible; label any subsequent diagnostic as post-hoc.
 
 ## Inner loop
 
 Use separate proposer, prover, adversary, experimentalist, formalist and synthesizer roles; these are analysis roles, not independent agents unless separately executed. Derive precise claims. Search small exact counterexamples, degeneracies, dependence changes and boundary cases. Compare same information and target sets, syntax limits and computational budgets; charge definition and auxiliary proof costs. Distinguish representation compression from improved proof/search efficiency. Run real tests and preserve seeds, inputs, outputs and code. If formal tooling is available, compile against pinned dependencies, inspect axioms and exclude sorry/admit. Otherwise mark as proof_written or finite_tested, never formal_verified. Numeric and finite tests do not establish unbounded theorems.
+
+## Structural transfer gate
+
+Separate a definition (syntax, arity, dependencies), its interpretation in a model, an identity (statement and explicit theory or domain), and its evidence. Never treat finite-model semantic collisions as universal identities. A transfer benchmark must freeze the library before evaluation; record both held-out success and failure. Test a null library, a fixed expert library, and the learned library; distinguish fixed syntax bounds, equal inference work, total learning plus inference work, and actual amortized work. On failure record a countermodel and seek a sufficient hypothesis; do not promote the repaired identity until its new scope is checked. Do not infer causal mechanisms from coverage alone.
 
 ## State
 
@@ -37,4 +41,4 @@ For a candidate D, the proxy compression gain is L_T(C) - [K_T(D) + L_(T+D)(C)],
 
 ## Deliverable
 
-State question, alternatives, exact evidence, strongest finding, critical limitation, decisions, changes in graph and next question. Use the local CLI for finite benchmarks, recording and verification. Never claim background work, installed capabilities or verification that did not happen. See README.md and research/M01.json.
+State question, alternatives, exact evidence, strongest finding, critical limitation, decisions, changes in graph and next question. Use the local CLI for finite benchmarks, recording and verification. Never claim background work, installed capabilities or verification that did not happen. See README.md and the latest immutable round in research/.

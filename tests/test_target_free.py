@@ -1,4 +1,5 @@
 import copy
+import json
 import unittest
 from fractions import Fraction as Q
 from aletheia import separation as s, target_free as t, joint_information as j
@@ -16,6 +17,18 @@ class SeparatorTests(unittest.TestCase):
         self.assertTrue(s.verify(rows,(),2,[Q(-1)],r))
         bad=copy.deepcopy(r);bad['certificate'][0][1]='-1'
         with self.assertRaises(ValueError):s.verify(rows,(),2,[Q(-1)],bad)
+
+    def test_saved_controls_without_solver(self):
+        si=tuple(sorted(set(j.shannon(5)+j.ingleton())))
+        known,_=t.known(si)
+        rows=j.shannon(7);eq=tuple(j.requirements(j.A,j.B,j.Z)+j.requirements(j.A,j.C,j.Y))
+        data=json.loads((t.ROOT/'research/M10-W-controls.json').read_text())
+        bases=json.loads((t.ROOT/'research/M10-V-witnesses.json').read_text())['witnesses']
+        for item in data['controls']:
+            b=bases[item['base_index']]
+            base=[Q(a,b['denominator']) for a in b['base']]
+            self.assertTrue(s.verify(rows,eq,127,base,dict(item,status='separated')))
+            self.assertTrue(s.verify_implication(tuple(tuple(x) for x in item['cut']),known,item['known_certificate']))
 
     def test_calibration_and_known_theory(self):
         r=self.report

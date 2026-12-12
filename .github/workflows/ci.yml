@@ -53,6 +53,8 @@ jobs:
           python -m aletheia record research/journal.json research/M10-R1.json
           python -m aletheia.invariant_ideals reports/m10s-dev.json
           python -m aletheia record research/journal.json research/M10-S-dev.json
+          python -m aletheia.obligation_completion reports/m10s2.json
+          python -m aletheia record research/journal.json research/M10-S2.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

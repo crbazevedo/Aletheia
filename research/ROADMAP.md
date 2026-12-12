@@ -21,6 +21,8 @@ This document supersedes the application-driven roadmap after M08. Historical re
 
 **M10-S development status (not promoted):** [exact invariant-ideal pilot](M10-S-dev.md) obtained three degree-4 complete development certificates after a sampling repair, and preserved a sound partial ideal when a higher-degree extension failed. No robust two-family advantage against the best implemented complete comparator; no final evaluation. Next: counterexample-guided completion, calibrate reachability/rank witnesses and paid costs against strong established invariant methods, then freeze untouched external families only if feasible. No advancement to M11 yet.
 
+**M10-S2 development status (not promoted):** [obligation-directed completion](M10-S2.md) synthesizes genuine reachable witnesses from nonzero symbolic path polynomials, distinguishes failure of closure from refutation, and matches batch symbolic ideals on three reused development models. Rank-minimal concrete witness sets do not compensate for repeated fitting costs; reject active selection as a demonstrated efficiency gain. Retain the exact batch comparator and witness mechanism. [ReasonGraph audit](REASONGRAPH-AUDIT.md): do not integrate its runtime or truth/ranking semantics; reuse only scoped dependencies and negative-evidence prompts. Next: compare an established invariant algorithm and exact symbolic pullback-space closure on fresh development problems with real headroom. No final held-out promotion or M11 until the unchanged benefit gate is passed.
+
 ## Roadmap
 
 | Milestone | Capability | Acceptance evidence |

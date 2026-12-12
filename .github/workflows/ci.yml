@@ -25,6 +25,8 @@ jobs:
           python -m aletheia.factor > reports/m04.json
           echo 'f10231a0d1cfb62a809c48a8c5583c77dbe2f4cb15f31731cb586f2cf5609ddb  reports/m04.json' | sha256sum -c -
           python -m aletheia.proofs > reports/m05.json
+          python -m aletheia.coverage reports/m07 --export-only
+          echo '548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e  reports/m07/report.json' | sha256sum -c -
           python -m aletheia record research/journal.json research/M00.json
           python -m aletheia record research/journal.json research/M01.json
           python -m aletheia record research/journal.json research/M02.json
@@ -32,6 +34,7 @@ jobs:
           python -m aletheia record research/journal.json research/M04.json
           python -m aletheia record research/journal.json research/M05.json
           python -m aletheia record research/journal.json research/M06.json
+          python -m aletheia record research/journal.json research/M07.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

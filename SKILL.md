@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.7.0
+version: 0.8.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -39,6 +39,10 @@ Align checked proof fragments by primitive rule and redex path. Anti-unify all s
 ## Independent certification gate (M06)
 
 For supported equational proof traces, generate Lean source using `aletheia.lean_bridge` from a fresh report; do not embed arbitrary certificate-provided source. State every mathematical premise explicitly. Require the pinned compiler, exact expected theorem names, clean transitive axiom audits and passing negative controls. A generated file is not verification. Record actual compiler version, run, hashes and evidence separately. Do not assert the general correctness of the translator or elevate unsupported journal claims. See research/M06.md.
+
+## Closed-loop law discovery gate (M07)
+
+Predeclare a mathematical grammar and generate candidate goals without encoding desired answers. Compare incomplete empirical filtering, direct exact validation and counterexample-guided refinement. Preserve shared refutations and quantify any search cost disadvantage. Factor valid quantitative relations into exact gap objects; minimize definitions, charge reference costs, and distinguish gap equivalence from proof equivalence. Certify predetermined representatives independently and report uncertified classes. Record failed kernel attempts and repairs without weakening the trust policy. Move beyond finite grammars by deriving explicit hypotheses and testing transfer. See research/M07.md.
 
 ## State
 

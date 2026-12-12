@@ -1,7 +1,7 @@
 name: Aletheia Lean certification
 on:
   push:
-    branches: [main, 'research/m06-*']
+    branches: [main, 'research/m06-*', 'research/m07-*']
   pull_request:
 permissions:
   contents: read
@@ -34,10 +34,16 @@ jobs:
       - name: Compile certificates and audit axiom dependencies
         run: |
           python -m aletheia.lean_bridge reports/m05.json reports/m06 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+      - name: Discover and independently certify coverage laws
+        run: |
+          python -m aletheia.coverage reports/m07 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" || { cat reports/m07/*.log; exit 1; }
+          echo '548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e  reports/m07/report.json' | sha256sum -c -
+          cat reports/m07/Coverage.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m06-lean-evidence
+          name: m06-m07-lean-evidence
           path: |
             reports/m05.json
             reports/m06/
+            reports/m07/

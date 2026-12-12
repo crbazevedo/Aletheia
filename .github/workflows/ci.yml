@@ -50,6 +50,7 @@ jobs:
           python -m aletheia record research/journal.json research/M08.json
           python -m aletheia record research/journal.json research/M09.json
           python -m aletheia record research/journal.json research/M10.json
+          python -m aletheia record research/journal.json research/M10-R1.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

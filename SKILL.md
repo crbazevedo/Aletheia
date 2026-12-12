@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.11.0
+version: 0.11.1
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -59,7 +59,7 @@ Fit a coordinate dictionary from source observables alone; freeze it before the 
 
 ## External family transfer gate (M10)
 
-Use an external versioned corpus with provenance, disjoint mathematical families, duplicate and target-access checks, and untouched evaluation. Compare direct search, conventional source lemma reuse and strong domain dispatch. Charge training, inference, certification and any other registered costs under a shared budget. Do not equate reserved heartbeat credits with actual compute. M10's global plan ranking failed both benefit gates; use a fresh corpus for M10-R1 and learn structural applicability conditions instead of repeating frequency ranking. The old held-out tasks are regression data. Keep a failed gate negative. See research/M10.md and ROADMAP.md.
+Use an external versioned corpus with provenance, disjoint mathematical families, duplicate and target-access checks, and untouched evaluation. Compare direct search, conventional source lemma reuse and strong domain dispatch. Charge training, inference, certification and any other registered costs under a shared budget. Do not equate reserved heartbeat credits with actual compute. M10 and M10-R1 failed both benefit gates. Do not continue fixed-plan ranking optimization. M10-S must induce a reusable mathematical abstraction and checked proof schema, with withheld consequences in two fresh external families. Establish benefit-gate feasibility using separate development data before freezing evaluation (coverage ceiling and paid-cost floor). Charge abstraction and verification costs, compare strong methods including existing applicable generic laws, and retain the original benefit thresholds. All old held-out tasks are now development/regression data. Keep failed gates negative. See research/M10-R1.md and ROADMAP.md.
 
 ## Repository and review gate
 

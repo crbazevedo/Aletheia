@@ -1,0 +1,93 @@
+{
+  "question": "Can empirical structural applicability guards improve portable proof-plan selection over unconditional ranking and strong domain dispatch on new external theorem families?",
+  "theory": "Lean 4.19.0; eight M10 development tasks in four families, 32 fresh Sum/Int statements; fixed 12-plan grammar, four-plan training matrix, supplied structural features.",
+  "baseline": "Direct, conventional source lemma reuse, global ranking trained on the same 32 attempts, fixed domain schedules; common 120-credit cap. M10-R1-plan.md.",
+  "next_question": "M10-S: reconsider after two failed scheduling approaches; induce checked mathematical abstractions and structural proof schemas that produce withheld consequences, on a fresh external two-family benchmark with development-only feasibility checks and the original benefit thresholds. M11 remains unpromoted.",
+  "nodes": [
+    {
+      "id": "M10R1.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "A guarded proof plan is a candidate plan and a Boolean feature conjunction, selected by source success support across at least two families and a smoothed precision uplift; it is empirical scheduling, not a proved mathematical implication.",
+      "evidence": [
+        "aletheia/guarded_transfer.py",
+        "research/M10-R1-plan.md"
+      ]
+    },
+    {
+      "id": "M10R1.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Executed pinned Lean CI: 40 provenance declarations pass, three negative controls rejected, 32 training attempts, 63 retained candidate guards. All five methods solve 16/16 Sum and 16/16 Int. Guarded and global tie at 50 and 87 paid credits; specialist 20 and 17.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48993599272",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48993599272/artifacts/16624687617",
+        "research/M10-R1.md"
+      ]
+    },
+    {
+      "id": "M10R1.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For deterministic per-task outcomes of a fixed plan set, an exhaustive plan ordering preserves the union of successful tasks; ordering alone cannot add reachable proofs under exhaustive search.",
+      "evidence": [
+        "research/M10-R1.md; elementary set-union argument"
+      ]
+    },
+    {
+      "id": "M10R1.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "If K successes require at least K attempts and paid training costs C0, any 20% paid-credit saving at coverage K versus baseline B requires C0+K <= 0.8B. In the observed benchmark the floor 48 exceeds both expert costs 20 and 17, and coverage is saturated.",
+      "evidence": [
+        "research/M10-R1.md; elementary lower bound; preregistered feasibility diagnostic"
+      ]
+    },
+    {
+      "id": "M10R1.H1",
+      "kind": "conjecture",
+      "status": "hypothesis",
+      "statement": "Joint structural abstraction of theorem/proof families can induce checked reusable mathematical mechanisms whose withheld consequences offer value beyond fixed tactic scheduling."
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10.E2",
+        "M10R1.E1",
+        "M10R1.T1",
+        "M10R1.T2"
+      ],
+      "conclusion": "M10R1.H1",
+      "assumptions": [
+        "Motivation for new research direction; not a logical proof of the conjecture"
+      ],
+      "status": "hypothesis"
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Guarded proof-plan ranking",
+      "decision": "reject for promotion; no gain over global and both benefit gates fail"
+    },
+    {
+      "candidate": "Repeated proof scheduling optimization",
+      "decision": "stop; two failed variants under ROADMAP.md"
+    },
+    {
+      "candidate": "External benchmark and feasibility diagnostics",
+      "decision": "retain as research infrastructure and negative evidence"
+    },
+    {
+      "candidate": "M10-S structural abstraction",
+      "decision": "next discriminating direction; fresh preregistered corpus required"
+    }
+  ],
+  "limitations": [
+    "Public curated small external corpus; no blind or independently sampled families, some paired dual laws.",
+    "Source tasks reused from M10 development, manual adapter features and restricted tactic-level access; no semantic proof of guards.",
+    "Reserved attempt credits not actual compute; expert baseline near floor makes gate unreachable at observed results.",
+    "Standard Lean axiom allowlist shared with M10; not all accepted proofs are axiom-free.",
+    "No new mathematical definitions, inference rules, or novel results."
+  ]
+}

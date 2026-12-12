@@ -25,3 +25,5 @@ M10-S3 development: [plan](M10-S3-plan.md), [proof and negative results](M10-S3.
 M10-T development: [prospective criteria v2](SCIENTIFIC-CRITERIA.md), [plan](M10-T-plan.md), [proof, transfer and scorecard](M10-T.md), [round record](M10-T.json). Append M10-T after M10-S3. Known-theory recovery passes the scoped development gate; final M10-T/M11 remain open. Historical negative gates unchanged.
 
 M10-U: [plan](M10-U-plan.md), [exact decomposition, general proof and sharpness](M10-U.md), [round record](M10-U.json), [executed certification](https://github.com/crbazevedo/Aletheia/actions/runs/49013984044). Append M10-U after M10-T. Scoped explanatory result retained; final external-family promotion remains open.
+
+M10-V: [plan](M10-V-plan.md), [exact joint-extension separation and certificates](M10-V.md), [round record](M10-V.json), [persistent witnesses](M10-V-witnesses.json), [executed full evidence](https://github.com/crbazevedo/Aletheia/actions/runs/49015516549). Append M10-V after M10-U; the witness-only JSON is not a round. Scoped local-to-joint obstruction capability retained; no final promotion.

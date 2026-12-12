@@ -1,0 +1,29 @@
+name: Pinned ReasonGraph compatibility audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/reasongraph_audit.py'
+      - '.github/workflows/reasongraph-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: crbazevedo/reasongraph
+          ref: 02eb564ff1df168ea626a8136b53646c8fc66141
+          path: pinned-reasongraph
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python experiments/reasongraph_audit.py pinned-reasongraph reports/reasongraph-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reasongraph-compatibility-audit
+          path: reports/reasongraph-audit.json

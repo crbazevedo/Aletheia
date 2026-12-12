@@ -1,0 +1,120 @@
+{
+  "question": "Can automatically discovered finite observable spaces yield certified minimal linear behavior and complete bounded-degree relations more effectively than established full/support polynomial lifting with the same reduction?",
+  "theory": "Unguarded polynomial dynamics over QQ, positive integer weighted degree certificate, exact reachable and observable space saturation, parameterized initial maps; two fresh public DIG development families.",
+  "baseline": "Full weighted ambient lifting and monomial support closure, both with reachability and observability reduction; previous capped symbolic path coefficient kernel.",
+  "next_question": "M10-T: stop optimizing invariants and test checked mathematical abstraction and theorem transfer across distinct external families; establish real headroom on separate development data before freezing a fresh evaluation with unchanged +10pp / 20% gate. M10-S and M11 remain unpromoted.",
+  "nodes": [
+    {
+      "id": "M10S3.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "A finite closed polynomial observable space contains the requested seed polynomials, with exact pullback and output matrices. Reachability and observable row closure give a linear switched realization on the reachable behavioral quotient.",
+      "evidence": [
+        "research/M10-S3.md",
+        "aletheia/observable_closure.py",
+        "https://doi.org/10.1371/journal.pone.0150171"
+      ]
+    },
+    {
+      "id": "M10S3.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Positive weighted grading yields a finite ambient polynomial space; seed/pullback provenance and closure certify the least invariant linear span. Exact reachable column closure and observable row closure give an all-word output-equivalent linear realization, minimal by a finite Hankel-rank witness.",
+      "evidence": [
+        "research/M10-S3.md#mathematical-certificate"
+      ]
+    },
+    {
+      "id": "M10S3.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For seed outputs consisting of all monomials through ordinary degree D, the left kernel of the reduced output matrix is exactly the vector space of all degree-at-most-D polynomial relations vanishing on reachable states.",
+      "evidence": [
+        "research/M10-S3.md#mathematical-certificate"
+      ]
+    },
+    {
+      "id": "M10S3.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Four DIG development models yield minimal dimensions 10,26,40,27 and invariant dimensions 1,1,5,1 with all three methods. All 7878 direct output comparisons agree. Four local tests pass including corrupted matrix/provenance and abstention controls.",
+      "evidence": [
+        "research/M10-S3-results.json",
+        "tests/test_observable_closure.py"
+      ]
+    },
+    {
+      "id": "M10S3.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "ps5 capped 13-map coefficient rank is 13 vs exact output rank 20, yielding seven excess candidate relation dimensions; saturation yields the complete one-dimensional invariant space at degree five.",
+      "evidence": [
+        "research/M10-S3-results.json",
+        "research/M10-S3.md"
+      ]
+    },
+    {
+      "id": "M10S3.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Demand-driven construction reduces ps5 intermediate lift 66 to 57 but ties both reduced baselines at 26. Paid construction/certificate CPU savings vs best implemented comparator are -109.38%, -233.04%, 2.20%, -1.85%; no model clears the development 20% gate.",
+      "evidence": [
+        "research/M10-S3-results.json"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10S3.D1"
+      ],
+      "conclusion": "M10S3.T1",
+      "assumptions": [
+        "Finite positive grading, exact QQ matrices, explicit replayed provenance"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-S3.md#mathematical-certificate"
+      ]
+    },
+    {
+      "premises": [
+        "M10S3.T1"
+      ],
+      "conclusion": "M10S3.T2",
+      "assumptions": [
+        "Complete monomial seed through D and exact reachable span"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-S3.md#mathematical-certificate"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Exact finite observable saturation and behavioral quotient",
+      "decision": "retain as scoped development specialization with complete bounded relations, all-word certificates and baseline comparisons"
+    },
+    {
+      "candidate": "Demand-driven linear closure efficiency",
+      "decision": "reject; no 20% development CPU saving in any model; no advantage over strongest reduced comparator"
+    },
+    {
+      "candidate": "Further invariant optimization",
+      "decision": "stop; return to checked cross-family mathematical abstraction and theorem transfer"
+    },
+    {
+      "candidate": "M10-S promotion",
+      "decision": "defer; no final external holdout, robust cost/coverage gain, or mathematical novelty"
+    }
+  ],
+  "limitations": [
+    "Public manually transcribed development examples; no blind independent held-out families.",
+    "Unguarded exact rational abstraction, not C program verification.",
+    "Finite weighted polynomial space and bounded grading search only; linear, not nonlinear minimality.",
+    "Exact SymPy verification shares arithmetic library, not Lean.",
+    "Timing excludes post-construction consequence reporting/prediction; no general performance claim.",
+    "Full DIG and published invariant-ideal fixpoint implementations not executed; known mathematics recovered."
+  ]
+}

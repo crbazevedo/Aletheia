@@ -1,7 +1,7 @@
 name: Aletheia Lean certification
 on:
   push:
-    branches: [main, 'research/m06-*', 'research/m07-*']
+    branches: [main, 'research/m06-*', 'research/m07-*', 'research/m08-*']
   pull_request:
 permissions:
   contents: read
@@ -39,11 +39,35 @@ jobs:
           python -m aletheia.coverage reports/m07 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" || { cat reports/m07/*.log; exit 1; }
           echo '548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e  reports/m07/report.json' | sha256sum -c -
           cat reports/m07/Coverage.log
+      - name: Verify adaptive coverage algebra and negative control
+        run: |
+          mkdir -p reports/m08
+          python -m aletheia.adaptive > reports/m08/report.json
+          echo '8e1e15bff46f302c00a370a5df1ecb8fdfa92ad7f696f5e9f05bd086097b9f46  reports/m08/report.json' | sha256sum -c -
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          "$lean" --version | tee reports/m08/version.log
+          "$lean" formal/M08.lean > reports/m08/positive.log 2>&1 || { cat reports/m08/positive.log; exit 1; }
+          if "$lean" formal/M08Negative.lean > reports/m08/negative.log 2>&1; then
+            echo 'False control compiled unexpectedly'; exit 1
+          fi
+          cat reports/m08/positive.log reports/m08/negative.log
+          python - <<'PY'
+          from pathlib import Path
+          from aletheia.lean_bridge import audit_output
+          names = ['m08_cross_factor','m08_add_mono','m08_add_reflect','m08_threshold','m08_le_add','m08_nonpositive_information','m08_covariance_balance','m08_anticorrelated']
+          pos = Path('reports/m08/positive.log').read_text()
+          neg = Path('reports/m08/negative.log').read_text()
+          assert audit_output(0,pos,names), 'positive axiom audit failed'
+          assert 'version 4.19.0' in Path('reports/m08/version.log').read_text()
+          assert "tactic 'decide'" in neg and 'error:' in neg
+          print('M08: all eight positive declarations certified, false control rejected')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m06-m07-lean-evidence
+          name: m06-m08-lean-evidence
           path: |
             reports/m05.json
             reports/m06/
             reports/m07/
+            reports/m08/

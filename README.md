@@ -1,12 +1,15 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.9.0**
+**Structural mathematical discovery — v0.10.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
-## Quick start (Python 3.10+; standard library only)
+## Quick start (Python 3.10+; M09 requires pinned SymPy)
+
+Read [the scientific mission and capability gates](research/ROADMAP.md) before choosing the next research round. Anticipation is a downstream application, not the development roadmap.
 
 ```sh
+python -m pip install -r requirements-discovery.txt
 python -m unittest discover -s tests -v
 python -m aletheia benchmark --seed 0 --out reports/m01-seed0.json
 python -m aletheia benchmark --seed 1 --out reports/m01-seed1.json
@@ -26,6 +29,7 @@ python -m aletheia record research/journal.json research/M05.json
 python -m aletheia record research/journal.json research/M06.json
 python -m aletheia record research/journal.json research/M07.json
 python -m aletheia record research/journal.json research/M08.json
+python -m aletheia record research/journal.json research/M09.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -85,9 +89,10 @@ Generic operation-table congruence discovery recovers direct factors, with indep
 - M06: pinned Lean integration with actual checker evidence and axiom auditing.
 - M07: bounded discovery and certification of weighted-coverage laws, reusable exact gap predicates.
 - M08: exact decomposition of conditional marginal coverage into information and overlap consumption; threshold-option value and constructive Lean mass certificates.
-- M09 (next): interaction of information, preparation and multiple responses under timing/capacity constraints; exact dynamic-programming comparison. External proposal APIs remain open.
+- M09: mission reset, exact generating-coordinate discovery and held-out higher-order consequences in two polynomial families. [Evidence and proof scope](research/M09.md).
+- M10–M13: externally sourced family-disjoint benchmarks, unrestricted definition invention, integrated certified theory induction, and independent novelty review. Follow [ROADMAP.md](research/ROADMAP.md).
 
-No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
+No external model API or independent multi-agent execution is wired up. Selected earlier declarations have actual pinned Lean Core CI verification; this does not certify all methods. M09 uses exact symbolic checks and written mathematical arguments, not Lean. The protocol can be followed by a model manually using the files and CLI.
 
 ## Related work
 
@@ -125,3 +130,14 @@ lean formal/M08.lean
 ```
 
 The exact decomposition and sign criterion passed 602,548 branch comparisons; all 379,896 partitions satisfy the expectation and positive-part identities. Eight natural-mass Lean declarations passed the strict axiom audit, with a false control rejected. See [M08](research/M08.md) for the proofs, scope, benchmark, negative results, and evidence. General conditional-expectation and option-value proofs are written, not Lean-certified.
+
+## General coordinate discovery (M09)
+
+```sh
+python -m pip install -r requirements-discovery.txt
+mkdir -p reports
+python -m aletheia.coordinates > reports/m09.json
+python -m aletheia.discover_coordinates examples/coordinate-corpus.json
+```
+
+The discovery command accepts a bounded JSON corpus of coefficient/exponent lists, not executable strings. It learns a complete rational polynomial dictionary with a witnessed independent coordinate subset or abstains. M09 passed its preregistered scope-specific benefit gate: 80.2% and 76.8% reduction in paid monomial slots relative to direct expanded normal forms, with exact evaluation partition agreement and parity with the expert basis. This is not a proof of runtime advantage, general theorem discovery or novelty. The code supports at most three generators and degree-three definitions. See [M09](research/M09.md).

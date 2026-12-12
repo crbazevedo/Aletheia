@@ -2,7 +2,7 @@
 
 The source of truth is Git plus immutable round records. M00 is the original probabilistic coverage synthesis and M01 the first controlled Boolean-algebra experiment, M02 cumulative library induction and cross-algebra transfer, M03 counterexample-driven hypothesis repair, and M04 certified finite decomposition and compositional inference. Preserve old rounds; append a new record with new node IDs, evidence and decisions, and explicitly identify any superseded claim.
 
-The local hash-chained journal can be rebuilt by recording each round in order. It validates reference integrity, status vocabulary and accidental corruption, not truth. The next architecture iteration is M10-S (induce reusable mathematical abstractions and proof schemas; see M10-R1.md and ROADMAP.md); the separate M00 mathematical research question remains open.
+The local hash-chained journal can be rebuilt by recording each round in order. It validates reference integrity, status vocabulary and accidental corruption, not truth. The next architecture iteration is M10-T (induce common mathematical abstractions and certified interpretation maps; see M10-S3.md and ROADMAP.md); the separate M00 mathematical research question remains open.
 
 M06 external kernel execution: see [M06.md](M06.md), [plan](M06-plan.md) and [record](M06.json).
 
@@ -19,3 +19,5 @@ M10-R1 guarded proof transfer: [plan](M10-R1-plan.md), [executed negative result
 M10-S development: [plan](M10-S-dev-plan.md), [proof and negative results](M10-S-dev.md), [round record](M10-S-dev.json), [measurement-only results](M10-S-dev-results.json), and [development corpus](../benchmarks/m10s/development.json). Append M10-S-dev after M10-R1; do not append the measurement-only JSON as a round. No scientific promotion. Next: counterexample-guided completion before freezing external families.
 
 M10-S2 development: [plan](M10-S2-plan.md), [proofs and negative results](M10-S2.md), [round record](M10-S2.json), [measurement-only results](M10-S2-results.json), [ReasonGraph compatibility audit](REASONGRAPH-AUDIT.md). Append M10-S2 after M10-S-dev; do not append the measurement JSON. Neither active selection nor final M10-S promotion is approved. No ReasonGraph runtime dependency.
+
+M10-S3 development: [plan](M10-S3-plan.md), [proof and negative results](M10-S3.md), [round record](M10-S3.json), [measurement-only results](M10-S3-results.json), [development corpus](../benchmarks/m10s3/development.json). Append M10-S3 after M10-S2. No scientific promotion; stop invariant optimization and return to cross-family abstraction in M10-T.

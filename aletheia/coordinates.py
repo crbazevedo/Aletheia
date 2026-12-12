@@ -113,10 +113,14 @@ def discover(obs,degree=3):
 def verify_dictionary(obs,learned):
     """Independent reconstruction path: expression substitution then expansion."""
     basis=learned['basis']; defs=learned['definitions']
-    if len(defs)!=len(obs) or len(set(basis))!=len(basis) or any(i<0 or i>=len(obs) for i in basis):
+    if not basis or len(defs)!=len(obs) or len(set(basis))!=len(basis) or any(type(i) is not int or i<0 or i>=len(obs) for i in basis):
         raise ValueError('bad dictionary')
-    if witness(basis,witness_tables(obs))!=learned['certificate']:
+    cert=witness(basis,witness_tables(obs))
+    if cert is None or cert!=learned['certificate']:
         raise ValueError('bad independence certificate')
+    expected=sp.symbols('t0:'+str(len(basis)))
+    if any(not isinstance(d,sp.Poly) or d.gens!=expected or d.domain!=sp.QQ for d in defs):
+        raise ValueError('definition must be a rational polynomial in the formal coordinates')
     env=dict(zip(defs[0].gens,[obs[i].as_expr() for i in basis]))
     if any(poly(sp.expand(d.as_expr().subs(env,simultaneous=True)),obs[0].gens)!=p for d,p in zip(defs,obs)):
         raise ValueError('invalid reconstruction')

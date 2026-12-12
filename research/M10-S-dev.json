@@ -1,0 +1,108 @@
+{
+  "question": "Can a certificate-guided discovery mechanism infer stable polynomial ideals and preserve sound partial abstractions after an invalid extension?",
+  "theory": "Polynomial maps and graded ideals over QQ; unguarded transcriptions of three public DIG programs; degree bound 4; exact SymPy arithmetic.",
+  "baseline": "Dense exact sample interpolation, incremental quotient interpolation, restricted fixed-polynomial coefficient matching. Development only, not final held-out benefit evaluation.",
+  "next_question": "Develop counterexample-guided completion using distinct initialization/closure/rank failures and reachable distinguishing witnesses. Calibrate on development data against strong existing invariant methods before freezing fresh two-family evaluation. M10-S and M11 remain unpromoted.",
+  "nodes": [
+    {
+      "id": "M10SD.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "An invariant ideal has generators vanishing under the initial map and pullback closure under every admitted transformation.",
+      "evidence": [
+        "research/M10-S-dev.md",
+        "aletheia/invariant_ideals.py"
+      ]
+    },
+    {
+      "id": "M10SD.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Generator initialization and explicit pullback identities imply vanishing of every ideal member on every finite reachable path. With graded division, full column rank of standard monomial evaluations on independently replayed reachable witnesses implies completeness for relations of degree at most D.",
+      "evidence": [
+        "research/M10-S-dev.md; induction and linear algebra"
+      ]
+    },
+    {
+      "id": "M10SD.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Three repaired development models admit checked degree-4 complete ideals of bounded relation dimensions 26,57,10 with 2,5,1 Groebner generators. Nine distinct post-discovery queries verified; four local unit tests passed.",
+      "evidence": [
+        "research/M10-S-dev-results.json",
+        "tests/test_invariant_ideals.py",
+        "benchmarks/m10s/development.json"
+      ]
+    },
+    {
+      "id": "M10SD.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Original geo1 grid gives unsound dense and incremental extensions; guided checkpoint preserves p=x*z-x-y+1 with sound partial status. Expanded development grid yields full degree-4 certificate. Corrupt generator, forged reachability and insufficient rank rejected.",
+      "evidence": [
+        "research/M10-S-dev-results.json",
+        "tests/test_invariant_ideals.py"
+      ]
+    },
+    {
+      "id": "M10SD.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Final local guided CPU reduction versus dense on completed development models is 42.1%,37.4%,11.7%; not a robust two-family advantage over best complete baseline. No final scientific benefit test executed.",
+      "evidence": [
+        "research/M10-S-dev-results.json"
+      ]
+    },
+    {
+      "id": "M10SD.H1",
+      "kind": "conjecture",
+      "status": "hypothesis",
+      "statement": "Counterexample-guided completion of certified ideals may distinguish missing relations from inadequate reachability evidence and improve discovery beyond fixed sample degree escalation."
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10SD.D1"
+      ],
+      "conclusion": "M10SD.T1",
+      "assumptions": [
+        "Polynomial maps over QQ, graded division, genuine reachable samples, exact identities and rank"
+      ],
+      "status": "proof_written"
+    },
+    {
+      "premises": [
+        "M10SD.E2",
+        "M10SD.E3"
+      ],
+      "conclusion": "M10SD.H1",
+      "assumptions": [
+        "Research motivation, not a logical proof"
+      ],
+      "status": "hypothesis"
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Stable ideal discovery and partial checkpoint",
+      "decision": "retain development implementation and exact regression evidence"
+    },
+    {
+      "candidate": "Scientific promotion M10-S",
+      "decision": "defer; no fresh heldout or strongest external-method comparison, no robust cost headroom"
+    },
+    {
+      "candidate": "Counterexample-guided completion",
+      "decision": "next discriminating structural direction, development only until feasible"
+    }
+  ],
+  "limitations": [
+    "Public inspected development models; no held-out family transfer.",
+    "Unguarded rational abstractions, not full program verification.",
+    "Exact SymPy checker shares an arithmetic library with candidate search; not Lean.",
+    "Subsecond CPU timing variability; no general efficiency claim.",
+    "DIG and full external invariant discovery methods not executed.",
+    "No mathematical novelty asserted."
+  ]
+}

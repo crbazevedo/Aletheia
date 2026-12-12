@@ -1,0 +1,98 @@
+{
+  "question": "Can obligation-directed symbolic reachability generate genuine counterexamples and complete invariant ideals more effectively than fixed sampled grids, and should ReasonGraph supply mathematical state or priority semantics?",
+  "theory": "Polynomial dynamics over QQ with unrestricted initial parameters; degree 4; three reused DIG development models and adversarial controls; ReasonGraph pinned source review.",
+  "baseline": "Dense concrete interpolation grid 0..4 and 0..7, exact batch symbolic path coefficient constraints, active concrete rank-increasing witnesses with sound checkpoint.",
+  "next_question": "Compare strong exact invariant methods and symbolic pullback-space closure on new development systems, before freezing two external held-out families. Stop tuning active sampling on these models. Retain original M10-S gates; M11 remains open.",
+  "nodes": [
+    {
+      "id": "M10S2.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For any nonzero polynomial over QQ in unrestricted initial parameters, sequential integer specialization in 0..degree preserves a nonzero value. Applied to a reachable symbolic path, this constructs a concrete refutation of an alleged invariant.",
+      "evidence": [
+        "research/M10-S2.md",
+        "aletheia/obligation_completion.py"
+      ]
+    },
+    {
+      "id": "M10S2.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Each concrete witness separating a polynomial in the sample nullspace increases evaluation rank by one. If the returned ideal is sound and degree-bounded complete, the independent sample has cardinality equal to the quotient dimension and is minimal for full-rank concrete evaluation certificates of that class.",
+      "evidence": [
+        "research/M10-S2.md; rank-nullity argument"
+      ]
+    },
+    {
+      "id": "M10S2.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All three reused development models admit identical checked complete ideals under batch symbolic and active methods. Active uses 9,13,25 concrete points, but is 5.47x,11.05x,2.22x slower than batch locally. Eight ideal tests pass.",
+      "evidence": [
+        "research/M10-S2-results.json",
+        "tests/test_obligation_completion.py"
+      ]
+    },
+    {
+      "id": "M10S2.E2",
+      "kind": "counterexample",
+      "status": "finite_tested",
+      "statement": "A rejected geo1 degree-4 sample generator is genuinely refuted at parameter 5, one transition, state (6,25,5), value -5180. A separate initial (0,0), transition (y,y) example has true invariant x=0 but its ideal <x> fails induction; failure is not refutation.",
+      "evidence": [
+        "research/M10-S2-results.json",
+        "tests/test_obligation_completion.py"
+      ]
+    },
+    {
+      "id": "M10S2.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Pinned ReasonGraph source inspection exposes unverified status ingestion, duplicate-evidence confidence, conflicting ready/refuted labels, blocked ranking and conjunctive prerequisites; runtime integration is not justified.",
+      "evidence": [
+        "research/REASONGRAPH-AUDIT.md",
+        "experiments/reasongraph_audit.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10SD.T1"
+      ],
+      "conclusion": "M10S2.T2",
+      "assumptions": [
+        "Sound degree-bounded ideal, independent reachable evaluations, full rank quotient certificate"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-S2.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Exact symbolic path and constructive witness",
+      "decision": "retain bounded development mechanism and direct comparator"
+    },
+    {
+      "candidate": "Active witness refinement efficiency",
+      "decision": "reject; paid local CPU consistently worse than batch despite sample economy"
+    },
+    {
+      "candidate": "ReasonGraph runtime integration",
+      "decision": "reject; preserve scoped dependencies and negative-evidence prompts only"
+    },
+    {
+      "candidate": "M10-S final promotion",
+      "decision": "defer; no untouched external families or demonstrated advantage over established invariant algorithms"
+    }
+  ],
+  "limitations": [
+    "Development corpus reused; no fresh held-out evaluation.",
+    "Unrestricted rational unguarded polynomial paths, no general program verification.",
+    "Exact SymPy checking, no Lean or independently implemented arithmetic kernel.",
+    "Subsecond timing variation and symbolic expression growth; no general performance claim.",
+    "No actual DIG algorithm comparison, no novel theorem claimed.",
+    "ReasonGraph audit scope is pinned commit; no general judgment about all defeasible argumentation systems."
+  ]
+}

@@ -19,6 +19,8 @@ This document supersedes the application-driven roadmap after M08. Historical re
 
 **M10-S (next):** induce a reusable mathematical abstraction from theorem/proof families (typed structure, relationships, explicit proof obligations), certify it, and derive withheld consequences in two fresh external families. Before freezing held-out data, use separate development tasks to ensure the resource range has headroom for the unchanged benefit gate; account for abstraction and verification costs. Compare against direct search, conventional abstraction/lemma reuse and the strongest relevant domain method, including existing generic laws when appropriate. All previous M10 evaluation tasks are now development/regression data. A successful new structural abstraction, not a reordered fixed tactic set, is required to promote this capability. M11 remains open.
 
+**M10-S development status (not promoted):** [exact invariant-ideal pilot](M10-S-dev.md) obtained three degree-4 complete development certificates after a sampling repair, and preserved a sound partial ideal when a higher-degree extension failed. No robust two-family advantage against the best implemented complete comparator; no final evaluation. Next: counterexample-guided completion, calibrate reachability/rank witnesses and paid costs against strong established invariant methods, then freeze untouched external families only if feasible. No advancement to M11 yet.
+
 ## Roadmap
 
 | Milestone | Capability | Acceptance evidence |

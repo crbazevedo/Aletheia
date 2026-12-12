@@ -56,6 +56,23 @@ class BridgeTests(unittest.TestCase):
         for rc,log,names in [(1,clean,['m06_a']),(0,clean,['m06_a','m06_b']),(0,clean+clean,['m06_a']),(0,clean,[]),(0,clean+"'m06_b' depends on axioms: [sorryAx]",['m06_a']),(0,clean+'warning: declaration', ['m06_a'])]:
             self.assertFalse(audit_output(rc,log,names))
 
+    def test_preserves_lean_proxy_name(self):
+        from unittest.mock import patch
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            manager=root/'elan'
+            manager.write_text('proxy')
+            proxy=root/'lean'
+            proxy.symlink_to(manager)
+            out=root/'out'
+            m=export(report(),out)
+            with patch('aletheia.lean_bridge.shutil.which',return_value=str(proxy)), patch(
+                    'aletheia.lean_bridge.subprocess.run',
+                    return_value=subprocess.CompletedProcess([],1,stdout='not Lean')) as runner:
+                self.assertEqual(certify(out,m)['status'],'lean_not_verified')
+                self.assertEqual(runner.call_args.args[0][0],str(proxy))
+
     def test_export_and_missing_lean_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
             m=export(report(),d)

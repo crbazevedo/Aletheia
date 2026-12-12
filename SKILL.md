@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.6.0
+version: 0.7.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -35,6 +35,10 @@ When transfer fails, consider quotient maps, direct products and alternative rep
 ## Proof-schema gate
 
 Align checked proof fragments by primitive rule and redex path. Anti-unify all states with shared mismatch memo, check each generalized transition, and expand every use under its context to primitive steps. Do not infer proof validity from endpoint similarity. Compare against exact memoization and ordinary variable abstraction; charge induction and expansion work and distinguish macro steps from primitive steps. See research/M05.md.
+
+## Independent certification gate (M06)
+
+For supported equational proof traces, generate Lean source using `aletheia.lean_bridge` from a fresh report; do not embed arbitrary certificate-provided source. State every mathematical premise explicitly. Require the pinned compiler, exact expected theorem names, clean transitive axiom audits and passing negative controls. A generated file is not verification. Record actual compiler version, run, hashes and evidence separately. Do not assert the general correctness of the translator or elevate unsupported journal claims. See research/M06.md.
 
 ## State
 

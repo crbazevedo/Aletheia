@@ -13,6 +13,10 @@ This document supersedes the application-driven roadmap after M08. Historical re
 - The core must be callable with a new corpus without application-specific target code. Domain adapters may specify the signature and admissible input facts, not embed the sought theorem or solution.
 - After a failed capability gate, perform root-cause analysis and one discriminating repair or alternative. After two consecutive failures of the same approach, reconsider the research direction rather than accumulate components. Do not execute the next milestone simply because the calendar or version changes.
 
+## Current decision (M10)
+
+M10 ran on a frozen externally sourced Lean corpus and failed both benefit criteria: 15/16 solved by every method, with learned paid credits 115/70 versus domain-specialized 20/10. See [M10 results](M10.md). Retain the benchmark infrastructure; do not promote global source-frequency plan ranking. M10-R1 is the next discriminating repair: learn structural applicability conditions on a fresh family-disjoint corpus with the same benefit gates. The M10 evaluation corpus is now development/regression data. If the second attempt fails, reconsider the research direction before M11.
+
 ## Roadmap
 
 | Milestone | Capability | Acceptance evidence |
@@ -29,4 +33,4 @@ M10–M12 numerical gates are initial research targets, not guaranteed outcomes.
 
 Each round records a versioned plan, source and evaluation corpus, methods, code, tests, evidence, all results (including negatives), decision and next capability gap. For every asserted benefit explicitly name the baseline, units, denominator and scope. Prefer a small number of genuinely discriminating benchmarks. CI success and the research promotion decision are separate. The user can audit the exact Git commit, workflow run and reproducible artifact.
 
-M09 demonstrates only the stated capability and metric if its gate passes. It is not evidence by itself of superior general-purpose theorem discovery. The other milestones remain open.
+M09 demonstrates only the stated capability and metric if its gate passes. It is not evidence by itself of superior general-purpose theorem discovery. M10 has executed but is not promoted; its repair and subsequent milestones remain open.

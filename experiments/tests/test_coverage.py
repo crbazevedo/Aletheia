@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from aletheia.coverage import (ROWS, FULL, minimum_dnf, dnf_mask, positive_dnf, monotone,
+from experiments.coverage import (ROWS, FULL, minimum_dnf, dnf_mask, positive_dnf, monotone,
     candidates, matched, gap_masks, run, gap, export, certify, render_dnf)
 
 
@@ -57,8 +57,8 @@ class CoverageTests(unittest.TestCase):
             proxy.symlink_to(manager)
             out=root/'out'
             m=export(run(),out)
-            with patch('aletheia.coverage.shutil.which',return_value=str(proxy)), patch(
-                    'aletheia.coverage.subprocess.run',
+            with patch('experiments.coverage.shutil.which',return_value=str(proxy)), patch(
+                    'experiments.coverage.subprocess.run',
                     return_value=subprocess.CompletedProcess([],1,stdout='not Lean',stderr='')) as runner:
                 self.assertEqual(certify(out,m,'lean')['status'],'lean_not_verified')
                 self.assertEqual(runner.call_args.args[0][0],str(proxy))

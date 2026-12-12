@@ -1,5 +1,5 @@
 import unittest
-from aletheia.adaptive import Audit, run
+from experiments.adaptive import Audit, run
 
 
 class AdaptiveTests(unittest.TestCase):

@@ -36,18 +36,18 @@ jobs:
           python -m aletheia.lean_bridge reports/m05.json reports/m06 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
       - name: Discover and independently certify coverage laws
         run: |
-          python -m aletheia.coverage reports/m07 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" || { cat reports/m07/*.log; exit 1; }
+          python -m experiments.coverage reports/m07 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" || { cat reports/m07/*.log; exit 1; }
           echo '548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e  reports/m07/report.json' | sha256sum -c -
           cat reports/m07/Coverage.log
       - name: Verify adaptive coverage algebra and negative control
         run: |
           mkdir -p reports/m08
-          python -m aletheia.adaptive > reports/m08/report.json
+          python -m experiments.adaptive > reports/m08/report.json
           echo '8e1e15bff46f302c00a370a5df1ecb8fdfa92ad7f696f5e9f05bd086097b9f46  reports/m08/report.json' | sha256sum -c -
           lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
           "$lean" --version | tee reports/m08/version.log
-          "$lean" formal/M08.lean > reports/m08/positive.log 2>&1 || { cat reports/m08/positive.log; exit 1; }
-          if "$lean" formal/M08Negative.lean > reports/m08/negative.log 2>&1; then
+          "$lean" experiments/formal/M08.lean > reports/m08/positive.log 2>&1 || { cat reports/m08/positive.log; exit 1; }
+          if "$lean" experiments/formal/M08Negative.lean > reports/m08/negative.log 2>&1; then
             echo 'False control compiled unexpectedly'; exit 1
           fi
           cat reports/m08/positive.log reports/m08/negative.log

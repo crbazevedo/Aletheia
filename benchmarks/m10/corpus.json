@@ -1,0 +1,336 @@
+{
+  "upstream": "leanprover/lean4",
+  "tag": "v4.19.0",
+  "release_commit_prefix": "6caaee842e94",
+  "license": "Apache-2.0",
+  "families": {
+    "Bool": {
+      "path": "src/Init/Data/Bool.lean",
+      "blob": "fc4bb39bfdfb239eda9eba0aaba3c31820882e3b"
+    },
+    "Option": {
+      "path": "src/Init/Data/Option/Lemmas.lean",
+      "blob": "983b63e58cefa71347db5abcd9158f3f72bebf75"
+    },
+    "List": {
+      "path": "src/Init/Data/List/Lemmas.lean",
+      "blob": "371fb0c02c2ffd8a52ac5eeba17a4f1a40ed32de"
+    },
+    "Nat": {
+      "path": "src/Init/Data/Nat/Lemmas.lean",
+      "blob": "253cc7cfc10d7f40e4b146c8055687ed47119664"
+    }
+  },
+  "entries": [
+    {
+      "id": "t00",
+      "split": "source",
+      "family": "Bool",
+      "upstream_name": "Bool.and_self_left",
+      "line": 77,
+      "binders": "(x y : Bool)",
+      "goal": "(x && (x && y)) = (x && y)",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t01",
+      "split": "source",
+      "family": "Bool",
+      "upstream_name": "Bool.or_self_right",
+      "line": 119,
+      "binders": "(x y : Bool)",
+      "goal": "((x || y) || y) = (x || y)",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "source",
+      "family": "Bool",
+      "upstream_name": "Bool.not_and",
+      "line": 168,
+      "binders": "(x y : Bool)",
+      "goal": "(!(x && y)) = (!x || !y)",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "source",
+      "family": "Bool",
+      "upstream_name": "Bool.and_or_distrib_left",
+      "line": 158,
+      "binders": "(x y z : Bool)",
+      "goal": "(x && (y || z)) = ((x && y) || (x && z))",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "source",
+      "family": "Option",
+      "upstream_name": "Option.bind_some",
+      "line": 115,
+      "binders": "(α : Type) (x : Option α)",
+      "goal": "x.bind some = x",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "source",
+      "family": "Option",
+      "upstream_name": "Option.bind_none",
+      "line": 117,
+      "binders": "(α β : Type) (x : Option α)",
+      "goal": "x.bind (fun _ => (none : Option β)) = none",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "source",
+      "family": "Option",
+      "upstream_name": "Option.bind_assoc",
+      "line": 138,
+      "binders": "(α β γ : Type) (x : Option α) (f : α → Option β) (g : β → Option γ)",
+      "goal": "(x.bind f).bind g = x.bind (fun y => (f y).bind g)",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "source",
+      "family": "Option",
+      "upstream_name": "Option.or_none",
+      "line": 425,
+      "binders": "(α : Type) (x : Option α)",
+      "goal": "Option.or x none = x",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.map_append",
+      "line": 1805,
+      "binders": "(α β : Type) (xs ys : List α) (f : α → β)",
+      "goal": "(xs ++ ys).map f = xs.map f ++ ys.map f",
+      "vars": [
+        "xs",
+        "ys"
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.length_map",
+      "line": 1053,
+      "binders": "(α β : Type) (xs : List α) (f : α → β)",
+      "goal": "(xs.map f).length = xs.length",
+      "vars": [
+        "xs"
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.map_map",
+      "line": 1228,
+      "binders": "(α β γ : Type) (xs : List α) (f : α → β) (g : β → γ)",
+      "goal": "(xs.map f).map g = xs.map (g ∘ f)",
+      "vars": [
+        "xs"
+      ]
+    },
+    {
+      "id": "t11",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.map_id",
+      "line": 1077,
+      "binders": "(α : Type) (xs : List α)",
+      "goal": "xs.map (id : α → α) = xs",
+      "vars": [
+        "xs"
+      ]
+    },
+    {
+      "id": "t12",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.map_eq_foldr",
+      "line": 1174,
+      "binders": "(α β : Type) (xs : List α) (f : α → β)",
+      "goal": "xs.map f = xs.foldr (fun a bs => f a :: bs) []",
+      "vars": [
+        "xs"
+      ]
+    },
+    {
+      "id": "t13",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.foldr_append",
+      "line": 2641,
+      "binders": "(α β : Type) (xs ys : List α) (f : α → β → β) (b : β)",
+      "goal": "(xs ++ ys).foldr f b = xs.foldr f (ys.foldr f b)",
+      "vars": [
+        "xs",
+        "ys"
+      ]
+    },
+    {
+      "id": "t14",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.filter_append",
+      "line": 1327,
+      "binders": "(α : Type) (xs ys : List α) (p : α → Bool)",
+      "goal": "(xs ++ ys).filter p = xs.filter p ++ ys.filter p",
+      "vars": [
+        "xs",
+        "ys"
+      ]
+    },
+    {
+      "id": "t15",
+      "split": "heldout",
+      "family": "List",
+      "upstream_name": "List.filter_filter",
+      "line": 1293,
+      "binders": "(α : Type) (xs : List α) (p q : α → Bool)",
+      "goal": "(xs.filter q).filter p = xs.filter (fun a => p a && q a)",
+      "vars": [
+        "xs"
+      ]
+    },
+    {
+      "id": "t16",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.add_add_add_comm",
+      "line": 105,
+      "binders": "(x y z w : Nat)",
+      "goal": "(x + y) + (z + w) = (x + z) + (y + w)",
+      "vars": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "id": "t17",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.mul_mul_mul_comm",
+      "line": 425,
+      "binders": "(x y z w : Nat)",
+      "goal": "(x * y) * (z * w) = (x * z) * (y * w)",
+      "vars": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "id": "t18",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.add_right_cancel_iff",
+      "line": 123,
+      "binders": "(x y z : Nat)",
+      "goal": "(x + z = y + z) ↔ x = y",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "t19",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.add_left_eq_self",
+      "line": 126,
+      "binders": "(x y : Nat)",
+      "goal": "(x + y = y) ↔ x = 0",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t20",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.sub_add_eq_max",
+      "line": 356,
+      "binders": "(x y : Nat)",
+      "goal": "x - y + y = max x y",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t21",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.add_sub_cancel_right",
+      "line": 194,
+      "binders": "(x y : Nat)",
+      "goal": "(x + y) - y = x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "t22",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.mul_right_comm",
+      "line": 422,
+      "binders": "(x y z : Nat)",
+      "goal": "x * y * z = x * z * y",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "t23",
+      "split": "heldout",
+      "family": "Nat",
+      "upstream_name": "Nat.min_add_left_self",
+      "line": 300,
+      "binders": "(x y : Nat)",
+      "goal": "min x (y + x) = x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    }
+  ]
+}

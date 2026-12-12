@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.10.0
+version: 0.11.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -56,6 +56,14 @@ Separate state-dependent residual value from opportunity consumption and informa
 ## Coordinate-structure discovery gate (M09)
 
 Fit a coordinate dictionary from source observables alone; freeze it before the higher-order evaluation corpus is generated. Require exact reconstruction and a positive algebraic-independence witness before comparing canonical identities in the new coordinates. Compare exact direct normalization, supplied expert coordinates and a linear-only ablation; record paid normal-form slots separately from induction work. A failure to find a witness is abstention, not a dependence proof. Exact symbolic checks are not Lean certification. M09 passed its narrow recovery gate; the next milestone must evaluate external family-disjoint theorem corpora and measured proof value, not merely collect more polynomial examples. See research/M09.md and ROADMAP.md.
+
+## External family transfer gate (M10)
+
+Use an external versioned corpus with provenance, disjoint mathematical families, duplicate and target-access checks, and untouched evaluation. Compare direct search, conventional source lemma reuse and strong domain dispatch. Charge training, inference, certification and any other registered costs under a shared budget. Do not equate reserved heartbeat credits with actual compute. M10's global plan ranking failed both benefit gates; use a fresh corpus for M10-R1 and learn structural applicability conditions instead of repeating frequency ranking. The old held-out tasks are regression data. Keep a failed gate negative. See research/M10.md and ROADMAP.md.
+
+## Repository and review gate
+
+Use current main as the base. Review each focused PR, address material findings, verify the exact reviewed head passes relevant checks, and merge it. Close superseded PRs only after confirming ancestry in main. Keep downstream applications in experiments/ and immutable evidence in research/. CI success is not scientific promotion. Do not proceed on unresolved material reviews or failing checks.
 
 ## State
 

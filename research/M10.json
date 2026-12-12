@@ -1,0 +1,84 @@
+{
+  "question": "Can globally ranked proof plans learned from Bool and Option transfer with paid proof-search gains to external List and Nat theorem families?",
+  "theory": "Lean 4.19.0 standard library; curated public family-disjoint corpus; fixed tactic grammar and explicit lemma access restriction; standard Lean axiom allowlist.",
+  "baseline": "Direct fixed order, conventional source lemma reuse, and fixed domain-specific schedule; equal cap of 120 reserved attempt credits per family. See M10-plan.md.",
+  "next_question": "M10-R1: preregister a new external held-out corpus and test structural applicability conditions for proof-schema selection rather than a global plan ranking. Do not start M11 until benefit gate passes or roadmap is explicitly reconsidered after a second failure.",
+  "nodes": [
+    {
+      "id": "M10.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "A portable proof plan consists of an allowed tactic template parameterized by data-variable roles and explicit theory facts; selection ranks source-supported plans by family diversity and support.",
+      "evidence": [
+        "aletheia/proof_transfer.py",
+        "research/M10-plan.md"
+      ]
+    },
+    {
+      "id": "M10.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Pinned Lean CI passed the provenance check on 24 external statements, rejected three invalid controls, and solved all eight source tasks in 39 attempts. All four methods solved List 7/8 and Nat 8/8.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48987521876",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48987521876/artifacts/16621853366",
+        "research/M10.md"
+      ]
+    },
+    {
+      "id": "M10.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Learned paid credits List 115 and Nat 70 versus specialized 20 and 10; no coverage gain, neither preregistered benefit gate passes. Amortized learned credits 146 versus specialized 30.",
+      "evidence": [
+        "research/M10.md",
+        "reports/m10/report.json in CI artifact 16621853366"
+      ]
+    },
+    {
+      "id": "M10.H1",
+      "kind": "conjecture",
+      "status": "hypothesis",
+      "statement": "Structural applicability guards learned from diverse source proofs can select plans more effectively than a global frequency ranking on fresh theorem families."
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10.E1",
+        "M10.E2"
+      ],
+      "conclusion": "M10.H1",
+      "assumptions": [
+        "Empirical motivation, not a logical derivation of a performance guarantee"
+      ],
+      "status": "hypothesis"
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "External corpus and certified comparison harness",
+      "decision": "retain as evaluation infrastructure"
+    },
+    {
+      "candidate": "Global source-frequency proof-plan ranking",
+      "decision": "reject for promotion; both predeclared gates fail"
+    },
+    {
+      "candidate": "Structure-conditioned plan selection",
+      "decision": "next discriminating repair on a fresh corpus"
+    },
+    {
+      "candidate": "M11 and novelty claims",
+      "decision": "defer"
+    }
+  ],
+  "limitations": [
+    "24 manually curated known external statements; public nonblind family split.",
+    "Tactic-level restriction, not a separate kernel sandbox or unrestricted discovery.",
+    "Reserved attempt credits not actual runtime, bit complexity or proof size; no compute superiority claim.",
+    "Standard Lean axiom allowlist for this comparison; zero axiom-free held-out successes.",
+    "Global plan ranking only; no learned definitions or new proof rules.",
+    "No general negative claim about all transfer methods."
+  ]
+}

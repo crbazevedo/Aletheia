@@ -1,0 +1,30 @@
+name: External theorem-family benchmark
+on:
+  push:
+    branches: [main, 'research/m10-*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --version
+      - name: Test harness and execute frozen M10 benchmark
+        run: |
+          python -m unittest discover -s tests -p test_proof_transfer.py -v
+          python -m aletheia.proof_transfer reports/m10 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" || { cat reports/m10/Provenance.log 2>/dev/null || true; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m10-external-evidence
+          path: reports/m10/

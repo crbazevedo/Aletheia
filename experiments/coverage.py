@@ -10,7 +10,7 @@ import re
 import shutil
 import subprocess
 from hashlib import sha256
-from .lean_bridge import audit_output, VERSION
+from aletheia.lean_bridge import audit_output, VERSION
 
 ROWS = tuple(product((0, 1), repeat=3))
 FULL = (1 << len(ROWS)) - 1

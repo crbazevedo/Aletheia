@@ -27,3 +27,5 @@ M10-T development: [prospective criteria v2](SCIENTIFIC-CRITERIA.md), [plan](M10
 M10-U: [plan](M10-U-plan.md), [exact decomposition, general proof and sharpness](M10-U.md), [round record](M10-U.json), [executed certification](https://github.com/crbazevedo/Aletheia/actions/runs/49013984044). Append M10-U after M10-T. Scoped explanatory result retained; final external-family promotion remains open.
 
 M10-V: [plan](M10-V-plan.md), [exact joint-extension separation and certificates](M10-V.md), [round record](M10-V.json), [persistent witnesses](M10-V-witnesses.json), [executed full evidence](https://github.com/crbazevedo/Aletheia/actions/runs/49015516549). Append M10-V after M10-U; the witness-only JSON is not a round. Scoped local-to-joint obstruction capability retained; no final promotion.
+
+M10-W: [harness v3](HARNESS.md), [plan](M10-W-plan.md), [calibration and negative results](M10-W.md), [round record](M10-W.json), [persistent controls](M10-W-controls.json). Append M10-W after M10-V; do not append controls as a round.

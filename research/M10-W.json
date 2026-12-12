@@ -1,0 +1,101 @@
+{
+  "question": "Can a target-free separation instrument discover statements from joint-extension obstructions, and reject known implications under the complete five-variable linear-rank comparator?",
+  "theory": "Homogeneous polyhedral projection over rational coefficient data; Farkas separation; five-variable Shannon/Ingleton/DFZ cone; M10-V planted controls and fresh random SI objectives. Harness v3, scientific criteria v2.",
+  "baseline": "Direct feasibility of joint common-information extension; known complete five-variable linear-rank cone of DFZ 24 inequalities plus Shannon and Ingleton. No supplied target coefficients to proposer.",
+  "next_question": "Stop known five-variable recovery. Select a six-variable adversarial discovery problem with the strongest relevant known cone and explicit literature coverage, or transfer extension-coherence mechanism across a fresh external domain. Random SI objectives gave no new obstructions; use structural/adversarial candidate selection. No final M10-T/M11 promotion.",
+  "nodes": [
+    {
+      "id": "M10W.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "Given homogeneous inequalities and equalities on base and auxiliary coordinates, synthesize a nonnegative/signed row combination with zero auxiliary coefficients and negative evaluation at a fixed base point; no target functional supplied.",
+      "evidence": [
+        "aletheia/separation.py",
+        "research/M10-W.md"
+      ]
+    },
+    {
+      "id": "M10W.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "A checked projected combination proves validity on every extendible base and refutes extension of the separating point. Conversely Farkas' lemma provides a separator for any infeasible fixed-base linear extension system.",
+      "evidence": [
+        "research/M10-W.md; standard Farkas lemma and nonnegative sum argument"
+      ]
+    },
+    {
+      "id": "M10W.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Local calibration: both planted M10-V obstruction controls separated, one line control extended; 32 random objectives yielded 12 repeats and 20 distinct jointly extendible bases, no fresh obstruction; corrupted multiplier rejected.",
+      "evidence": [
+        "research/M10-W.md",
+        "tests/test_target_free.py",
+        "local report SHA256 b40c32a576be2934487ca138735e9a00a36e6078bc38df594eb0443cf2e5817c"
+      ]
+    },
+    {
+      "id": "M10W.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Two target-free projected cuts recovered, with negative values -1/5 and -1/7; exact known-cone certificates identify one as DFZ18 plus I(A;C|BD), other DFZ20. Zero new independent five-variable rank inequalities.",
+      "evidence": [
+        "research/M10-W.md",
+        "aletheia/target_free.py",
+        "research/M10-W-controls.json"
+      ]
+    },
+    {
+      "id": "M10W.D2",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "Research harness v3 separates known-statement proving from unknown-statement theory finding; immutable obligations, admissible information, diverse routes, exact adversarial controls and known-theory audits.",
+      "evidence": [
+        "research/HARNESS.md",
+        "https://bootloops.ai/harness.html",
+        "https://arxiv.org/abs/2608.28433",
+        "https://alpo.ge/remark.pdf"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10W.D1"
+      ],
+      "conclusion": "M10W.T1",
+      "assumptions": [
+        "Finite homogeneous linear constraints; exact nonnegative multipliers and zero auxiliary coefficients"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-W.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Target-free polyhedral separation",
+      "decision": "retain bounded calibration capability; all planted controls passed and redundancy correctly detected"
+    },
+    {
+      "candidate": "Random SI objective exploration",
+      "decision": "reject as demonstrated fresh-obstruction discovery in this round; 20 distinct all extendible"
+    },
+    {
+      "candidate": "Novelty or full scientific promotion",
+      "decision": "not established; complete comparator entails both recovered cuts"
+    },
+    {
+      "candidate": "External research harness",
+      "decision": "adopt documented protocol principles only; no extra framework or agent-independence claim"
+    }
+  ],
+  "limitations": [
+    "Planted controls previously obtained with DFZ targets; not blind. Fresh objectives are not theorem-family holdout.",
+    "Known five-variable cone is complete; no six-variable exploration or novelty established.",
+    "Local pilot and repository port authored by same assistant, same mathematical grammar and SciPy proposer; exact checker, not independent human/LLM review or Lean certification.",
+    "No private Alpöge harness specification available; publicly documented related systems only.",
+    "No runtime superiority or autonomous general theory invention claim."
+  ]
+}

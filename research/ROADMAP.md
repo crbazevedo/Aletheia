@@ -37,6 +37,8 @@ At the user's direction after M10-S3, [SCIENTIFIC-CRITERIA.md](SCIENTIFIC-CRITER
 
 **M10-V development status:** [joint-extension obstruction synthesis](M10-V.md) computes exact optima under five assumption sets, including all 285 separate common-information extensions and a joint extension for AB/AC. Two verified witnesses are 1-CI but not 2-CI; both supplied DFZ target gaps are negative under all-separate feasibility and zero at the joint optimum. This is a strict scoped explanatory gain over local feasibility; the known k-CI hierarchy and complete five-variable DFZ cone are stronger existing mathematics. No autonomous inequality invention, novelty or final external-family promotion. Next: target-free projection/certificate synthesis from nonextendible configurations, reject implications of the complete available known theory; use a fresh preregistered problem with real headroom, or transfer extension coherence across domains. Do not repeat five-variable known-target recovery.
 
+**M10-W development status:** [research harness v3](HARNESS.md) separates proof and theory-finding regimes. [Target-free separator calibration](M10-W.md) derives projected inequalities without supplying their coefficients and checks known-cone implication. Both planted obstructions are excluded, both cuts are already implied by complete five-variable DFZ, and 20 fresh distinct random SI optima are jointly extendible. Reject novelty and the random route as successful new-obstruction discovery. Stop five-variable calibration; next use a stronger adversarial candidate source on six variables with explicit known-comparator coverage, or transfer the mechanism to another domain. No final promotion.
+
 ## Roadmap
 
 | Milestone | Capability | Acceptance evidence |

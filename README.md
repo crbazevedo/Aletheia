@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.6.0**
+**Structural mathematical discovery — v0.7.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -23,6 +23,7 @@ python -m aletheia record research/journal.json research/M02.json
 python -m aletheia record research/journal.json research/M03.json
 python -m aletheia record research/journal.json research/M04.json
 python -m aletheia record research/journal.json research/M05.json
+python -m aletheia record research/journal.json research/M06.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -79,11 +80,23 @@ Generic operation-table congruence discovery recovers direct factors, with indep
 - M03: counterexample-driven bounded hypothesis repair, cross-model tests, and product-composition obstruction.
 - M04: opaque finite factor discovery, checked product isomorphisms, model-level reducedness and compositional witness consistency.
 - M05: [proof-trace anti-unification and checked lemma schemas](research/M05.md). Context-conditioned activation remains open.
-- M06 (next): pinned Lean integration with actual checker evidence and axiom auditing.
-- M07: model-guided proposal adapters and genuine open research.
+- M06: pinned Lean integration with actual checker evidence and axiom auditing.
+- M07 (next): model-guided proposal adapters and genuine open research.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
 
 ## Related work
 
 Colton, Bundy & Walsh (1999), Automatic Concept Formation in Pure Mathematics; Ellis et al. (2021), DreamCoder (doi:10.1145/3453483.3454080); Johansson & Smallbone (2021), Conjectures, Tests and Proofs (arXiv:2109.03721). Aletheia's overall scientific novelty is not yet established.
+
+## Lean certification (M06)
+
+With Lean 4.19.0 installed (see `lean-toolchain`), regenerate M05 and certify:
+
+```sh
+mkdir -p reports
+python -m aletheia.proofs > reports/m05.json
+python -m aletheia.lean_bridge reports/m05.json reports/m06
+```
+
+The actual GitHub Actions run certified 57 declarations and rejected all three negative controls. See [M06 report](research/M06.md) for the scope, assumptions, artifact and execution evidence. `--export-only` does not certify. The journal still refuses unqualified `formal_verified` records; kernel verification is recorded separately in the generated evidence manifest and audit report.

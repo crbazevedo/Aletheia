@@ -58,6 +58,29 @@ class JointInformationTests(unittest.TestCase):
             self.assertLess(actual,0)
             self.assertTrue(j.verify_certificate(w['target'],data['certificates'][w['target']]))
 
+    def test_unresolved_optimum_fails_closed(self):
+        from unittest.mock import patch
+        certs={n:j.certificate(n) for n in j.TARGETS}
+        with patch.object(j,'certificate',side_effect=lambda n:certs[n]), patch.object(
+                j,'solve',return_value={'status':'unresolved','reason':'test timeout'}), patch.object(j,'transfer',return_value=[]):
+            self.assertEqual(j.run()['status'],'unresolved')
+
+    def test_cli_output_directory_and_fail_closed(self):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            out=root/'report.json';lean=root/'new'/'out.lean'
+            with patch.object(j,'run',return_value={'status':'development','certificates':{}}), patch.object(j,'lean_source',return_value='test'), patch('sys.argv',['test',str(out),'--lean-out',str(lean)]):
+                j.main()
+            self.assertEqual(lean.read_text(),'test')
+            lean.unlink()
+            with patch.object(j,'run',return_value={'status':'unresolved'}), patch('sys.argv',['test',str(out),'--lean-out',str(lean)]):
+                with self.assertRaises(SystemExit) as e:j.main()
+                self.assertEqual(e.exception.code,1)
+            self.assertEqual(json.loads(out.read_text())['status'],'unresolved')
+            self.assertFalse(lean.exists())
+
     def test_transfer(self):
         r=j.transfer({n:j.certificate(n) for n in j.TARGETS})
         self.assertEqual(sum(x['models'] for x in r),192)

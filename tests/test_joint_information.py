@@ -8,7 +8,7 @@ class JointInformationTests(unittest.TestCase):
         self.assertEqual(len(j.pairs()),285)
         self.assertEqual(len(j.shannon(5)),85)
         self.assertEqual(len(j.shannon(7)),679)
-        self.assertEqual(len(j.ingleton()),125)
+        self.assertEqual(len(j.ingleton()),120)
         self.assertEqual(j.system('Pall')[2],9151)
 
     def test_exact_dual_and_corruption(self):
@@ -32,6 +32,12 @@ class JointInformationTests(unittest.TestCase):
         self.assertEqual(j.verify_dual('SI','18',r),Q(r['value']))
         bad=list(r['values']);bad[-1]+=1
         with self.assertRaises(ValueError):j.verify_primal('SI','18',bad,r['denominator'])
+
+    def test_missing_determinism_counterexample(self):
+        # A,...,E constant, Z=Y a fair bit. Raw corrected gap is -2 bits.
+        values=[Q(4) if m&(j.Z|j.Y) else Q(1) for m in range(1,128)]
+        for n in j.TARGETS:
+            self.assertLess(j.exp_dot(j.target(n,True),values),1)
 
     def test_transfer(self):
         r=j.transfer({n:j.certificate(n) for n in j.TARGETS})

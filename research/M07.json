@@ -1,0 +1,111 @@
+{
+  "question": "Can automatically generated weighted-coverage conjectures be refined, grouped by shared exact gap objects, and independently certified?",
+  "theory": "Nonnegative finite weights on membership patterns of three events; monotone Boolean grammar, integer pointwise gap; Lean Core weighted lists.",
+  "baseline": "Incomplete source filter, complete direct enumeration, counterexample-guided refinement with same final information; separate per-law minimum DNF vs shared library plus references. M07-plan.md.",
+  "next_question": "M08: discover hypothesis-bearing structural laws of information-conditioned/adaptive coverage; test correlated distributions, exact direct baselines and proof transfer beyond three-event unconditional laws.",
+  "nodes": [
+    {
+      "id": "M07.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "A linear event-mass comparison is valid for every finite nonnegative measure on membership patterns iff its pointwise indicator difference is nonnegative on every pattern.",
+      "evidence": [
+        "research/M07.md"
+      ]
+    },
+    {
+      "id": "M07.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "For valid differences d in {0,1,2}, threshold sets D1={d>=1},D2={d>=2} satisfy d=1_D1+1_D2; integration gives an exact gap and zero-gap criterion.",
+      "evidence": [
+        "research/M07.md",
+        "Lean m07_aggregate and m07_zero_gap for natural weights"
+      ]
+    },
+    {
+      "id": "M07.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Static coverage marginal decrease for S subset T equals the measure of E_i intersect (U_T minus U_S), with equality iff that overlap is null.",
+      "evidence": [
+        "research/M07.md; rediscovered gap class (8,0)"
+      ]
+    },
+    {
+      "id": "M07.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "15722 oriented candidates; 3218 source survivors, 2462 false accepts eliminated by two atom counterexamples, 756 exact survivors; CEGIS and oracle agree. CEGIS requires 69315 vs direct 61653 row inspections.",
+      "evidence": [
+        "aletheia/coverage.py",
+        "research/M07.md",
+        "reports/m07/report.json SHA256 548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e"
+      ]
+    },
+    {
+      "id": "M07.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "99 distinct gap classes, 51 predicates, storage proxy 5400 to 1899, all 24192 weighted tests pass; submodularity gap class contains 37 comparisons.",
+      "evidence": [
+        "research/M07.md",
+        "reports/m07/report.json"
+      ]
+    },
+    {
+      "id": "M07.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Observed Lean 4.19.0 certification: 32 representative gap identities and two generic aggregation/zero-gap theorems accepted without global axioms; false control rejected; 40 regression tests passed. Other 67 classes not separately Lean-certified.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48914606254",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48914606245",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48914606254/artifacts/16589798318",
+        "research/M07.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M07.T1",
+        "M07.D1"
+      ],
+      "conclusion": "M07.T2",
+      "assumptions": [
+        "Nonnegative finite measure; A=U_S, B=U_(T minus S), C=E_i"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M07.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Counterexample-guided refinement",
+      "decision": "retain as reusable refutation mechanism; reject efficiency advantage for pilot"
+    },
+    {
+      "candidate": "Gap-class library",
+      "decision": "retain in restricted vocabulary"
+    },
+    {
+      "candidate": "Independent certification",
+      "decision": "promote 34 compiled statements only; preserve conservative journal policy"
+    },
+    {
+      "candidate": "Novelty claim",
+      "decision": "reject; rediscovery of known coverage structure"
+    }
+  ],
+  "limitations": [
+    "Three events and fixed two-versus-two grammar; oriented comparisons not independent discoveries.",
+    "Source/holdout finite masks and seeded integer weights; no real-valued Mathlib measure proof.",
+    "32 of 99 class representatives separately Lean-certified; generator itself is not formally proved.",
+    "No external LLM agent, no evidence-bound journal promotion.",
+    "Two failed Lean runs repaired without relaxing zero-global-axiom audit.",
+    "Artifact retention limited; source and reproduction instructions versioned."
+  ]
+}

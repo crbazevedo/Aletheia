@@ -69,7 +69,10 @@
       "assumptions": [
         "Polynomial maps over QQ, graded division, genuine reachable samples, exact identities and rank"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-S-dev.md#structural-certificate"
+      ]
     },
     {
       "premises": [

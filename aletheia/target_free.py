@@ -95,18 +95,21 @@ def run():
     kr,origins=known(si);comparison=[]
     for cut,i in cuts.items():
         cert=s.implication(cut,kr,31)
-        comparison.append({'cut':cut,'witness':i,'known_implication':cert is not None,
+        comparison.append({'cut':cut,'witness':i,'known_implication':True if cert is not None else None,
+                           'comparison_status':'implied' if cert is not None else 'unresolved',
                            'known_certificate':cert,'exact_DFZ_instance':cut in origins,'dfz_origin':origins.get(cut)})
     if controls!=['separated','separated','extended']:raise AssertionError('planted controls failed')
     bad=copy.deepcopy(results[0]);bad['certificate'][0][1]=str(Q(bad['certificate'][0][1])+1)
     try:s.verify(rows,eq,127,points[0][1],bad)
     except ValueError:pass
     else:raise AssertionError('corruption not rejected')
-    return {'status':'development_calibration','known_rows':len(kr),'dfz_rows':len(origins),
+    incomplete=bool(unresolved or any(x['status']=='unresolved' for x in results)
+                    or any(c['comparison_status']=='unresolved' for c in comparison))
+    return {'status':'unresolved' if incomplete else 'development_calibration','known_rows':len(kr),'dfz_rows':len(origins),
             'random_objectives':32,'random_duplicates':dups,'random_unresolved':unresolved,
             'fresh_counts':dict(Counter(x['status'] for x in results if x['kind']=='fresh_SI_objective')),
             'planted_controls':controls,'distinct_cuts':len(cuts),
-            'known_implications':sum(c['known_implication'] for c in comparison),
+            'known_implications':sum(c['known_implication'] is True for c in comparison),
             'exact_DFZ_instances':sum(c['exact_DFZ_instance'] for c in comparison),
             'corruption_rejected':True,'results':results,'comparison':comparison}
 
@@ -116,6 +119,7 @@ def main():
     r=run();a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(r,indent=2)+'\n')
     print(json.dumps({k:v for k,v in r.items() if k not in ('results','comparison')},indent=2))
     print(json.dumps(r['comparison'],indent=2))
+    if r['status']!='development_calibration':raise SystemExit(1)
 
 
 if __name__=='__main__':main()

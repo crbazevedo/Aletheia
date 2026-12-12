@@ -1,10 +1,15 @@
 ---
 name: aletheia-structural-discovery
-version: 0.9.0
+version: 0.10.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
 # Operational protocol
+
+## Mission lock (M09)
+
+Read `research/ROADMAP.md` before selecting any question. Aletheia discovers reusable mathematical structures of general explanatory and generative value. Application domains (including anticipation) are evaluation clients, not the roadmap. The next round must close the next general capability gap, not deepen a downstream domain simply because it is familiar. Preregister held-out families, strongest relevant baselines, exact primary metrics, benefit threshold and costs. Passing regression tests is not scientific promotion. A failed benefit gate requires diagnosis, a discriminating repair or reconsideration; never change the threshold after inspecting outcomes or relabel a negative result. Distinguish known rediscovery, unseen-to-system consequences and externally substantiated novelty. Report evidence for each claim and pay definition, discovery and verification costs for total-efficiency claims.
+
 
 Activation: when the user asks to use Aletheia, or says advance in an Aletheia research session. This is a portable protocol, not an installed plugin. Execute one bounded scientific iteration in the current turn. Recover the latest repository state and research records, never invent missing findings.
 
@@ -47,6 +52,10 @@ Predeclare a mathematical grammar and generate candidate goals without encoding 
 ## Adaptive information and opportunity gate (M08)
 
 Separate state-dependent residual value from opportunity consumption and information updates. Fix the action, candidate, history and payoff before evaluating conditional branches. Use exact direct recomputation as oracle and positive-probability conditioning; compare single-effect baselines and report their sign errors. Distinguish pathwise, conditional and expected monotonicity. Do not infer policy optimality from a marginal decomposition. When claiming option value, state the feasible responses, outside payoff, timing, and costs; a refinement comparison requires the same underlying action and payoff. Separate written probability proofs from kernel-certified denominator-cleared mass identities. Mark post-hoc diagnostics, preserve failed certificates and do not weaken the axiom policy. See research/M08.md.
+
+## Coordinate-structure discovery gate (M09)
+
+Fit a coordinate dictionary from source observables alone; freeze it before the higher-order evaluation corpus is generated. Require exact reconstruction and a positive algebraic-independence witness before comparing canonical identities in the new coordinates. Compare exact direct normalization, supplied expert coordinates and a linear-only ablation; record paid normal-form slots separately from induction work. A failure to find a witness is abstention, not a dependence proof. Exact symbolic checks are not Lean certification. M09 passed its narrow recovery gate; the next milestone must evaluate external family-disjoint theorem corpora and measured proof value, not merely collect more polynomial examples. See research/M09.md and ROADMAP.md.
 
 ## State
 

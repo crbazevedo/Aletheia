@@ -1,0 +1,129 @@
+{
+  "question": "Can a bounded symbolic decomposition of the Ingleton gap under partial deterministic common information produce a compositional general-k explanation and a provably sharp deficit bound?",
+  "theory": "Normalized monotone submodular functions, deterministic common part, entropy and linear rank interpretations; exact coefficient algebra and rational entropy evaluation.",
+  "baseline": "No correction, sign-only common-information Ingleton criterion, strongest conventional Shannon/common-information algebra. M10-U-plan.md; v2 scientific criteria.",
+  "next_question": "Test simultaneous auxiliary common-information witnesses and genuinely different inequality generation versus Shannon+Ingleton and established rank-inequality methods; deduplicate implied statements and use new external theorem families. No final M10-T/M11 promotion.",
+  "nodes": [
+    {
+      "id": "M10U.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "For h with a shared deterministic Z, define delta=I(A;B)-h(Z)=I(A;B|Z), and G_k=sum_i I(A;B|Ci)+TC(C_1,...,C_k)-(k-1)I(A;B).",
+      "evidence": [
+        "research/M10-U.md",
+        "aletheia/common_information.py"
+      ]
+    },
+    {
+      "id": "M10U.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For every k>=2, G_k+(k-1)delta=sum_i I(A;B|Ci Z)+TC(C_1,...,C_k|Z)+H(Z|C_1...C_k). All terms are nonnegative for a normalized monotone submodular h with h(AZ)=h(A),h(BZ)=h(B). Equality in the lower bound iff all residual terms vanish.",
+      "evidence": [
+        "research/M10-U.md#general-k-and-sharpness-written-proofs",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49013984044 (integer identities and generic arithmetic step only)"
+      ]
+    },
+    {
+      "id": "M10U.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For every k>=2, independent fair bits Ci, A=AND(Ci), B=OR(Ci), maximal common Z constant, have delta>0 and G_k=-(k-1)delta. Therefore k-1 is the optimal uniform deficit coefficient.",
+      "evidence": [
+        "research/M10-U.md#general-k-and-sharpness-written-proofs",
+        "tests/test_common_information.py"
+      ]
+    },
+    {
+      "id": "M10U.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Exact meet-in-middle search: 28 nonnegative terms, 435 partial combinations, 411 distinct vectors, 880 lookups; no alpha=0 certificate within grammar, alpha=1 produces four-term decomposition. Frozen local certificate composes through k=6.",
+      "evidence": [
+        "aletheia/common_information.py",
+        "reports/m10u/report.json SHA256 0a971601380577fae3f1c0add932babb21c00af33c1c59151e6636e5604021ff",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49013984044/artifacts/16634085475"
+      ]
+    },
+    {
+      "id": "M10U.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "1280 generated rank and entropy configurations across k=2..6 pass exact identity and sign/equality checks. 35 threshold cases find 5 saturating pairs (k,1). Published four-atom Ingleton violation saturates bound; missing determinism and corrupted certificate rejected. Random entropy models all have positive G_k.",
+      "evidence": [
+        "research/M10-U.md",
+        "tests/test_common_information.py",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49013984044"
+      ]
+    },
+    {
+      "id": "M10U.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Four new tests pass; pinned Lean 4.19.0 compiled five generated integer identities and generic arithmetic composition step, all using standard propext and Quot.sound. No general entropy theory formalization.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49013984044",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49013984044/artifacts/16634085475"
+      ]
+    },
+    {
+      "id": "M10U.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "Constant A,B,C1,C2 and independent fair bit Z violate the raw defect identity without deterministic common-part assumptions; the right side contains H(Z)>0 while the left side is zero.",
+      "evidence": [
+        "research/M10-U.md",
+        "tests/test_common_information.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10U.D1"
+      ],
+      "conclusion": "M10U.T1",
+      "assumptions": [
+        "Normalized monotone submodular set function, shared deterministic Z, finite k>=2"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-U.md"
+      ]
+    },
+    {
+      "premises": [
+        "M10U.T1"
+      ],
+      "conclusion": "M10U.T2",
+      "assumptions": [
+        "Specific independent fair-bit entropy construction; support connectivity, positive mutual information"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-U.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Exact defect decomposition and compositional reuse",
+      "decision": "retain as scoped explanatory development result; registered sharpness proof and two interpretations pass"
+    },
+    {
+      "candidate": "Novelty, superiority over strongest known theory, final M10-T/M11",
+      "decision": "not established; known common-information theory and Shannon algebra suffice; generated model evaluation only"
+    },
+    {
+      "candidate": "Efficiency",
+      "decision": "not measured comparatively; no claim"
+    }
+  ],
+  "limitations": [
+    "Supplied gap and candidate grammar, manually designed general-k target and composition and adapters.",
+    "Generated public-development style models, not independent external theorem-family evaluation.",
+    "Lean certifies integer algebra under local assumptions, not real entropy or general-k and sharpness proofs; standard axioms allowed this round.",
+    "Known common-information theory and elementary algebra; novelty search not exhaustive; no new rank-inequality claim.",
+    "No runtime/cost superiority measured."
+  ]
+}

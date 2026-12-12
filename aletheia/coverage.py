@@ -350,7 +350,7 @@ def certify(out, manifest, lean):
     try:
         if not exe:
             raise ValueError('Lean executable not found')
-        exe = str(Path(exe).resolve())
+        exe = str(Path(exe).absolute())
         def invoke(arg):
             p = subprocess.run([exe, arg], cwd=out, capture_output=True, text=True, timeout=180)
             return p.returncode, p.stdout+p.stderr

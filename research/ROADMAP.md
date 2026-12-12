@@ -33,6 +33,8 @@ At the user's direction after M10-S3, [SCIENTIFIC-CRITERIA.md](SCIENTIFIC-CRITER
 
 **M10-T development status:** [induced closure-composition theory](M10-T.md) passed its registered scoped criterion: exact equivalence compiled in Lean, verified interpretation transfer to topology and group theory, 576 noncommuting valid pairs beyond commutation, 20,824 related consequence checks. Direct and strongest known exact criterion tie the result. No final external theorem-family superiority or mathematical novelty. Next: fresh externally sourced theorem families and a substantive mathematical strengthening/unifying question not already exhausted by standard abstraction; preregister v2 scientific claim, relevant expert comparator and full costs. Do not optimize closure classification further.
 
+**M10-U development status:** [common-information defect decomposition](M10-U.md) recovers an exact local nonnegative decomposition, composes it into a general-k formula and proves an optimal uniform coefficient using a constructive family. Two interpretations pass exact finite tests and the integer algebra is Lean-certified. Scientific explanation and sharpness gain over a sign-only comparison, but no superiority over standard common-information theory, originality or final external theorem-family promotion. Next: simultaneous auxiliary witnesses and genuinely different inequality generation against established rank-inequality methods and Shannon+Ingleton, with a fresh registered question. Do not confuse identity reexpression with novelty.
+
 ## Roadmap
 
 | Milestone | Capability | Acceptance evidence |

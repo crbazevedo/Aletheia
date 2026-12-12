@@ -23,3 +23,5 @@ M10-S2 development: [plan](M10-S2-plan.md), [proofs and negative results](M10-S2
 M10-S3 development: [plan](M10-S3-plan.md), [proof and negative results](M10-S3.md), [round record](M10-S3.json), [measurement-only results](M10-S3-results.json), [development corpus](../benchmarks/m10s3/development.json). Append M10-S3 after M10-S2. No scientific promotion; stop invariant optimization and return to cross-family abstraction in M10-T.
 
 M10-T development: [prospective criteria v2](SCIENTIFIC-CRITERIA.md), [plan](M10-T-plan.md), [proof, transfer and scorecard](M10-T.md), [round record](M10-T.json). Append M10-T after M10-S3. Known-theory recovery passes the scoped development gate; final M10-T/M11 remain open. Historical negative gates unchanged.
+
+M10-U: [plan](M10-U-plan.md), [exact decomposition, general proof and sharpness](M10-U.md), [round record](M10-U.json), [executed certification](https://github.com/crbazevedo/Aletheia/actions/runs/49013984044). Append M10-U after M10-T. Scoped explanatory result retained; final external-family promotion remains open.

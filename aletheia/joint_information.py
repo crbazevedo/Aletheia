@@ -258,7 +258,8 @@ def run():
                 if r['optimum_certified']:assert verify_dual(mode,name,r)==Q(r['value'])
             results.append(r)
             print(json.dumps({k:v for k,v in r.items() if k not in ('values','dual_inequalities','dual_equalities')}),flush=True)
-    return {'status':'development','pairs':len(pairs()),'shannon5':len(shannon(5)),
+    complete=all(r['status']=='exact_witness' and r['optimum_certified'] for r in results)
+    return {'status':'development' if complete else 'unresolved','pairs':len(pairs()),'shannon5':len(shannon(5)),
             'ingleton5':len(ingleton()),'shannon7':len(shannon(7)),
             'certificates':certs,'results':results,'transfer':transfer(certs)}
 
@@ -285,8 +286,9 @@ def main():
     a=parser.parse_args()
     r=run();a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(r,indent=2)+'\n')
     if a.lean_out and r['status']=='development':
-        a.lean_out.write_text(lean_source(r['certificates']))
+        a.lean_out.parent.mkdir(parents=True,exist_ok=True);a.lean_out.write_text(lean_source(r['certificates']))
     print(json.dumps({k:v for k,v in r.items() if k!='results'},indent=2))
+    if r['status']!='development':raise SystemExit(1)
 
 
 if __name__=='__main__':main()

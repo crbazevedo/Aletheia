@@ -63,6 +63,7 @@ jobs:
           python -m aletheia.common_information reports/m10u/report.json --lean-out reports/m10u/Discovered.lean
           echo '0a971601380577fae3f1c0add932babb21c00af33c1c59151e6636e5604021ff  reports/m10u/report.json' | sha256sum -c -
           python -m aletheia record research/journal.json research/M10-U.json
+          python -m aletheia record research/journal.json research/M10-V.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

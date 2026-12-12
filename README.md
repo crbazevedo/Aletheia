@@ -6,7 +6,7 @@ Aletheia is a research engine for discovering reusable mathematical definitions,
 
 ## Quick start
 
-Python 3.10+; the polynomial coordinate engine uses pinned SymPy. Lean certification and the external theorem benchmark require the release in `lean-toolchain` (Lean 4.19.0).
+Python 3.11+ for the full discovery environment; the polynomial coordinate engine uses pinned SymPy and the joint-extension LP proposer uses pinned SciPy. Lean certification and the external theorem benchmark require the release in `lean-toolchain` (Lean 4.19.0).
 
 ```sh
 git clone https://github.com/crbazevedo/Aletheia.git
@@ -24,6 +24,7 @@ python -m aletheia.obligation_completion reports/m10s2.json
 python -m aletheia.observable_closure reports/m10s3.json
 python -m aletheia.theory_transport reports/m10t/report.json --lean-out reports/m10t/Discovered.lean
 python -m aletheia.common_information reports/m10u/report.json --lean-out reports/m10u/Discovered.lean
+python -m aletheia.joint_information reports/m10v/report.json --lean-out reports/m10v/Discovered.lean
 ```
 
 The coordinate CLI accepts bounded JSON coefficient/exponent lists, not executable strings. The external proof-transfer runner uses a trusted, versioned Lean corpus; it is not an untrusted-code sandbox.
@@ -76,12 +77,16 @@ The engine mined an exact condition for closure composition: DC is a closure iff
 
 A bounded symbolic search recovers a nonnegative decomposition of the Ingleton gap with a partial deterministic common part. A frozen local identity composes into a general-k formula and an optimal uniform deficit bound, with a constructive AND/OR sharpness family. All 1,280 generated entropy/rank cases and 35 threshold cases agree exactly; six integer algebra declarations pass Lean 4.19.0 under standard propext/Quot.sound. [Report](research/M10-U.md), [certification](https://github.com/crbazevedo/Aletheia/actions/runs/49013984044). The result uses known Shannon algebra; no originality, stronger-theory superiority or final external evaluation claim.
 
+### M10-V: certified joint-extension obstructions
+
+Two known DFZ inequalities distinguish separate from joint common-information witnesses. Exact primal/dual certificates establish all ten normalized optima across five assumption sets; two five-variable polymatroids admit all 285 incomparable-pair extensions separately, yet cannot contain the AB and AC witnesses jointly. Both are 1-CI but not 2-CI. The persistent witness file can be checked without rerunning LP; two generated integer implications passed Lean. [Report](research/M10-V.md), [archived witnesses](research/M10-V-witnesses.json), [executed evidence](https://github.com/crbazevedo/Aletheia/actions/runs/49015516549). The k-CI hierarchy and DFZ targets are known; no novelty or final external-family promotion.
+
 ## Reproducibility
 
 - [Scientific history and evidence index](research/README.md).
 - [Downstream experiment reproduction](experiments/README.md). The earlier coverage/adaptive modules and application Lean certificates were relocated out of the core without discarding evidence.
 - CI runs core and application tests, historical report hashes, the M09 capability regression, independent Lean audits, and M10/M10-R1 external evaluation. Scientific gate failure is distinct from CI failure.
-- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2, M10-S3, M10-T and M10-U follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
+- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` and witness-only `*-witnesses.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2, M10-S3, M10-T, M10-U and M10-V follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
 
 Reviewed changes are merged into current main after successful checks and resolution of material review findings. New work starts from main, not unmerged milestone branches. Negative experiments may be merged as evidence without promoting a failed method.
 

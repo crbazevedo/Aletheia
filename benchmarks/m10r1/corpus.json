@@ -1,0 +1,471 @@
+{
+  "upstream": "leanprover/lean4",
+  "tag": "v4.19.0",
+  "release_commit_prefix": "6caaee842e94",
+  "license": "Apache-2.0",
+  "sources": {
+    "Sum": {
+      "path": "src/Init/Data/Sum/Lemmas.lean",
+      "blob": "0a316e1207d8c8bb78c17fbc9dc071c87963fc94"
+    },
+    "Int": {
+      "path": "src/Init/Data/Int/Lemmas.lean",
+      "blob": "a1960d7f754834cdbd94473d1b0b519c13529a45"
+    },
+    "IntOrder": {
+      "path": "src/Init/Data/Int/Order.lean",
+      "blob": "250b1baf8a5f5417b346eb61be7a465d131c4290"
+    }
+  },
+  "development_ids": [
+    "t00",
+    "t03",
+    "t04",
+    "t07",
+    "t08",
+    "t15",
+    "t16",
+    "t23"
+  ],
+  "entries": [
+    {
+      "id": "r00",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getLeft?_eq_none_iff",
+      "source": "Sum",
+      "line": 48,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.getLeft? = none ↔ x.isRight",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r01",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getRight?_eq_none_iff",
+      "source": "Sum",
+      "line": 51,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.getRight? = none ↔ x.isLeft",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r02",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getLeft?_eq_some_iff",
+      "source": "Sum",
+      "line": 66,
+      "binders": "(A B : Type) (x : Sum A B) (a : A)",
+      "goal": "x.getLeft? = some a ↔ x = Sum.inl a",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r03",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getRight?_eq_some_iff",
+      "source": "Sum",
+      "line": 69,
+      "binders": "(A B : Type) (x : Sum A B) (b : B)",
+      "goal": "x.getRight? = some b ↔ x = Sum.inr b",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r04",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.bnot_isLeft",
+      "source": "Sum",
+      "line": 72,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "!x.isLeft = x.isRight",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r05",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.bnot_isRight",
+      "source": "Sum",
+      "line": 78,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "!x.isRight = x.isLeft",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r06",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.map_map",
+      "source": "Sum",
+      "line": 123,
+      "binders": "(A B C D E F : Type) (x : Sum A B) (f : A → C) (g : B → D) (h : C → E) (k : D → F)",
+      "goal": "(x.map f g).map h k = x.map (h ∘ f) (k ∘ g)",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r07",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.elim_map",
+      "source": "Sum",
+      "line": 135,
+      "binders": "(A B C D E : Type) (x : Sum A B) (f : A → C) (g : B → D) (h : C → E) (k : D → E)",
+      "goal": "Sum.elim h k (Sum.map f g x) = Sum.elim (h ∘ f) (k ∘ g) x",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r08",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.isLeft_map",
+      "source": "Sum",
+      "line": 143,
+      "binders": "(A B C D : Type) (x : Sum A B) (f : A → C) (g : B → D)",
+      "goal": "(x.map f g).isLeft = x.isLeft",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r09",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.isRight_map",
+      "source": "Sum",
+      "line": 147,
+      "binders": "(A B C D : Type) (x : Sum A B) (f : A → C) (g : B → D)",
+      "goal": "(x.map f g).isRight = x.isRight",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r10",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getLeft?_map",
+      "source": "Sum",
+      "line": 151,
+      "binders": "(A B C D : Type) (x : Sum A B) (f : A → C) (g : B → D)",
+      "goal": "(x.map f g).getLeft? = x.getLeft?.map f",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r11",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getRight?_map",
+      "source": "Sum",
+      "line": 155,
+      "binders": "(A B C D : Type) (x : Sum A B) (f : A → C) (g : B → D)",
+      "goal": "(x.map f g).getRight? = x.getRight?.map g",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r12",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.swap_swap",
+      "source": "Sum",
+      "line": 160,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.swap.swap = x",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r13",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.isLeft_swap",
+      "source": "Sum",
+      "line": 164,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.swap.isLeft = x.isRight",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r14",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getLeft?_swap",
+      "source": "Sum",
+      "line": 168,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.swap.getLeft? = x.getRight?",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r15",
+      "split": "heldout",
+      "family": "Sum",
+      "upstream_name": "Sum.getRight?_swap",
+      "source": "Sum",
+      "line": 170,
+      "binders": "(A B : Type) (x : Sum A B)",
+      "goal": "x.swap.getRight? = x.getLeft?",
+      "vars": [
+        "x"
+      ]
+    },
+    {
+      "id": "r16",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.add_right_comm",
+      "source": "Int",
+      "line": 230,
+      "binders": "(x y z : Int)",
+      "goal": "x + y + z = x + z + y",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r17",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.neg_add_cancel_left",
+      "source": "Int",
+      "line": 255,
+      "binders": "(x y : Int)",
+      "goal": "-x + (x + y) = y",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r18",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.add_neg_cancel_right",
+      "source": "Int",
+      "line": 261,
+      "binders": "(x y : Int)",
+      "goal": "x + y + -y = x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r19",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.sub_sub",
+      "source": "Int",
+      "line": 309,
+      "binders": "(x y z : Int)",
+      "goal": "x - y - z = x - (y + z)",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r20",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.sub_eq_zero",
+      "source": "Int",
+      "line": 306,
+      "binders": "(x y : Int)",
+      "goal": "x - y = 0 ↔ x = y",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r21",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.add_sub_cancel",
+      "source": "Int",
+      "line": 323,
+      "binders": "(x y : Int)",
+      "goal": "x + y - y = x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r22",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.neg_sub",
+      "source": "Int",
+      "line": 312,
+      "binders": "(x y : Int)",
+      "goal": "-(x - y) = y - x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r23",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.mul_right_comm",
+      "source": "Int",
+      "line": 430,
+      "binders": "(x y z : Int)",
+      "goal": "x * y * z = x * z * y",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r24",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.add_le_add_iff_left",
+      "source": "IntOrder",
+      "line": 229,
+      "binders": "(x y z : Int)",
+      "goal": "x + y ≤ x + z ↔ y ≤ z",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r25",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.add_le_add_iff_right",
+      "source": "IntOrder",
+      "line": 232,
+      "binders": "(x y z : Int)",
+      "goal": "x + z ≤ y + z ↔ x ≤ y",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r26",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.neg_le_neg_iff",
+      "source": "IntOrder",
+      "line": 251,
+      "binders": "(x y : Int)",
+      "goal": "-x ≤ -y ↔ y ≤ x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r27",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.le_iff_lt_add_one",
+      "source": "IntOrder",
+      "line": 326,
+      "binders": "(x y : Int)",
+      "goal": "x ≤ y ↔ x < y + 1",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r28",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.min_add_right",
+      "source": "IntOrder",
+      "line": 347,
+      "binders": "(x y z : Int)",
+      "goal": "min (x + z) (y + z) = min x y + z",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r29",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.max_add_left",
+      "source": "IntOrder",
+      "line": 395,
+      "binders": "(x y z : Int)",
+      "goal": "max (x + y) (x + z) = x + max y z",
+      "vars": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "r30",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.neg_min_neg",
+      "source": "IntOrder",
+      "line": 336,
+      "binders": "(x y : Int)",
+      "goal": "min (-x) (-y) = -max x y",
+      "vars": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "r31",
+      "split": "heldout",
+      "family": "Int",
+      "upstream_name": "Int.min_comm",
+      "source": "IntOrder",
+      "line": 357,
+      "binders": "(x y : Int)",
+      "goal": "min x y = min y x",
+      "vars": [
+        "x",
+        "y"
+      ]
+    }
+  ]
+}

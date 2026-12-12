@@ -36,6 +36,7 @@ jobs:
           import json
           r=json.load(open('reports/m09.json'))
           print(json.dumps(r,indent=2))
+          assert r['promotion_gate'], 'regression of previously passed M09 scoped benefit gate'
           PY
           python -m aletheia record research/journal.json research/M00.json
           python -m aletheia record research/journal.json research/M01.json
@@ -46,6 +47,7 @@ jobs:
           python -m aletheia record research/journal.json research/M06.json
           python -m aletheia record research/journal.json research/M07.json
           python -m aletheia record research/journal.json research/M08.json
+          python -m aletheia record research/journal.json research/M09.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

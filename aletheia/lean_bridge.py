@@ -222,7 +222,7 @@ def certify(out,manifest,lean='lean'):
     exe=shutil.which(lean)
     if not exe:
         result['blocker']='Lean executable not found';persist();return result
-    exe=str(Path(exe).resolve());env={k:v for k,v in os.environ.items() if k not in ('LEAN_PATH','LEAN_SRC_PATH')}
+    exe=str(Path(exe).absolute());env={k:v for k,v in os.environ.items() if k not in ('LEAN_PATH','LEAN_SRC_PATH')}
     def invoke(arg):
         p=subprocess.run([exe,arg],cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
         return p.returncode,p.stdout

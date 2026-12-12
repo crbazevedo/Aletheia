@@ -8,6 +8,7 @@ on:
       - 'tests/test_joint_information.py'
       - '.github/workflows/joint-information.yml'
       - 'research/M10-V*'
+      - 'requirements-discovery.txt'
 permissions:
   contents: read
 jobs:

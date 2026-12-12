@@ -57,6 +57,9 @@ jobs:
           python -m aletheia record research/journal.json research/M10-S2.json
           python -m aletheia.observable_closure reports/m10s3.json
           python -m aletheia record research/journal.json research/M10-S3.json
+          python -m aletheia.theory_transport reports/m10t/report.json --lean-out reports/m10t/Discovered.lean
+          echo 'ea1d4f8cf158de7f16fe1d2b3af5648b29605599286e53bfd408c7cd15aa0776  reports/m10t/report.json' | sha256sum -c -
+          python -m aletheia record research/journal.json research/M10-T.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

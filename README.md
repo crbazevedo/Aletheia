@@ -25,6 +25,7 @@ python -m aletheia.observable_closure reports/m10s3.json
 python -m aletheia.theory_transport reports/m10t/report.json --lean-out reports/m10t/Discovered.lean
 python -m aletheia.common_information reports/m10u/report.json --lean-out reports/m10u/Discovered.lean
 python -m aletheia.joint_information reports/m10v/report.json --lean-out reports/m10v/Discovered.lean
+python -m aletheia.target_free reports/m10w/report.json
 ```
 
 The coordinate CLI accepts bounded JSON coefficient/exponent lists, not executable strings. The external proof-transfer runner uses a trusted, versioned Lean corpus; it is not an untrusted-code sandbox.
@@ -81,12 +82,16 @@ A bounded symbolic search recovers a nonnegative decomposition of the Ingleton g
 
 Two known DFZ inequalities distinguish separate from joint common-information witnesses. Exact primal/dual certificates establish all ten normalized optima across five assumption sets; two five-variable polymatroids admit all 285 incomparable-pair extensions separately, yet cannot contain the AB and AC witnesses jointly. Both are 1-CI but not 2-CI. The persistent witness file can be checked without rerunning LP; two generated integer implications passed Lean. [Report](research/M10-V.md), [archived witnesses](research/M10-V-witnesses.json), [executed evidence](https://github.com/crbazevedo/Aletheia/actions/runs/49015516549). The k-CI hierarchy and DFZ targets are known; no novelty or final external-family promotion.
 
+### M10-W: statement discovery from obstructions (calibration)
+
+The [research harness v3](research/HARNESS.md) adapts publicly documented Alpöge/Claude, Prove2Me and BootLoops principles; no external harness runtime dependency. A reusable exact [separator](aletheia/separation.py) accepts an extension problem and base point without a desired target inequality. On two planted M10-V obstruction vectors, it generated two valid cuts, both exactly implied by the complete five-variable DFZ comparator (1,905 rows); 20 fresh distinct random SI objective optima were all jointly extendible. No novelty claim. [Report](research/M10-W.md), [persistent certificates](research/M10-W-controls.json). Next: new domain/stronger known comparator and adversarial source selection rather than more five-variable recovery.
+
 ## Reproducibility
 
 - [Scientific history and evidence index](research/README.md).
 - [Downstream experiment reproduction](experiments/README.md). The earlier coverage/adaptive modules and application Lean certificates were relocated out of the core without discarding evidence.
 - CI runs core and application tests, historical report hashes, the M09 capability regression, independent Lean audits, and M10/M10-R1 external evaluation. Scientific gate failure is distinct from CI failure.
-- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` and witness-only `*-witnesses.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2, M10-S3, M10-T, M10-U and M10-V follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
+- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json`, `*-controls.json` and witness-only `*-witnesses.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2, M10-S3, M10-T, M10-U, M10-V and M10-W follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
 
 Reviewed changes are merged into current main after successful checks and resolution of material review findings. New work starts from main, not unmerged milestone branches. Negative experiments may be merged as evidence without promoting a failed method.
 

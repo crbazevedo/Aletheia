@@ -1,0 +1,43 @@
+name: Aletheia Lean certification
+on:
+  push:
+    branches: [main, 'research/m06-*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce M05 and test the independent exporter
+        run: |
+          mkdir -p reports
+          python -m unittest discover -s tests -p 'test_lean_bridge.py' -v
+          python -m aletheia.proofs > reports/m05.json
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/m05.json'))
+          for e in r['experiments']:
+              print(e['theory'], json.dumps(e['summary'],sort_keys=True))
+          print('LGG schemas:',sum(len(e['libraries']['lgg']) for e in r['experiments']))
+          PY
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --version
+      - name: Compile certificates and audit axiom dependencies
+        run: |
+          python -m aletheia.lean_bridge reports/m05.json reports/m06 --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m06-lean-evidence
+          path: |
+            reports/m05.json
+            reports/m06/

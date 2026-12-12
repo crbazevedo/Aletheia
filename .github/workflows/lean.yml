@@ -1,7 +1,7 @@
 name: Aletheia Lean certification
 on:
   push:
-    branches: [main, 'research/m06-*', 'research/m07-*', 'research/m08-*']
+    branches: [main, 'research/m06-*', 'research/m07-*', 'research/m08-*', 'research/m10-t-*']
   pull_request:
 permissions:
   contents: read
@@ -62,12 +62,24 @@ jobs:
           assert "tactic 'decide'" in neg and 'error:' in neg
           print('M08: all eight positive declarations certified, false control rejected')
           PY
+      - name: Certify the induced M10-T closure criterion
+        run: |
+          python -m aletheia.theory_transport reports/m10t/report.json --lean-out reports/m10t/Discovered.lean
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          "$lean" reports/m10t/Discovered.lean > reports/m10t/lean.log 2>&1 || { cat reports/m10t/lean.log; exit 1; }
+          cat reports/m10t/lean.log
+          python - <<'PY'
+          from pathlib import Path
+          from aletheia.lean_bridge import audit_output
+          assert audit_output(0,Path('reports/m10t/lean.log').read_text(),['m10t_discovered'])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m06-m08-lean-evidence
+          name: m06-m10t-lean-evidence
           path: |
             reports/m05.json
             reports/m06/
             reports/m07/
             reports/m08/
+            reports/m10t/

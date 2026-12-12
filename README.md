@@ -1,8 +1,8 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.11.1**
+**Structural mathematical discovery — v0.12.0**
 
-Aletheia is a research engine for discovering reusable mathematical definitions, representations, invariants, decompositions and proof schemas. It evaluates whether learned structure improves held-out theorem discovery or representation cost against strong baselines. It is not a general theorem prover, and novel mathematics has not yet been established.
+Aletheia is a research engine for discovering reusable mathematical definitions, representations, invariants, decompositions and proof schemas. It evaluates mathematical strength, explanatory unification, certified generativity, cross-domain transfer, novelty and paid cost against strong baselines. Mathematical correctness is mandatory; computational savings are not a universal veto on scientific gains. It is not a general theorem prover, and novel mathematics has not yet been established.
 
 ## Quick start
 
@@ -22,6 +22,7 @@ python -m aletheia.guarded_transfer reports/m10r1 --lean lean
 python -m aletheia.invariant_ideals reports/m10s-dev.json
 python -m aletheia.obligation_completion reports/m10s2.json
 python -m aletheia.observable_closure reports/m10s3.json
+python -m aletheia.theory_transport reports/m10t/report.json --lean-out reports/m10t/Discovered.lean
 ```
 
 The coordinate CLI accepts bounded JSON coefficient/exponent lists, not executable strings. The external proof-transfer runner uses a trusted, versioned Lean corpus; it is not an untrusted-code sandbox.
@@ -37,7 +38,7 @@ The coordinate CLI accepts bounded JSON coefficient/exponent lists, not executab
 | [tests/](tests/) | Core regression tests |
 | [examples/](examples/) | Structured input examples |
 
-The [research roadmap](research/ROADMAP.md) is the controlling mission. [SKILL.md](SKILL.md) defines the scientific protocol; [AGENTS.md](AGENTS.md) defines coding and merge policy. Applications are clients, not the architecture roadmap.
+The [research roadmap](research/ROADMAP.md) and [prospective scientific superiority contract v2](research/SCIENTIFIC-CRITERIA.md) control the mission. Historical negative decisions and their original gates remain immutable. [SKILL.md](SKILL.md) defines the scientific protocol; [AGENTS.md](AGENTS.md) defines coding and merge policy. Applications are clients, not the architecture roadmap.
 
 ## Evidence and current capability
 
@@ -64,14 +65,18 @@ Credits are capped proof attempts, including training where applicable, not actu
 
 ### Structural-induction development: M10-S (not promoted)
 
-The exact invariant-ideal pilot discovers sound, degree-bounded complete ideals on three development models from DIG. A rejected higher-degree extension no longer destroys a previously checked sound partial abstraction. See [development record](research/M10-S-dev.md), [preregistration](research/M10-S-dev-plan.md) and [local measurements](research/M10-S-dev-results.json). This is development-only: no final held-out family evaluation, no full DIG comparison and no robust cost advantage over the best implemented complete comparator. M10-S2 adds symbolic reachable-path coefficient constraints and constructive refutation witnesses. The active variant uses rank-minimal concrete certificate samples but is slower than direct symbolic interpolation on all three reused development models. [M10-S2 results](research/M10-S2.md). No ReasonGraph dependency: [compatibility audit](research/REASONGRAPH-AUDIT.md) rejects its status and ranking semantics as proof authority. M10-S3 compares demand-driven polynomial closure with full and support lifts, all using exact reachability/observability reduction. Four new DIG development models have matching minimal linear dimensions and complete bounded-degree invariant spaces; 7,878 output checks agree. Demand-driven construction fails the 20% development CPU criterion in every model. [M10-S3 results](research/M10-S3.md). Stop optimizing invariants; next gate M10-T investigates checked cross-family mathematical abstraction and theorem transport. The original +10 percentage-point / 20% paid-cost benefit thresholds remain unchanged; M10-S and M11 remain open.
+The exact invariant-ideal pilot discovers sound, degree-bounded complete ideals on three development models from DIG. A rejected higher-degree extension no longer destroys a previously checked sound partial abstraction. See [development record](research/M10-S-dev.md), [preregistration](research/M10-S-dev-plan.md) and [local measurements](research/M10-S-dev-results.json). This is development-only: no final held-out family evaluation, no full DIG comparison and no robust cost advantage over the best implemented complete comparator. M10-S2 adds symbolic reachable-path coefficient constraints and constructive refutation witnesses. The active variant uses rank-minimal concrete certificate samples but is slower than direct symbolic interpolation on all three reused development models. [M10-S2 results](research/M10-S2.md). No ReasonGraph dependency: [compatibility audit](research/REASONGRAPH-AUDIT.md) rejects its status and ranking semantics as proof authority. M10-S3 compares demand-driven polynomial closure with full and support lifts, all using exact reachability/observability reduction. Four new DIG development models have matching minimal linear dimensions and complete bounded-degree invariant spaces; 7,878 output checks agree. Demand-driven construction fails the 20% development CPU criterion in every model. [M10-S3 results](research/M10-S3.md). Stop optimizing invariants; next gate M10-T investigates checked cross-family mathematical abstraction and theorem transport. M10-S remains unpromoted under its original gates; prospective M10-T claims follow the new scientific contract. M11 remains open.
+
+### M10-T: exact structural explanation (development gate passed)
+
+The engine mined an exact condition for closure composition: DC is a closure iff CD <= DC. Both abstract word proofs were generated and independently compiled in Lean 4.19.0 with no global axioms. Across 5,206 pairs of closures in finite Alexandrov topologies and subgroup lattices, the induced rule recovered 576 valid noncommuting cases missed by the sufficient commutation test, with zero errors. It ties the known exact expert criterion and direct composition test. Four preregistered consequences yield 20,824 consistent checks. [M10-T report](research/M10-T.md), [certification](https://github.com/crbazevedo/Aletheia/actions/runs/49010242214). This is verified known-theory recovery, not novel mathematics or final external theorem-family superiority. The interpretation adapters and target property were chosen manually.
 
 ## Reproducibility
 
 - [Scientific history and evidence index](research/README.md).
 - [Downstream experiment reproduction](experiments/README.md). The earlier coverage/adaptive modules and application Lean certificates were relocated out of the core without discarding evidence.
 - CI runs core and application tests, historical report hashes, the M09 capability regression, independent Lean audits, and M10/M10-R1 external evaluation. Scientific gate failure is distinct from CI failure.
-- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2 and M10-S3 follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
+- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` files) in chronological order (M10-R1 after M10; M10-S-dev, M10-S2, M10-S3 and M10-T follow) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
 
 Reviewed changes are merged into current main after successful checks and resolution of material review findings. New work starts from main, not unmerged milestone branches. Negative experiments may be merged as evidence without promoting a failed method.
 

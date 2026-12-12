@@ -1,0 +1,124 @@
+{
+  "question": "Does separate common-information extendibility for all original subset pairs imply coexistence of common informations for AB and AC, and can exact dual certificates quantify the obstruction?",
+  "theory": "Normalized monotone submodular polymatroids on five variables, individual six-variable and joint seven-variable extensions, known DFZ inequalities (18),(20), iterated k-CI properties. Prospective v2 criteria.",
+  "baseline": "Shannon; Shannon plus complete five-variable Ingleton forms; two separate CI blocks; all 285 separate CI blocks; joint AB/AC extension. DFZ complete five-variable rank theory is the stronger known expert comparator.",
+  "next_question": "Synthesize a projected inequality from a nonextendible configuration without target coefficients, reject known implications against the complete available comparator; use a fresh preregistered domain and avoid further recovery of known five-variable laws. No final M10-T/M11 promotion.",
+  "nodes": [
+    {
+      "id": "M10V.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "The all-separate CI feasible cone uses independent extension blocks sharing base coordinates. A joint CI extension instead imposes Shannon constraints on the same extended ground set including both auxiliaries. Comparable pairs admit a duplicate-variable extension.",
+      "evidence": [
+        "research/M10-V.md",
+        "aletheia/joint_information.py"
+      ]
+    },
+    {
+      "id": "M10V.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For jointly existing deterministic common parts Z of AB and Y of AC, each DFZ18 and DFZ20 gap plus delta_Z+delta_Y is nonnegative. Exact Shannon/equality certificates also imply relaxed determinism penalty inequalities with coefficients (2,3,2,3) and (2,2,2,2), respectively.",
+      "evidence": [
+        "research/M10-V.md",
+        "research/M10-V-witnesses.json",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49015516549"
+      ]
+    },
+    {
+      "id": "M10V.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Two explicit five-variable polymatroids admit CI extensions for every original pair (1-CI) but not a joint CI extension for AB and AC; hence not 2-CI. The base gaps DFZ18=-1/5 and DFZ20=-1/7 respectively at full rank normalized to one. All separate extension blocks are checked exactly, and a joint certificate contradicts each negative value.",
+      "evidence": [
+        "research/M10-V-witnesses.json",
+        "research/M10-V.md",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49015516549/artifacts/16634148262"
+      ]
+    },
+    {
+      "id": "M10V.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All ten normalized LP minima have exact primal and dual certificates: for S,SI,P2,Pall,J, DFZ18 values -1/2,-1/4,-1/5,-1/5,0 and DFZ20 -1/3,-1/5,-1/6,-1/7,0. Pall has 9151 coordinates,47515 inequalities,856 equalities.",
+      "evidence": [
+        "research/M10-V.md",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49015516549/artifacts/16634148262"
+      ]
+    },
+    {
+      "id": "M10V.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "192 generated models and 384 exact interpretation checks agree. Focused CI passed five tests and two generated Lean integer implications, with propext and Quot.sound. First CI test miscount 125 vs 120 was corrected without changing the grammar.",
+      "evidence": [
+        "research/M10-V.md",
+        "tests/test_joint_information.py",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49015516549"
+      ]
+    },
+    {
+      "id": "M10V.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "If all five original variables are constant and Z=Y a fair bit, corrected gaps without determinism equal -2 bits; the assumptions cannot simply be omitted.",
+      "evidence": [
+        "research/M10-V.md",
+        "tests/test_joint_information.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10V.D1"
+      ],
+      "conclusion": "M10V.T1",
+      "assumptions": [
+        "Normalized monotone submodular h on joint extension; exact archived coefficients; deterministic common parts for nonnegative deficits"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-V.md",
+        "research/M10-V-witnesses.json"
+      ]
+    },
+    {
+      "premises": [
+        "M10V.T1",
+        "M10V.E1"
+      ],
+      "conclusion": "M10V.T2",
+      "assumptions": [
+        "Exact checked primal extensions for all original pairs; full CI in hypothetical joint extension"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-V.md",
+        "research/M10-V-witnesses.json"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Exact local-to-joint obstruction synthesis",
+      "decision": "retain scoped v2 structural gain; all-separate vs joint strict witnesses and exact optimal bounds"
+    },
+    {
+      "candidate": "Novel rank inequalities and final external-family superiority",
+      "decision": "not established; targets supplied from DFZ and known k-CI hierarchy; do not promote final M10-T/M11"
+    },
+    {
+      "candidate": "Continue optimizing five-variable rank recovery",
+      "decision": "reject; next test target-free separator synthesis with strongest available known comparators"
+    }
+  ],
+  "limitations": [
+    "Both external goal statements are from the same known DFZ family, not an independent two-family final evaluation.",
+    "LP proposes certificates, exact checking establishes validity; full expert cone already excludes these witnesses.",
+    "No claim that witnesses are matroids or entropic; J tests two selected simultaneous requirements, not full 2-CI.",
+    "Lean proves integer implications with explicit premises, not full entropy or LP primal/dual theory.",
+    "New pinned SciPy dependency and Python 3.11+ discovery environment; no compute-efficiency claim.",
+    "No original mathematical result or autonomous generation of target inequality statements established."
+  ]
+}

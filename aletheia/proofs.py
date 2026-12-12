@@ -178,6 +178,9 @@ def search(start,goal,axioms,library=(),depth=3,cap=6000,bound=80):
                 if work>=cap: stop=True;break
                 work+=1;dst=replace(src,path,substitute(h,env))
                 if size(dst)>bound or dst in parents: continue
+                # Macro search must obey the same bound at every primitive state.
+                if lemma is not None and any(size(replace(src,path,substitute(t,env)))>bound for t in lemma[0]):
+                    continue
                 parents[dst]=(src,path,r,env,lemma)
                 if dst==goal: found=True;break
                 todo.append((dst,d+1))

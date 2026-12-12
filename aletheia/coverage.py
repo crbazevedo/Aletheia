@@ -220,32 +220,76 @@ theorem m07_aggregate (f g h k p q : CPred)
       cbit (h a b c) + cbit (k a b c) + cbit (p a b c) + cbit (q a b c))
     (rows : List CRow) :
     mass f rows + mass g rows = mass h rows + mass k rows + mass p rows + mass q rows := by
+  have shuffle : ∀ a b c d : Nat, (a + b) + (c + d) = (a + c) + (b + d) := by
+    intro a b c d
+    calc
+      (a + b) + (c + d) = a + (b + (c + d)) := Nat.add_assoc a b (c + d)
+      _ = a + ((b + c) + d) := congrArg (fun x => a + x) (Nat.add_assoc b c d).symm
+      _ = a + ((c + b) + d) := congrArg (fun x => a + (x + d)) (Nat.add_comm b c)
+      _ = a + (c + (b + d)) := congrArg (fun x => a + x) (Nat.add_assoc c b d)
+      _ = (a + c) + (b + d) := (Nat.add_assoc a c (b + d)).symm
+  have group4 : ∀ a b c d e f g h : Nat,
+      (a + b) + (c + d) + (e + f) + (g + h) = (a + c + e + g) + (b + d + f + h) := by
+    intro a b c d e f g h
+    calc
+      _ = ((a + c) + (b + d)) + (e + f) + (g + h) :=
+        congrArg (fun n => n + (e + f) + (g + h)) (shuffle a b c d)
+      _ = (((a + c) + e) + ((b + d) + f)) + (g + h) :=
+        congrArg (fun n => n + (g + h)) (shuffle (a + c) (b + d) e f)
+      _ = _ := shuffle ((a + c) + e) ((b + d) + f) g h
   induction rows with
   | nil => rfl
   | cons r rs ih =>
     have hr : atom f r + atom g r = atom h r + atom k r + atom p r + atom q r := by
-      unfold atom
-      simpa only [Nat.mul_add] using congrArg (fun n : Nat => r.2.2.2 * n) (localEq r.1 r.2.1 r.2.2.1)
+      have hrow := congrArg (fun n : Nat => r.2.2.2 * n) (localEq r.1 r.2.1 r.2.2.1)
+      -- Expand only the four distributivity instances, with no automation on propositions.
+      let w := r.2.2.2
+      let x := cbit (f r.1 r.2.1 r.2.2.1)
+      let y := cbit (g r.1 r.2.1 r.2.2.1)
+      let u := cbit (h r.1 r.2.1 r.2.2.1)
+      let v := cbit (k r.1 r.2.1 r.2.2.1)
+      let s := cbit (p r.1 r.2.1 r.2.2.1)
+      let t := cbit (q r.1 r.2.1 r.2.2.1)
+      change w*x + w*y = w*u + w*v + w*s + w*t
+      calc
+        _ = w * (x + y) := (Nat.mul_add w x y).symm
+        _ = w * (u + v + s + t) := hrow
+        _ = w * (u + v + s) + w*t := Nat.mul_add w (u + v + s) t
+        _ = w * (u + v) + w*s + w*t :=
+          congrArg (fun n => n + w*t) (Nat.mul_add w (u + v) s)
+        _ = _ := congrArg (fun n => n + w*s + w*t) (Nat.mul_add w u v)
     calc
       mass f (r :: rs) + mass g (r :: rs) =
-          (atom f r + atom g r) + (mass f rs + mass g rs) := by
-            simp only [mass]; ac_rfl
+          (atom f r + atom g r) + (mass f rs + mass g rs) :=
+        shuffle (atom f r) (mass f rs) (atom g r) (mass g rs)
       _ = (atom h r + atom k r + atom p r + atom q r) +
-          (mass h rs + mass k rs + mass p rs + mass q rs) := by rw [hr, ih]
-      _ = mass h (r :: rs) + mass k (r :: rs) + mass p (r :: rs) + mass q (r :: rs) := by
-            simp only [mass]; ac_rfl
+          (mass h rs + mass k rs + mass p rs + mass q rs) :=
+        (congrArg (fun n => n + (mass f rs + mass g rs)) hr).trans
+          (congrArg (fun n => (atom h r + atom k r + atom p r + atom q r) + n) ih)
+      _ = mass h (r :: rs) + mass k (r :: rs) + mass p (r :: rs) + mass q (r :: rs) :=
+        (group4 (atom h r) (mass h rs) (atom k r) (mass k rs)
+          (atom p r) (mass p rs) (atom q r) (mass q rs)).symm
 #print axioms m07_aggregate
 
 theorem m07_zero_gap (l r p q : Nat) (heq : l = r + p + q) :
     l = r ↔ p = 0 ∧ q = 0 := by
   constructor
   · intro h
-    have hsum : r + (p + q) = r + 0 := by
-      rw [← Nat.add_assoc, ← heq, h, Nat.add_zero]
+    have hsum : r + (p + q) = r + 0 :=
+      (Nat.add_assoc r p q).symm.trans (heq.symm.trans h)
     have hz : p + q = 0 := Nat.add_left_cancel hsum
-    exact Nat.add_eq_zero_iff.mp hz
+    cases p with
+    | zero =>
+      cases q with
+      | zero => exact ⟨rfl, rfl⟩
+      | succ q => cases hz
+    | succ p =>
+      cases q with
+      | zero => cases hz
+      | succ q => cases hz
   · intro h
-    rw [heq, h.1, h.2, Nat.add_zero, Nat.add_zero]
+    exact heq.trans (congrArg (fun n => r + n + q) h.1 |>.trans
+      (congrArg (fun n => r + 0 + n) h.2))
 #print axioms m07_zero_gap
 '''
 
@@ -313,7 +357,9 @@ def certify(out, manifest, lean):
         positive = audit_output(rc, log, manifest['theorems'])
         rc, log = invoke('Negative.lean')
         (out/'Negative.log').write_text(log)
-        negative = rc != 0 and 'error:' in log and 'm07_negative' in log
+        errors = [line for line in log.splitlines() if 'error:' in line]
+        negative = (rc != 0 and bool(errors) and all("tactic 'decide'" in line for line in errors)
+                    and 'm07_negative' in log)
         result['checks'] = {'positive': positive, 'negative': negative}
         if positive and negative:
             result['status'] = 'lean_verified'

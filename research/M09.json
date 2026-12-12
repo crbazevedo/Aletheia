@@ -1,0 +1,89 @@
+{
+  "question": "Can a domain-independent exact coordinate-discovery mechanism recover generating representations from symbolic observable corpora and preserve held-out higher-order polynomial consequences while reducing paid normal-form representation cost?",
+  "theory": "Polynomial identities over QQ; positive Jacobian minor independence certificate; exact coefficient matching. Geometry and symmetric-polynomial synthetic recovery families.",
+  "baseline": "Direct exact primitive-coordinate normalization, fixed expert coordinate dictionary, linear-only ablation. See preregistered M09-plan.md.",
+  "next_question": "M10: external theorem corpus with family-disjoint splits; compare transferable structural induction against direct proof search and conventional lemma reuse at matched total cost, following research/ROADMAP.md. The previous anticipation-specific M09 is deferred as downstream application.",
+  "nodes": [
+    {
+      "id": "M09.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "A witnessed generating coordinate dictionary is a subset g of source polynomials, a nonzero Jacobian minor witness, and exact definitions d_i satisfying f_i=d_i(g).",
+      "evidence": [
+        "aletheia/coordinates.py",
+        "research/M09.md"
+      ]
+    },
+    {
+      "id": "M09.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Over QQ, a full-row-rank Jacobian minor at a rational point implies algebraic independence of the selected polynomial coordinates; checked dictionary reconstruction and injectivity imply P(f)=Q(f) iff P(d)=Q(d) for all polynomial P,Q.",
+      "evidence": [
+        "research/M09.md; written proof using inverse function theorem",
+        "Exact symbolic dictionary reconstruction, not Lean"
+      ]
+    },
+    {
+      "id": "M09.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "In two preregistered synthetic families, learned and expert coordinate dictionaries coincide. All equality partitions agree with direct exact normalization on 906 expressions per family (409965 pairs each). 6 and 39 equality pairs involve formal degree four.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48980279785",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48980279785/artifacts/16618852914",
+        "research/M09.md"
+      ]
+    },
+    {
+      "id": "M09.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Paid normal-form monomial slots: geometry 45025 direct vs 8923 learned and expert, symmetric 32118 vs 7451; 80.1821% and 76.8012% reductions. Both exceed registered 20% threshold. Induction fits 91 and 83 systems versus one expert fit per domain.",
+      "evidence": [
+        "reports/m09.json in CI artifact 16618852914",
+        "research/M09.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M09.D1"
+      ],
+      "conclusion": "M09.T1",
+      "assumptions": [
+        "Exact rational polynomial reconstruction; nonzero Jacobian minor; real polynomial extension"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M09.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "General-purpose mission and predeclared benefit gates",
+      "decision": "adopt; application-specific M09 deferred"
+    },
+    {
+      "candidate": "Restricted independent-coordinate discovery",
+      "decision": "promote only within M09 contract; both gates passed"
+    },
+    {
+      "candidate": "Superior general theorem discovery or total compute efficiency",
+      "decision": "not established"
+    },
+    {
+      "candidate": "New mathematical novelty",
+      "decision": "not established; familiar coordinate systems rediscovered"
+    }
+  ],
+  "limitations": [
+    "Two curated synthetic domains, related higher-order goals, exact explicit source expressions, coordinate subset grammar only.",
+    "All-pair labels computed by partition comparison, not independent solver calls.",
+    "Monomial slot proxy is expanded normal-form representation cost, not arbitrary storage/proof/runtime cost; expert ties and discovery incurs extra work.",
+    "Exact reconstruction uses same SymPy arithmetic; not independent Lean certification or proof of the implementation.",
+    "External corpora, unrestricted definition invention and actual novel mathematics remain open."
+  ]
+}

@@ -21,10 +21,12 @@ def solve(c,**kwargs):
 
 
 def rules(rows,eq):
-    return tuple(rows)+tuple(eq)+tuple(times(r,-1) for r in eq)
+    eq=tuple(eq)
+    return tuple(rows)+eq+tuple(times(r,-1) for r in eq)
 
 
 def verify(rows,eq,n,base,result):
+    rows=tuple(rows);eq=tuple(eq)
     base=tuple(map(Q,base));k=len(base)
     if not 0<k<n:raise ValueError('bad base dimension')
     rr=rules(rows,eq)

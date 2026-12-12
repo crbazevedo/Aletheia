@@ -2,6 +2,10 @@
 
 This document supersedes the application-driven roadmap after M08. Historical records remain immutable. The primary objective is to discover mathematical structures with explanatory and generative power, not to optimize one downstream theory.
 
+## Prospective scientific evaluation contract v2
+
+At the user's direction after M10-S3, [SCIENTIFIC-CRITERIA.md](SCIENTIFIC-CRITERIA.md) replaces a universal cost/coverage-only benefit rule for newly preregistered claims. Historical experiments, thresholds and negative decisions remain unchanged. Mathematical validity and nontriviality are mandatory; scientific strength, explanatory unification, generativity and verified transfer can establish a scoped gain independently of speed, provided a strict comparative claim is proved and costs are disclosed. Expert parity and known recovery are not general superiority.
+
 ## Non-negotiable constraints
 
 - Every research iteration starts from a capability gap of the general discovery system. Anticipation, coverage, optimization and other applications are evaluation domains, not the mission.
@@ -25,7 +29,9 @@ This document supersedes the application-driven roadmap after M08. Historical re
 
 **M10-S3 development status (not promoted):** [finite observable closure](M10-S3.md) certifies minimal linear realizations and complete degree-bounded relations on four fresh DIG-derived development models. The demand-driven method ties the two fully reduced exact baselines in final dimension and fails the 20% development cost threshold in all four. The previous capped path method misses rank on ps5, but the strong exact comparators already close that gap. Stop invariant-optimization experiments; retain their exact capabilities as scoped specializations, not a general discovery result.
 
-**M10-T (next):** induce a common abstract mathematical theory and explicit interpretation maps from distinct theorem families; certify transfer to withheld consequences. Compare with conventional abstraction, existing generic laws and strong theorem proof methods, and establish cost/coverage feasibility on separate development data before freezing two external held-out families. Reject merely renaming or retrieving standard theories as invention. M10-S and M11 remain unpromoted, and the original +10 percentage-point / 20% paid-cost benefit thresholds are unchanged.
+**M10-T (next):** induce a common abstract mathematical theory and explicit interpretation maps from distinct theorem families; certify transfer to withheld consequences. Compare with conventional abstraction, existing generic laws and strong theorem proof methods, and establish cost/coverage feasibility on separate development data before freezing two external held-out families. Reject merely renaming or retrieving standard theories as invention. M10-S and M11 remain unpromoted; the original thresholds govern the historical experiments. New M10-T claims follow prospective v2.
+
+**M10-T development status:** [induced closure-composition theory](M10-T.md) passed its registered scoped criterion: exact equivalence compiled in Lean, verified interpretation transfer to topology and group theory, 576 noncommuting valid pairs beyond commutation, 20,824 related consequence checks. Direct and strongest known exact criterion tie the result. No final external theorem-family superiority or mathematical novelty. Next: fresh externally sourced theorem families and a substantive mathematical strengthening/unifying question not already exhausted by standard abstraction; preregister v2 scientific claim, relevant expert comparator and full costs. Do not optimize closure classification further.
 
 ## Roadmap
 
@@ -33,11 +39,12 @@ This document supersedes the application-driven roadmap after M08. Historical re
 |---|---|---|
 | M09 (reset) | Domain-independent exact coordinate discovery | Two distinct polynomial families; full equality-partition agreement against exact normalization; at least one high-order equality per family; >=20% reduction in paid normal-form monomial slots in each family; report expert and linear-only comparators. |
 | M10-S (reconsidered M10) | Induce and transfer reusable mathematical abstractions, beyond scheduling and synthetic corpora | Fixed external corpus with source provenance, family-disjoint splits, duplicate/leakage audit, no tuning on final evaluation. Demonstrate >=10 percentage-point additional certified coverage at matched total resource budget in >=2 independent held-out families, OR >=20% reduction in paid proof cost with no coverage loss in both; compare direct prover, conventional lemma reuse and a strong domain method. |
-| M11 | Invent new definitions not present as explicit source observables | Generate candidates using typed expression transformations and structural abstraction. Require at least one new, proved, nontrivial definition with consequences in each of two held-out families. Compare against subset-coordinate discovery (M09), proof anti-unification (M05), and a fixed library. Same coverage/cost gates as M10. |
+| M10-T (prospective v2) | Induce common theories with verified interpretations | Fresh external family-disjoint theorem statements, explicit learned structure, proofs and withheld consequences; preregister strict comparative strength, explanatory, unification or generativity gain over relevant baselines. Report cost; no expert-parity superiority claim. |
+| M11 | Invent new definitions not present as explicit source observables | Generate candidates using typed expression transformations and structural abstraction. Require at least one new, proved, nontrivial definition with consequences in each of two held-out families. Compare against subset-coordinate discovery (M09), proof anti-unification (M05), conventional abstractions and strongest applicable theory. Apply v2 gates. |
 | M12 | Integrated theory induction, hypothesis repair and independent certification | At least two cross-family transfer experiments. Certify the induced theory and the claimed held-out consequences with a pinned independent kernel or a domain-specific exact checker with explicit scope; reject known false and under-specified controls. Measure end-to-end coverage/cost against the previous promoted version, not just component ablations. |
 | M13 | Research-grade discovery | Freeze one or more externally sourced substantive unsolved questions with precise scope. A candidate result requires a complete proof, novelty search, independent review/replication, and explicit comparison to known approaches. If no novel result is established, report that outcome; no numerical quota of invented theorems. |
 
-M10–M12 numerical gates are initial research targets, not guaranteed outcomes. Each must specify a precise common cost model and budgets before executing. Changes require a new versioned preregistration and a new untouched evaluation set. No milestone is deemed passed until observed evidence satisfies its contract.
+Historical M10/M10-S numerical gates remain recorded; prospective M10-T/M11/M12 use v2. Specify the primary scientific claim, comparator, cost model and budgets before executing. Changes require a new versioned preregistration and a new untouched evaluation set. No milestone is deemed passed until observed evidence satisfies its contract.
 
 ## Deliverable and operational gate
 

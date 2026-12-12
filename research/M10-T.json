@@ -1,0 +1,99 @@
+{
+  "question": "Can a finite-model hypothesis miner and checked ordered-word proof engine recover a strictly weaker exact condition than commutation for closure composition and transfer the abstract proof?",
+  "theory": "Arbitrary posets and extensive isotone idempotent maps; known closure theory; finite chain and powerset development source, finite Alexandrov topology and subgroup lattice interpretation families.",
+  "baseline": "Unconditional closure, sufficient commutation, exact direct idempotence check and known exact expert one-sided criterion. Prospective v2 scientific criteria, M10-T-plan.md.",
+  "next_question": "Fresh externally sourced family-disjoint theorem statements and a substantive mathematical explanatory/strengthening question with headroom over the strongest existing abstractions; no more closure-classifier optimization. Use scientific contract v2, preserve negative historical outcomes.",
+  "nodes": [
+    {
+      "id": "M10T.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For closure operators C,D on any poset, DC is a closure operator iff CD<=DC pointwise. Source-mined shortest condition in the fixed grammar; both word proofs verified and actual Lean Core compilation with no global axioms under explicit local laws.",
+      "evidence": [
+        "research/M10-T.md",
+        "aletheia/theory_transport.py",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49010242214"
+      ]
+    },
+    {
+      "id": "M10T.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "The same criterion is equivalent to D preserving Fix(C); when it holds DC is the least closure above C,D; both orders close iff commute; exactly the DC order closes iff CD<DC.",
+      "evidence": [
+        "research/M10-T.md#consequences-held-out-from-selection"
+      ]
+    },
+    {
+      "id": "M10T.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "129 source pairs and 42 guard candidates yield three empirical equivalences, CD<=DC selected and proved in both directions. On 5206 evaluation pairs, exact learned/expert/direct agree, recover 576 valid noncommuting pairs missed by commutation, zero false accepts/rejects; 20824 downstream checks agree.",
+      "evidence": [
+        "research/M10-T.md",
+        "tests/test_theory_transport.py",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49010242214/artifacts/16632550597"
+      ]
+    },
+    {
+      "id": "M10T.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Actual pinned Lean 4.19.0 CI accepted generated m10t_discovered with no global axioms. Four local tests passed; malformed proof and invalid map rejected.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49010242214",
+        "research/M10-T.md"
+      ]
+    },
+    {
+      "id": "M10T.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "C adds 0 to a subset if 2 is present; D adds 1 if 0 is present. Both are closures, CD<=DC, DC({2})={0,1,2}, CD({2})={0,2}. Commutation is not necessary for DC closure.",
+      "evidence": [
+        "research/M10-T.md",
+        "generated report witness"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10T.T1"
+      ],
+      "conclusion": "M10T.T2",
+      "assumptions": [
+        "Poset, closure axioms, operator order pointwise; least closure interpretation"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-T.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Prospective scientific evaluation contract v2",
+      "decision": "adopt user-directed revision; preserve prior negative gates; no retroactive promotion"
+    },
+    {
+      "candidate": "Verified exact closure criterion induction",
+      "decision": "retain scoped development capability; strict mathematical strength over commutation, parity with exact expert"
+    },
+    {
+      "candidate": "Final scientific superiority and novelty",
+      "decision": "not established; defer M10-T final gate and M11"
+    },
+    {
+      "candidate": "Repeated optimization of closure classification",
+      "decision": "reject; next test substantive new theorem relations"
+    }
+  ],
+  "limitations": [
+    "Target property and axioms manually selected; bounded word grammar; known theorem rediscovery.",
+    "Public manually generated model families, not independent externally sourced held-out theorem declarations; interpretations not automatically induced.",
+    "Direct and strongest expert baseline tie; no computational gain measured.",
+    "Lean certified the abstract equivalence, not all consequences, adapters or implementation.",
+    "No independent mathematical novelty or general discovery superiority."
+  ]
+}

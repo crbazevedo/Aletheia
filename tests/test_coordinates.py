@@ -30,6 +30,21 @@ class CoordinateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_dictionary(obs,bad)
 
+    def test_verifier_refuses_missing_witness_and_primitive_definitions(self):
+        x=sp.Symbol('x')
+        t0,t1=sp.symbols('t0 t1')
+        obs=(sp.Poly(x,x,domain=sp.QQ),sp.Poly(x*x,x,domain=sp.QQ))
+        bad={'basis':(0,1),'certificate':None,'definitions':(
+            sp.Poly(t0,t0,t1,domain=sp.QQ),sp.Poly(t1,t0,t1,domain=sp.QQ))}
+        with self.assertRaises(ValueError):
+            verify_dictionary(obs,bad)
+        obs,_=corpus('geometry')
+        found,_=discover(obs)
+        for replacement in (obs[-1], found['definitions'][-1].set_domain(sp.ZZ)):
+            bad=dict(found,definitions=found['definitions'][:-1]+(replacement,))
+            with self.assertRaises(ValueError):
+                verify_dictionary(obs,bad)
+
     def test_frozen_evaluation_partitions(self):
         for name in ('geometry','symmetric'):
             r=experiment(name)

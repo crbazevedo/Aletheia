@@ -1,0 +1,148 @@
+{
+  "upstream": "https://github.com/dynaroars/dig",
+  "scope": "Fresh public development models; unguarded exact rational state maps",
+  "models": [
+    {
+      "id": "ps3",
+      "family": "power_sums",
+      "source": "benchmark/c/nla/ps3.c",
+      "blob": "8c069375f15d9e78f90f81237a02e36b1ebc23b2",
+      "vars": [
+        "x",
+        "y"
+      ],
+      "params": [],
+      "initial": [
+        "0",
+        "0"
+      ],
+      "updates": [
+        [
+          "x+(y+1)**2",
+          "y+1"
+        ]
+      ],
+      "degree": 3
+    },
+    {
+      "id": "ps5",
+      "family": "power_sums",
+      "source": "benchmark/c/nla/ps5.c",
+      "blob": "df360c90c8aa99e5cd4f2d3f75c9e7f8e2c47c8f",
+      "vars": [
+        "x",
+        "y"
+      ],
+      "params": [],
+      "initial": [
+        "0",
+        "0"
+      ],
+      "updates": [
+        [
+          "x+(y+1)**4",
+          "y+1"
+        ]
+      ],
+      "degree": 5
+    },
+    {
+      "id": "egcd",
+      "family": "switched_linear",
+      "source": "benchmark/c/nla/egcd.c",
+      "blob": "28cd2f053b9cbe2bf6c561210bfa9478cf4d8c80",
+      "vars": [
+        "x",
+        "y",
+        "a",
+        "b",
+        "p",
+        "r",
+        "q",
+        "s"
+      ],
+      "params": [
+        "u",
+        "v"
+      ],
+      "initial": [
+        "u",
+        "v",
+        "u",
+        "v",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "updates": [
+        [
+          "x",
+          "y",
+          "a-b",
+          "b",
+          "p-q",
+          "r-s",
+          "q",
+          "s"
+        ],
+        [
+          "x",
+          "y",
+          "a",
+          "b-a",
+          "p",
+          "r",
+          "q-p",
+          "s-r"
+        ]
+      ],
+      "degree": 2
+    },
+    {
+      "id": "lcm2",
+      "family": "switched_linear",
+      "source": "benchmark/c/nla/lcm2.c",
+      "blob": "63bb3561e807af2d4e43a8fa45e4bc2f005a0064",
+      "vars": [
+        "a",
+        "b",
+        "x",
+        "y",
+        "u",
+        "v"
+      ],
+      "params": [
+        "a0",
+        "b0"
+      ],
+      "initial": [
+        "a0",
+        "b0",
+        "a0",
+        "b0",
+        "b0",
+        "a0"
+      ],
+      "updates": [
+        [
+          "a",
+          "b",
+          "x-y",
+          "y",
+          "u",
+          "v+u"
+        ],
+        [
+          "a",
+          "b",
+          "x",
+          "y-x",
+          "u+v",
+          "v"
+        ]
+      ],
+      "degree": 2
+    }
+  ]
+}

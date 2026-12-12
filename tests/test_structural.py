@@ -12,6 +12,14 @@ class StructuralTests(unittest.TestCase):
         self.assertEqual(evaluate(('m4',V(0),V(1)),vals,2,EXPERT),tuple(x^y for x,y in rows))
         self.assertEqual(evaluate(('m5',V(0),V(1)),vals,2,EXPERT),tuple(int(x==y) for x,y in rows))
 
+    def test_filter_support_before_proposal_cap(self):
+        from aletheia.structural import proposals
+        x,y=V(0),V(1)
+        a=('and',x,y)
+        b=('not',a)
+        c=('not',('and',('not',x),('not',y)))
+        self.assertEqual(proposals({0:a,1:b,2:c},[0,1,2],(),limit=1),[(a,2)])
+
     def test_invalid_library(self):
         for bad in [(('m0',V(0)),), (('and',V(0)),), (('not',V(1)),), (V(0),)]:
             with self.assertRaises(ValueError):

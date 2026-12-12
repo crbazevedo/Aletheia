@@ -5,9 +5,6 @@ from fractions import Fraction as Q
 from aletheia import separation as s, target_free as t, joint_information as j
 
 class SeparatorTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):cls.report=t.run()
-
     def test_generic_projection(self):
         rows=(((1,1),(2,-1)),((2,1),))
         self.assertEqual(s.separate(rows,(),2,[Q(1)])['status'],'extended')
@@ -17,6 +14,27 @@ class SeparatorTests(unittest.TestCase):
         self.assertTrue(s.verify(rows,(),2,[Q(-1)],r))
         bad=copy.deepcopy(r);bad['certificate'][0][1]='-1'
         with self.assertRaises(ValueError):s.verify(rows,(),2,[Q(-1)],bad)
+
+    def test_iterators_do_not_bypass_extension_check(self):
+        rows=(((2,1),),)
+        invalid={'status':'extended','extension':['1','-1']}
+        with self.assertRaises(ValueError):s.verify(iter(rows),iter(()),2,[Q(1)],invalid)
+        with self.assertRaises(ValueError):s.verify(iter(()),iter(rows),2,[Q(1)],invalid)
+
+    def test_unresolved_comparison_fails_closed(self):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with patch.object(s,'implication',return_value=None):
+            r=t.run()
+        self.assertEqual(r['status'],'unresolved')
+        self.assertTrue(all(c['known_implication'] is None and c['comparison_status']=='unresolved' for c in r['comparison']))
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)/'report.json'
+            with patch.object(t,'run',return_value=r),patch('sys.argv',['test',str(out)]):
+                with self.assertRaises(SystemExit) as e:t.main()
+            self.assertEqual(e.exception.code,1)
+            self.assertEqual(json.loads(out.read_text())['status'],'unresolved')
 
     def test_saved_controls_without_solver(self):
         si=tuple(sorted(set(j.shannon(5)+j.ingleton())))
@@ -31,7 +49,10 @@ class SeparatorTests(unittest.TestCase):
             self.assertTrue(s.verify_implication(tuple(tuple(x) for x in item['cut']),known,item['known_certificate']))
 
     def test_calibration_and_known_theory(self):
-        r=self.report
+        r=t.run()
+        self.assertEqual(r['status'],'development_calibration')
+        self.assertEqual(r['random_unresolved'],0)
+        self.assertEqual(r['fresh_counts'].get('unresolved',0),0)
         self.assertEqual(r['planted_controls'],['separated','separated','extended'])
         self.assertEqual(r['known_rows'],1905)
         self.assertEqual(r['dfz_rows'],1700)

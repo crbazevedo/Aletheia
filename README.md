@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.7.0**
+**Structural mathematical discovery — v0.8.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -24,6 +24,7 @@ python -m aletheia record research/journal.json research/M03.json
 python -m aletheia record research/journal.json research/M04.json
 python -m aletheia record research/journal.json research/M05.json
 python -m aletheia record research/journal.json research/M06.json
+python -m aletheia record research/journal.json research/M07.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -81,7 +82,8 @@ Generic operation-table congruence discovery recovers direct factors, with indep
 - M04: opaque finite factor discovery, checked product isomorphisms, model-level reducedness and compositional witness consistency.
 - M05: [proof-trace anti-unification and checked lemma schemas](research/M05.md). Context-conditioned activation remains open.
 - M06: pinned Lean integration with actual checker evidence and axiom auditing.
-- M07 (next): model-guided proposal adapters and genuine open research.
+- M07: bounded discovery and certification of weighted-coverage laws, reusable exact gap predicates.
+- M08 (next): hypothesis-bearing laws of information-conditioned/adaptive coverage; richer structural discovery. External model proposal APIs remain open.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
 
@@ -100,3 +102,13 @@ python -m aletheia.lean_bridge reports/m05.json reports/m06
 ```
 
 The actual GitHub Actions run certified 57 declarations and rejected all three negative controls. See [M06 report](research/M06.md) for the scope, assumptions, artifact and execution evidence. `--export-only` does not certify. The journal still refuses unqualified `formal_verified` records; kernel verification is recorded separately in the generated evidence manifest and audit report.
+
+## Coverage discovery (M07)
+
+```sh
+python -m aletheia.coverage reports/m07 --export-only
+# With pinned Lean 4.19.0 installed:
+python -m aletheia.coverage reports/m07
+```
+
+The engine generates 15,722 oriented comparisons, retains 756 exact laws, and groups their gaps into 99 classes. Actual CI certified 32 representatives and two generic theorems, with a false control rejected. See [M07](research/M07.md) for the finite scope, failed certification runs, exact baseline comparison, and reproducible evidence. Export alone is not kernel verification.

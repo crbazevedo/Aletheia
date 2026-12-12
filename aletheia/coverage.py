@@ -277,16 +277,25 @@ theorem m07_zero_gap (l r p q : Nat) (heq : l = r + p + q) :
   · intro h
     have hsum : r + (p + q) = r + 0 :=
       (Nat.add_assoc r p q).symm.trans (heq.symm.trans h)
-    have hz : p + q = 0 := Nat.add_left_cancel hsum
-    cases p with
-    | zero =>
-      cases q with
-      | zero => exact ⟨rfl, rfl⟩
-      | succ q => cases hz
-    | succ p =>
-      cases q with
-      | zero => cases hz
-      | succ q => cases hz
+    have cancel : ∀ n x y : Nat, x + n = y + n → x = y := by
+      intro n
+      induction n with
+      | zero => intro x y hxy; exact hxy
+      | succ n ih =>
+        intro x y hxy
+        exact ih x y (Nat.succ.inj hxy)
+    have hr : (p + q) + r = 0 + r :=
+      (Nat.add_comm (p + q) r).trans (hsum.trans (Nat.add_comm r 0))
+    have hz : p + q = 0 := cancel r (p + q) 0 hr
+    have sumZero : ∀ u v : Nat, u + v = 0 → u = 0 ∧ v = 0 := by
+      intro u v hv
+      cases v with
+      | zero => exact ⟨hv, rfl⟩
+      | succ v =>
+        have hb : true = false :=
+          congrArg (fun n : Nat => match n with | 0 => false | _ + 1 => true) hv
+        cases hb
+    exact sumZero p q hz
   · intro h
     exact heq.trans (congrArg (fun n => r + n + q) h.1 |>.trans
       (congrArg (fun n => r + 0 + n) h.2))

@@ -15,3 +15,5 @@ M09 supersedes the prior application-driven roadmap: [mission and gates](ROADMAP
 M10 external benchmark: [plan](M10-plan.md), [executed negative result](M10.md), [record](M10.json), and [frozen corpus](../benchmarks/m10/corpus.json). Global plan ranking is not promoted. Coverage/adaptive application code and certificates moved to [experiments](../experiments/README.md); original research records remain unchanged.
 
 M10-R1 guarded proof transfer: [plan](M10-R1-plan.md), [executed negative result](M10-R1.md), [record](M10-R1.json), [fresh corpus](../benchmarks/m10r1/corpus.json). Append M10-R1 after M10 in the journal. Neither ranking method is promoted. Stop scheduling optimization and reconsider structural induction.
+
+M10-S development: [plan](M10-S-dev-plan.md), [proof and negative results](M10-S-dev.md), [round record](M10-S-dev.json), [measurement-only results](M10-S-dev-results.json), and [development corpus](../benchmarks/m10s/development.json). Append M10-S-dev after M10-R1; do not append the measurement-only JSON as a round. No scientific promotion. Next: counterexample-guided completion before freezing external families.

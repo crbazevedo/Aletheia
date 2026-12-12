@@ -99,8 +99,8 @@ def proposals(best, targets, library, limit=8):
         for t, arity in {normalize(s) for s in subtrees(best[v]) if 3 <= size(s) <= 7}:
             if 1 <= arity <= 2 and t not in library:
                 support.setdefault(t,set()).add(v)
-    return [(t,len(support[t])) for t in sorted(support,
-            key=lambda t:(-len(support[t])*(size(t)-1),repr(t)))[:limit] if len(support[t])>=2]
+    return [(t,len(support[t])) for t in sorted((t for t in support if len(support[t])>=2),
+            key=lambda t:(-len(support[t])*(size(t)-1),repr(t)))[:limit]]
 
 
 def checked(q,n,library,bound,budget,audit=False):

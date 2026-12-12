@@ -1,0 +1,59 @@
+{
+  "question": "Can joint anti-unification of aligned checked proof traces yield reusable lemma schemas?",
+  "theory": "Single-sorted equational rewriting under supplied monoid and semiring-fragment equations.",
+  "baseline": "Primitive BFS, exact fragment reuse, variable abstraction, and relaxed eight-step direct BFS; M05-plan.md.",
+  "next_question": "M06: pinned Lean compilation of generated schemas and held-out proof traces, explicit assumptions, audit dependencies and negative controls.",
+  "nodes": [
+    {
+      "id": "M05.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Substitution and contextual replacement preserve any equality derived by a finite sequence of instances of supplied equational axioms.",
+      "evidence": [
+        "research/M05.md",
+        "aletheia/proofs.py"
+      ]
+    },
+    {
+      "id": "M05.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "Endpoint anti-unification of zero times a = zero and b times zero = zero can produce the false identity x times y = zero; x=y=1 in Nat refutes it.",
+      "evidence": [
+        "aletheia/proofs.py:negative_control",
+        "research/M05.md"
+      ]
+    },
+    {
+      "id": "M05.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Prior M05 session reported 18/18 held-out goals solved by generalized schemas, 10/18 by variable abstraction, 0/18 by exact or three-step direct search; relaxed eight-step direct search solves 18/18. CI reexecution is required to independently confirm the report.",
+      "evidence": [
+        "aletheia/proofs.py:run",
+        "tests/test_proofs.py",
+        "research/M05.md"
+      ]
+    }
+  ],
+  "edges": [],
+  "decisions": [
+    {
+      "candidate": "Joint aligned trace anti-unification",
+      "decision": "retain subject to independent CI reproduction"
+    },
+    {
+      "candidate": "Endpoint generalization as proof",
+      "decision": "reject"
+    },
+    {
+      "candidate": "Lean certification",
+      "decision": "defer to M06"
+    }
+  ],
+  "limitations": [
+    "Only supplied single-sorted equations, synthetic related task templates and aligned forward traces.",
+    "Previous session reported test results; current round must independently reproduce.",
+    "No Lean certification or novel theorem asserted."
+  ]
+}

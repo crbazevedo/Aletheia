@@ -1,0 +1,83 @@
+{
+  "question": "Can M05 proof traces and selected structural results be checked independently in a pinned Lean kernel with explicit premises and fail-closed axiom auditing?",
+  "theory": "Lean 4.19.0 core; fixed equational monoid/semiring fragments over abstract operations and explicitly bound laws, and jointly injective projection families.",
+  "baseline": "M05 custom rewrite checker; positive kernel compilation and three adversarial Lean controls; preregistered M06-plan.md.",
+  "next_question": "M07: model-guided propose/verify/repair loop and Mathlib-native theorem statements in a richer domain; evidence-bound journal promotion and translation correspondence.",
+  "nodes": [
+    {
+      "id": "M06.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "A restricted trace certificate can be rendered as a Lean theorem with local algebraic premises, explicit contextual equality applications and transitive chaining.",
+      "evidence": [
+        "aletheia/lean_bridge.py",
+        "research/M06.md"
+      ]
+    },
+    {
+      "id": "M06.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For jointly injective projections, an existential common clause index satisfying every term equality globally is equivalent to the same index satisfying all projected equalities.",
+      "evidence": [
+        "Generated theorem m06_shared_witness accepted in CI run 48912678233",
+        "research/M06.md"
+      ]
+    },
+    {
+      "id": "M06.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For jointly injective projections, a potentially different sufficient local guard in each projection implies a single target equality globally.",
+      "evidence": [
+        "Generated theorem m06_local_guards accepted in CI run 48912678233",
+        "research/M06.md"
+      ]
+    },
+    {
+      "id": "M06.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Observed actual Lean 4.19.0 CI certification: 35 learned schemas, 18 held-out proof traces, and 4 structural/counterexample declarations; all 57 compiled and audit reported no global axioms. Three negative controls passed.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48912678233",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48912678233/artifacts/16589042701",
+        "GitHub artifact SHA256 48aa2312d5af8143e659f8596d686c60780a752c81288dcac629d62941563d36",
+        "research/M06.md"
+      ]
+    },
+    {
+      "id": "M06.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "M05 coverage independently reproduced (18/18 LGG, 10/18 abstraction, 0/18 exact and direct3, 18/18 direct8); 35 regression unit tests pass.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48912678233",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48912678191"
+      ]
+    }
+  ],
+  "edges": [],
+  "decisions": [
+    {
+      "candidate": "Independent Lean certification adapter",
+      "decision": "promote for restricted grammar"
+    },
+    {
+      "candidate": "Unqualified journal formal_verified status",
+      "decision": "defer until executable evidence integration"
+    },
+    {
+      "candidate": "Endpoint or empirical agreement as proof",
+      "decision": "reject"
+    }
+  ],
+  "limitations": [
+    "Lean core rather than Mathlib-native algebraic interfaces; universe Type 0.",
+    "Explicit local laws and joint injectivity are premises, not newly established axioms or facts of arbitrary models.",
+    "Proof of translator/kernel adapter correctness, full algorithms, arbitrary theories, and evidence-bound journal promotion remain open.",
+    "CI toolchain version pinned; supply chain not fully hash locked.",
+    "Evidence archive retained by GitHub for 90 days; execution summary and code persist in Git.",
+    "No mathematical novelty or general compute advantage claim."
+  ]
+}

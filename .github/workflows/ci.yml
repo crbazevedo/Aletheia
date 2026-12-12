@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install -r requirements-discovery.txt
       - run: python -m unittest discover -s tests -v
       - run: python research/m00_pilot.py > m00-results.json
       - name: Reproduce benchmarks and ledger
@@ -19,8 +20,34 @@ jobs:
           for seed in 0 1 2; do
             python -m aletheia benchmark --seed "$seed" --out "reports/m01-seed$seed.json"
           done
+          python -m aletheia.structural > reports/m02.json
+          python -m aletheia.repair > reports/m03.json
+          echo 'ada92d3ead6ee95d3b51068ac4c5fe7862d99b52a51447c770bd13d50707579a  reports/m03.json' | sha256sum -c -
+          python -m aletheia.factor > reports/m04.json
+          echo 'f10231a0d1cfb62a809c48a8c5583c77dbe2f4cb15f31731cb586f2cf5609ddb  reports/m04.json' | sha256sum -c -
+          python -m aletheia.proofs > reports/m05.json
+          python -m aletheia.coverage reports/m07 --export-only
+          echo '548f1fc9d40cd3c4dca202cfcf45249a92e351647a076c15c6bac87ea771582e  reports/m07/report.json' | sha256sum -c -
+          mkdir -p reports/m08
+          python -m aletheia.adaptive > reports/m08/report.json
+          echo '8e1e15bff46f302c00a370a5df1ecb8fdfa92ad7f696f5e9f05bd086097b9f46  reports/m08/report.json' | sha256sum -c -
+          python -m aletheia.coordinates > reports/m09.json
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/m09.json'))
+          print(json.dumps(r,indent=2))
+          assert r['promotion_gate'], 'regression of previously passed M09 scoped benefit gate'
+          PY
           python -m aletheia record research/journal.json research/M00.json
           python -m aletheia record research/journal.json research/M01.json
+          python -m aletheia record research/journal.json research/M02.json
+          python -m aletheia record research/journal.json research/M03.json
+          python -m aletheia record research/journal.json research/M04.json
+          python -m aletheia record research/journal.json research/M05.json
+          python -m aletheia record research/journal.json research/M06.json
+          python -m aletheia record research/journal.json research/M07.json
+          python -m aletheia record research/journal.json research/M08.json
+          python -m aletheia record research/journal.json research/M09.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

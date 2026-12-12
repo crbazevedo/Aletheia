@@ -1,0 +1,179 @@
+{
+  "question": "Can conditional marginal coverage changes be factored into an information effect and opportunity-consumption effect, with transferable sign conditions and an option-value interpretation?",
+  "theory": "Fixed state-dependent measurable coverage sets, nonnegative finite residual/overlap, conditional probability and expectation, viable histories and feedback. Finite natural-weight oracle and Lean Core mass algebra.",
+  "baseline": "Direct union-mass differences; static nonincrease, information-only sign, loss-only sign; nine signed combinations on binary source; full and parity multiobjective holdout. M08-plan.md.",
+  "next_question": "M09: decision-level interaction of information and preparatory actions; sufficient statistics for portfolios of responses and timing/capacity constraints against an exact finite-horizon dynamic-programming oracle.",
+  "nodes": [
+    {
+      "id": "M08.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "For residual coverage R and consumed overlap L with 0<=L<=R, define I(O)=E_H[R|O]-E_H[R] and J(O)=E_H[L|O]. The posterior marginal change is I-J.",
+      "evidence": [
+        "research/M08.md",
+        "formal/M08.lean for natural-mass algebra"
+      ]
+    },
+    {
+      "id": "M08.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For each feasible observation event O, P_H(O)d(O)=Cov_H(R,1_O)-E_H[L 1_O]. Nonincrease is equivalent to I<=J. Testing every feasible one-step extension characterizes adaptive diminishing returns for this coverage model.",
+      "evidence": [
+        "research/M08.md",
+        "m08_threshold and m08_covariance_balance accepted in CI for denominator-cleared Nat mass scope"
+      ]
+    },
+    {
+      "id": "M08.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "E_H[d]=-E_H[L]; pure observation has zero mean change and nonconstant posterior means produce both positive and negative branches.",
+      "evidence": [
+        "research/M08.md; tower property"
+      ]
+    },
+    {
+      "id": "M08.T3",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "At constant outside payoff m=E_H[R] and fixed action, the value of delaying the choice of b until observing O is G=E_H[(I-J)_+]=(E_H[|I-J|]-E_H[L])/2; 0<=G<=E_H[I_+].",
+      "evidence": [
+        "research/M08.md; elementary payoff maximum and positive-part identity"
+      ]
+    },
+    {
+      "id": "M08.T4",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For a fixed action and threshold payoff, refining the feedback sigma-field cannot decrease G; proof by conditional Jensen. Added as post-hoc diagnostic, not used in selecting the formula.",
+      "evidence": [
+        "research/M08.md"
+      ]
+    },
+    {
+      "id": "M08.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Only coefficients (1,-1) pass binary source. 602548 exact conditional branch comparisons, 379896 partition checks, and 108864 M00 failure checks pass; zero threshold or nonpositive-information guard violations.",
+      "evidence": [
+        "aletheia/adaptive.py",
+        "reports/m08/report.json SHA256 8e1e15bff46f302c00a370a5df1ecb8fdfa92ad7f696f5e9f05bd086097b9f46",
+        "research/M08.md"
+      ]
+    },
+    {
+      "id": "M08.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "In favorable-information action branches, no increase in 29148/58296 binary, 2804/4651 full multiobjective, 1541/2460 parity multiobjective. Post-hoc refinement comparisons 36414 per mode; strict option gains 945 with action and 2239 with pure information, zero violations.",
+      "evidence": [
+        "research/M08.md",
+        "reports/m08/report.json"
+      ]
+    },
+    {
+      "id": "M08.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Actual Lean 4.19.0 CI compiled eight natural-mass declarations with zero global axioms and rejected false control. First run failed strict audit due to propext; repaired explicit arithmetic. 45 regression tests pass.",
+      "evidence": [
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48915888226",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48915888213",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/48915888226/artifacts/16589774057",
+        "research/M08.md"
+      ]
+    },
+    {
+      "id": "M08.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "Equally likely complementary binary successes give a 1/2 increase after c fails despite zero overlap; coincident successes give I=1/2 and J=1 after c succeeds, yielding decrease -1/2 despite favorable information.",
+      "evidence": [
+        "research/M08.md",
+        "test_adaptive.py",
+        "formal/M08Negative.lean rejected in CI"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M08.D1"
+      ],
+      "conclusion": "M08.T1",
+      "assumptions": [
+        "Positive-probability feedback branch; fixed coverage"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M08.md"
+      ]
+    },
+    {
+      "premises": [
+        "M08.D1"
+      ],
+      "conclusion": "M08.T2",
+      "assumptions": [
+        "Fixed candidate and action; integrability"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M08.md"
+      ]
+    },
+    {
+      "premises": [
+        "M08.T2"
+      ],
+      "conclusion": "M08.T3",
+      "assumptions": [
+        "Constant outside payoff equal to prior residual expectation; optional response after fixed action"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M08.md"
+      ]
+    },
+    {
+      "premises": [
+        "M08.T3"
+      ],
+      "conclusion": "M08.T4",
+      "assumptions": [
+        "Same random residual and consumption, nested feedback sigma-fields; conditional Jensen"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M08.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Information minus overlap",
+      "decision": "retain within fixed-set coverage"
+    },
+    {
+      "candidate": "Single-effect sign predictors",
+      "decision": "reject as general criteria"
+    },
+    {
+      "candidate": "Threshold-option value and refinement",
+      "decision": "retain with explicit assumptions; refinement diagnostic post-hoc"
+    },
+    {
+      "candidate": "Novelty and general dynamic policy claims",
+      "decision": "defer pending prior art and independent benchmarks"
+    }
+  ],
+  "limitations": [
+    "Bounded hand-designed primitive effects and grammar; not an autonomous or unrestricted discovery engine.",
+    "Synthetic correlated states, related repeated branches, not population estimates.",
+    "Fixed coverage sets, fixed selected action and candidate; no effect of intervention on other alternatives beyond overlap.",
+    "Natural-mass algebra in Lean only; general conditional probability and option/refinement proofs written, not Mathlib-certified.",
+    "No computational superiority or policy-optimality claim; outside option in T3 is constant and specially chosen.",
+    "Journal promotion remains conservative; CI evidence archives expire."
+  ]
+}

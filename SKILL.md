@@ -1,10 +1,15 @@
 ---
 name: aletheia-structural-discovery
-version: 0.2.0
+version: 0.10.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
 # Operational protocol
+
+## Mission lock (M09)
+
+Read `research/ROADMAP.md` before selecting any question. Aletheia discovers reusable mathematical structures of general explanatory and generative value. Application domains (including anticipation) are evaluation clients, not the roadmap. The next round must close the next general capability gap, not deepen a downstream domain simply because it is familiar. Preregister held-out families, strongest relevant baselines, exact primary metrics, benefit threshold and costs. Passing regression tests is not scientific promotion. A failed benefit gate requires diagnosis, a discriminating repair or reconsideration; never change the threshold after inspecting outcomes or relabel a negative result. Distinguish known rediscovery, unseen-to-system consequences and externally substantiated novelty. Report evidence for each claim and pay definition, discovery and verification costs for total-efficiency claims.
+
 
 Activation: when the user asks to use Aletheia, or says advance in an Aletheia research session. This is a portable protocol, not an installed plugin. Execute one bounded scientific iteration in the current turn. Recover the latest repository state and research records, never invent missing findings.
 
@@ -14,11 +19,43 @@ Activation: when the user asks to use Aletheia, or says advance in an Aletheia r
 2. Mine existing proofs, examples, failed attempts and prior art. Separate known results, plausible novelty and proven novelty. Generate 2–4 competing structures plus null. Use abstraction, factorization, duality, generalization, specialization, quotient, lifting, representation change, composition, invariant extraction, counterexample repair and axiomatic characterization. For each serious candidate state a precise definition, motivating witness, expected consequences and a risky prediction.
 3. Reject tautologies, target-smuggling, unjustified new axioms and mere renaming. Rank by unification, transfer, novelty, testable consequences and complexity. Correctness is a gate. Prefer scientific value before resource optimization, but report resource costs.
 4. Execute the inner loop, then critique results and limitations. Decide promote, retain, repair, reject or defer. Reassess structure rather than merely retry proof search. Record the next discriminating question.
-5. Persist round records and artifacts in Git. Do not erase prior negative results.
+5. Persist round records and artifacts in Git. Do not erase prior negative results. Commit the experimental plan before execution when feasible; label any subsequent diagnostic as post-hoc.
 
 ## Inner loop
 
 Use separate proposer, prover, adversary, experimentalist, formalist and synthesizer roles; these are analysis roles, not independent agents unless separately executed. Derive precise claims. Search small exact counterexamples, degeneracies, dependence changes and boundary cases. Compare same information and target sets, syntax limits and computational budgets; charge definition and auxiliary proof costs. Distinguish representation compression from improved proof/search efficiency. Run real tests and preserve seeds, inputs, outputs and code. If formal tooling is available, compile against pinned dependencies, inspect axioms and exclude sorry/admit. Otherwise mark as proof_written or finite_tested, never formal_verified. Numeric and finite tests do not establish unbounded theorems.
+
+## Structural transfer gate
+
+Separate a definition (syntax, arity, dependencies), its interpretation in a model, an identity (statement and explicit theory or domain), and its evidence. Never treat finite-model semantic collisions as universal identities. A transfer benchmark must freeze the library before evaluation; record both held-out success and failure. Test a null library, a fixed expert library, and the learned library; distinguish fixed syntax bounds, equal inference work, total learning plus inference work, and actual amortized work. On failure record a countermodel and seek a sufficient hypothesis; do not promote the repaired identity until its new scope is checked. Do not infer causal mechanisms from coverage alone.
+
+## Counterexample repair gate
+
+Given P => Q, distinguish positive active instances P and Q from negative active instances P and not Q. Fix the hypothesis grammar before inspecting held-out models. Search sufficient guards as hitting sets of predicates false on counterexamples; require a positive witness and, for conditional statements, exclude guards that imply the conclusion alone in source models. Retain minimal guards and compare with abstaining unconditional, single-predicate and greedy baselines. Record false accepts separately from missed positives, rule complexity, and domain scope. A larger DNF can overfit. Explicitly distinguish source sufficiency, held-out tests and proof. A condition exact on all tested factors may be incomplete on their product: a global shared disjunct is not the same as factor-specific disjuncts. Consider model-level properties, decompositions and proof transfer before declaring a general law. See research/M03.md.
+
+## Factorization and compositional inference gate
+
+When transfer fails, consider quotient maps, direct products and alternative representations. Discover candidates independently of the target law and verify the certificate separately: signatures, joint bijection, and preservation of every operation. Record bounded search completeness separately from certificate validity; absence of a split after a cap is not indecomposability. For a single target term equality, factor-specific sufficient guards can be combined when local sufficiency is established. For a global disjunction of conjunctions of term equalities, compute the intersection of local clause-index witness sets, not merely their individual nonemptiness. Distinguish finite-model verification, a written generic proof of the transport rule, and proof of the local hypotheses. Do not extrapolate to arbitrary first-order formulas. See research/M04.md.
+
+## Proof-schema gate
+
+Align checked proof fragments by primitive rule and redex path. Anti-unify all states with shared mismatch memo, check each generalized transition, and expand every use under its context to primitive steps. Do not infer proof validity from endpoint similarity. Compare against exact memoization and ordinary variable abstraction; charge induction and expansion work and distinguish macro steps from primitive steps. See research/M05.md.
+
+## Independent certification gate (M06)
+
+For supported equational proof traces, generate Lean source using `aletheia.lean_bridge` from a fresh report; do not embed arbitrary certificate-provided source. State every mathematical premise explicitly. Require the pinned compiler, exact expected theorem names, clean transitive axiom audits and passing negative controls. A generated file is not verification. Record actual compiler version, run, hashes and evidence separately. Do not assert the general correctness of the translator or elevate unsupported journal claims. See research/M06.md.
+
+## Closed-loop law discovery gate (M07)
+
+Predeclare a mathematical grammar and generate candidate goals without encoding desired answers. Compare incomplete empirical filtering, direct exact validation and counterexample-guided refinement. Preserve shared refutations and quantify any search cost disadvantage. Factor valid quantitative relations into exact gap objects; minimize definitions, charge reference costs, and distinguish gap equivalence from proof equivalence. Certify predetermined representatives independently and report uncertified classes. Record failed kernel attempts and repairs without weakening the trust policy. Move beyond finite grammars by deriving explicit hypotheses and testing transfer. See research/M07.md.
+
+## Adaptive information and opportunity gate (M08)
+
+Separate state-dependent residual value from opportunity consumption and information updates. Fix the action, candidate, history and payoff before evaluating conditional branches. Use exact direct recomputation as oracle and positive-probability conditioning; compare single-effect baselines and report their sign errors. Distinguish pathwise, conditional and expected monotonicity. Do not infer policy optimality from a marginal decomposition. When claiming option value, state the feasible responses, outside payoff, timing, and costs; a refinement comparison requires the same underlying action and payoff. Separate written probability proofs from kernel-certified denominator-cleared mass identities. Mark post-hoc diagnostics, preserve failed certificates and do not weaken the axiom policy. See research/M08.md.
+
+## Coordinate-structure discovery gate (M09)
+
+Fit a coordinate dictionary from source observables alone; freeze it before the higher-order evaluation corpus is generated. Require exact reconstruction and a positive algebraic-independence witness before comparing canonical identities in the new coordinates. Compare exact direct normalization, supplied expert coordinates and a linear-only ablation; record paid normal-form slots separately from induction work. A failure to find a witness is abstention, not a dependence proof. Exact symbolic checks are not Lean certification. M09 passed its narrow recovery gate; the next milestone must evaluate external family-disjoint theorem corpora and measured proof value, not merely collect more polynomial examples. See research/M09.md and ROADMAP.md.
 
 ## State
 
@@ -37,4 +74,4 @@ For a candidate D, the proxy compression gain is L_T(C) - [K_T(D) + L_(T+D)(C)],
 
 ## Deliverable
 
-State question, alternatives, exact evidence, strongest finding, critical limitation, decisions, changes in graph and next question. Use the local CLI for finite benchmarks, recording and verification. Never claim background work, installed capabilities or verification that did not happen. See README.md and research/M01.json.
+State question, alternatives, exact evidence, strongest finding, critical limitation, decisions, changes in graph and next question. Use the local CLI for finite benchmarks, recording and verification. Never claim background work, installed capabilities or verification that did not happen. See README.md and the latest immutable round in research/.

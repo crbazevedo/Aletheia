@@ -31,6 +31,21 @@ class ProofTests(unittest.TestCase):
         self.assertEqual(m['primitive_steps'],2);self.assertEqual(m['macro_steps'],1)
         self.assertEqual([s[1] for s in p[1]],[(1,0),(1,)])
 
+    def test_macro_cannot_exceed_primitive_state_bound(self):
+        x,y,z=map(M,'xyz')
+        start=Mul(Add(x,y),Mul(E,z))
+        distributed=Add(Mul(x,Mul(E,z)),Mul(y,Mul(E,z)))
+        middle=Add(Mul(x,z),Mul(y,Mul(E,z)))
+        goal=Add(Mul(x,z),Mul(y,z))
+        lemma=derive((start,distributed,middle,goal),
+                     (('dist_l',()),('left_m',(0,1)),('left_m',(1,1))),SEMIRING)
+        a,b,c=map(V,'abc')
+        env={'x':a,'y':b,'z':c}
+        self.assertIsNone(search(substitute(start,env),substitute(goal,env),SEMIRING,
+                                 [lemma],depth=1,bound=7)[0])
+        p,_=search(substitute(start,env),substitute(goal,env),SEMIRING,[lemma],depth=1,bound=11)
+        self.assertEqual(check(p,SEMIRING),substitute(goal,env))
+
     def test_endpoint_generalization_is_not_proof(self):
         r=negative_control()
         self.assertEqual(r['natural_values'],[1,0])

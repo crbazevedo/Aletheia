@@ -1,4 +1,8 @@
+import base64
 import copy
+import json
+from pathlib import Path
+import zlib
 import unittest
 from fractions import Fraction as Q
 from aletheia import joint_information as j
@@ -38,6 +42,21 @@ class JointInformationTests(unittest.TestCase):
         values=[Q(4) if m&(j.Z|j.Y) else Q(1) for m in range(1,128)]
         for n in j.TARGETS:
             self.assertLess(j.exp_dot(j.target(n,True),values),1)
+
+    def test_archived_witnesses_without_lp(self):
+        path=Path(__file__).resolve().parents[1]/'research/M10-V-witnesses.json'
+        data=json.loads(path.read_text())
+        self.assertEqual(sorted(x['target'] for x in data['witnesses']),list(j.TARGETS))
+        self.assertEqual(sorted(data['certificates']),list(j.TARGETS))
+        for w in data['witnesses']:
+            raw=zlib.decompress(base64.b64decode(w['extensions'],validate=True))
+            self.assertEqual(len(raw),32*len(j.pairs()))
+            self.assertTrue(all(48<=d<=57 for d in raw))
+            values=w['base']+[d-48 for d in raw]
+            actual=j.verify_primal('Pall',w['target'],values,w['denominator'])
+            self.assertEqual(actual,Q(w['value']))
+            self.assertLess(actual,0)
+            self.assertTrue(j.verify_certificate(w['target'],data['certificates'][w['target']]))
 
     def test_transfer(self):
         r=j.transfer({n:j.certificate(n) for n in j.TARGETS})

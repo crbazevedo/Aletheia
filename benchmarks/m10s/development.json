@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/dynaroars/dig",
+  "scope": "Unguarded simultaneous polynomial transition models, exact arithmetic; omit unused counters and guards; not full C verification",
+  "models": [
+    {"id":"sqrt1","path":"benchmark/c/nla/sqrt1.c","blob":"9d8ab05bfe11e5f79bbbc27aafac5b0acc86fd13","vars":["a","t","s"],"params":[],"initial":["0","1","1"],"updates":[["a+1","t+2","s+t+2"]],"degree":4},
+    {"id":"cohencu","path":"benchmark/c/nla/cohencu.c","blob":"1e12e01017ef02525fddcf28c7cd179eef1705b3","vars":["n","x","y","z"],"params":[],"initial":["0","0","1","6"],"updates":[["n+1","x+y","y+z","z+6"]],"degree":4},
+    {"id":"geo1","path":"benchmark/c/nla/geo1.c","blob":"bbab422fd6e3cb705af922b5c96042aea0b61cac","vars":["x","y","z"],"params":["u"],"initial":["1","u","u"],"updates":[["x*z+1","y*z","z"]],"degree":4}
+  ]
+}

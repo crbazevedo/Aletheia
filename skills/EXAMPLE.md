@@ -1,0 +1,14 @@
+# Example — after M10-W (illustrative, not an executed council)
+
+Frozen brief: the five-variable target-free separator found two cuts implied by known DFZ; 20 distinct random SI objective optima extended jointly. No mathematical novelty or fresh obstruction. Goal: discover nontrivial structural obstructions beyond a strong known theory without supplying target statements. No final evaluation data exposed. The following are one-author sample interventions, not independent agent outputs or executed experiments.
+
+| Partner | Distinct intervention | Discriminating next move |
+|---|---|---|
+| Carlos | Are we learning a property of information, or a more fundamental principle of composition of existential witnesses? | Define a general local-to-joint compatibility question and test whether the same obstruction mechanism transfers outside information theory. Reject a domain-specific relabeling. |
+| Euclid | Projection fibers may encode compatibility, but pairwise nonempty fibers need not have a common point. What additional relation governs their intersections? | Construct an explicit compatibility object on shared coordinates; test whether its projection detects obstruction not implied by local constraints. |
+| Hermes | Compare the mechanism with marginal consistency / constraint gluing in graphical models. Is there an exact mapping from extension constraints to compatibility conditions? | Use a simple cycle of binary constraints as a known obstruction control; state which properties of polymatroids do not transport. Do not count cycle parity as novel. |
+| Eris | Random SI optima being extendible says nothing about all admissible points; the earlier planted vectors refute the universal claim. Can the search find a point beyond the strongest comparator, or is the comparator incomplete? | Require an exact feasible base under every registered comparator row and a checked projected separator; if implication is unresolved, abstain. |
+| Archimedes | Undirected sampling missed obstructions. Select instances near structural constraint boundaries, not only extreme points selected by random objectives. | Preregister an adversarial generation grammar and planted truth, compare against random sampling at a matched budget, then freeze a new test corpus. |
+| Sophia | Five-variable DFZ is a complete known comparator; another separator there cannot establish new rank inequality mathematics. | End the five-variable recovery loop. Audit six-variable prior art or select a distinct domain with verified headroom before committing resources. |
+
+Director example: retain the abstract compatibility question and the boundary-driven generation hypothesis; reject further five-variable optimization. Begin with a literature and feasibility checkpoint, then preregister one domain and test. None of the proposed tests above has been run. The scientific gate is unchanged.

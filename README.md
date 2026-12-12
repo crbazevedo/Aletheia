@@ -19,6 +19,7 @@ python -m aletheia.coordinates > reports/m09.json
 python -m aletheia.discover_coordinates examples/coordinate-corpus.json
 python -m aletheia.proof_transfer reports/m10 --lean lean
 python -m aletheia.guarded_transfer reports/m10r1 --lean lean
+python -m aletheia.invariant_ideals reports/m10s-dev.json
 ```
 
 The coordinate CLI accepts bounded JSON coefficient/exponent lists, not executable strings. The external proof-transfer runner uses a trusted, versioned Lean corpus; it is not an untrusted-code sandbox.
@@ -59,16 +60,16 @@ The [research roadmap](research/ROADMAP.md) is the controlling mission. [SKILL.m
 
 Credits are capped proof attempts, including training where applicable, not actual runtime or proof size. All provenance and invalid-proof controls passed. Guarded ranking adds no benefit over global ranking; both fail against the domain comparator. The observed expert ceiling and cost floor make the registered improvement unattainable on this corpus. See [M10](research/M10.md), [M10-R1](research/M10-R1.md), [preregistration](research/M10-R1-plan.md) and [CI evidence](https://github.com/crbazevedo/Aletheia/actions/runs/48993599272). The two rejected methods remain reproducible research baselines, not promoted capabilities.
 
-### Next research gate
+### Structural-induction development: M10-S (not promoted)
 
-M10-S replaces tactic scheduling with **induction of reusable mathematical abstractions and checked proof schemas**. Establish benchmark feasibility on separate development data, then freeze fresh external families, strong comparators and paid costs before evaluation. Require a checked abstraction with withheld consequences and the unchanged +10 percentage-point / 20% paid-cost benefit targets. M11 remains open.
+The exact invariant-ideal pilot discovers sound, degree-bounded complete ideals on three development models from DIG. A rejected higher-degree extension no longer destroys a previously checked sound partial abstraction. See [development record](research/M10-S-dev.md), [preregistration](research/M10-S-dev-plan.md) and [local measurements](research/M10-S-dev-results.json). This is development-only: no final held-out family evaluation, no full DIG comparison and no robust cost advantage over the best implemented complete comparator. The next gate is counterexample-guided completion and feasibility calibration before freezing fresh families. The original +10 percentage-point / 20% paid-cost benefit thresholds remain unchanged; M10-S and M11 remain open.
 
 ## Reproducibility
 
 - [Scientific history and evidence index](research/README.md).
 - [Downstream experiment reproduction](experiments/README.md). The earlier coverage/adaptive modules and application Lean certificates were relocated out of the core without discarding evidence.
 - CI runs core and application tests, historical report hashes, the M09 capability regression, independent Lean audits, and M10/M10-R1 external evaluation. Scientific gate failure is distinct from CI failure.
-- The local journal can be rebuilt by recording each immutable `research/M*.json` round in chronological order (M10-R1 after M10) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
+- The local journal can be rebuilt by recording each immutable `research/M*.json` **round record** (exclude measurement-only `*-results.json` files) in chronological order (M10-R1 after M10) with `python -m aletheia record research/journal.json <round.json>`, then `python -m aletheia verify research/journal.json`. The hash chain checks record integrity, not mathematical truth.
 
 Reviewed changes are merged into current main after successful checks and resolution of material review findings. New work starts from main, not unmerged milestone branches. Negative experiments may be merged as evidence without promoting a failed method.
 

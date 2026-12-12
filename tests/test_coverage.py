@@ -46,6 +46,23 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(minimum_dnf(8), ((0, 1, 1),))
         self.assertEqual(g['count'], 37)
 
+    def test_preserves_lean_proxy_name(self):
+        from unittest.mock import patch
+        import subprocess
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            manager=root/'elan'
+            manager.write_text('proxy')
+            proxy=root/'lean'
+            proxy.symlink_to(manager)
+            out=root/'out'
+            m=export(run(),out)
+            with patch('aletheia.coverage.shutil.which',return_value=str(proxy)), patch(
+                    'aletheia.coverage.subprocess.run',
+                    return_value=subprocess.CompletedProcess([],1,stdout='not Lean',stderr='')) as runner:
+                self.assertEqual(certify(out,m,'lean')['status'],'lean_not_verified')
+                self.assertEqual(runner.call_args.args[0][0],str(proxy))
+
     def test_export_and_missing_compiler(self):
         with TemporaryDirectory() as d:
             m = export(run(), d)

@@ -1,0 +1,149 @@
+{
+  "status": "development_only",
+  "scope": "Three reused DIG development models; no fresh holdout or benefit promotion. Exact SymPy 1.14.0, local process CPU; medians of three repetitions. Full local report SHA256 2e07ac5b3106ff6e56edfbd8559d81e2747e9689d42cf34ad5d2d5da2a7d37ae.",
+  "rows": [
+    {
+      "id": "sqrt1",
+      "dimension": 26,
+      "grid4": {
+        "sound": true,
+        "complete": true,
+        "points": 13,
+        "median_cpu_s": 0.03573969499999996,
+        "fit_entries": 455
+      },
+      "grid7": {
+        "sound": true,
+        "complete": true,
+        "points": 13,
+        "median_cpu_s": 0.028595048000000123,
+        "fit_entries": 455
+      },
+      "symbolic_batch": {
+        "sound": true,
+        "complete": true,
+        "paths": 13,
+        "median_cpu_s": 0.03681439900000005,
+        "coefficient_entries": 455,
+        "certificate_entries": 117
+      },
+      "active": {
+        "sound": true,
+        "complete": true,
+        "points": 9,
+        "paths": 9,
+        "median_cpu_s": 0.20131301300000004,
+        "fit_entries": 1575,
+        "coefficient_entries": 315,
+        "certificate_entries": 81
+      }
+    },
+    {
+      "id": "cohencu",
+      "dimension": 57,
+      "grid4": {
+        "sound": true,
+        "complete": true,
+        "points": 13,
+        "median_cpu_s": 0.0944025070000003,
+        "fit_entries": 910
+      },
+      "grid7": {
+        "sound": true,
+        "complete": true,
+        "points": 13,
+        "median_cpu_s": 0.08584416400000006,
+        "fit_entries": 910
+      },
+      "symbolic_batch": {
+        "sound": true,
+        "complete": true,
+        "paths": 13,
+        "median_cpu_s": 0.08600745600000037,
+        "coefficient_entries": 910,
+        "certificate_entries": 169
+      },
+      "active": {
+        "sound": true,
+        "complete": true,
+        "points": 13,
+        "paths": 13,
+        "median_cpu_s": 0.9503390950000004,
+        "fit_entries": 6370,
+        "coefficient_entries": 910,
+        "certificate_entries": 169
+      }
+    },
+    {
+      "id": "geo1",
+      "dimension": 10,
+      "grid4": {
+        "sound": false,
+        "complete": false,
+        "points": 53,
+        "median_cpu_s": 0.10503824999999978,
+        "fit_entries": 1855
+      },
+      "grid7": {
+        "sound": true,
+        "complete": true,
+        "points": 92,
+        "median_cpu_s": 0.1383719059999997,
+        "fit_entries": 3220
+      },
+      "symbolic_batch": {
+        "sound": true,
+        "complete": true,
+        "paths": 13,
+        "median_cpu_s": 0.11702100100000035,
+        "coefficient_entries": 13195,
+        "certificate_entries": 9425
+      },
+      "active": {
+        "sound": true,
+        "complete": true,
+        "points": 25,
+        "paths": 4,
+        "median_cpu_s": 0.2597160289999998,
+        "fit_entries": 11375,
+        "coefficient_entries": 1540,
+        "certificate_entries": 625
+      }
+    }
+  ],
+  "geo1_refutation": {
+    "generator": "x**3*y - x**3 - 11*x**2*y**2/6 + 11*x**2*y/3 - 11*x**2/6 + x*y**3 - 3*x*y**2 + 3*x*y - x - y**4/6 + 2*y**3/3 - y**2 + 2*y/3 + z**4/6 - 5*z**3/3 + 35*z**2/6 - 25*z/3 + 23/6",
+    "path": [
+      0
+    ],
+    "parameters": [
+      5
+    ],
+    "state": [
+      "6",
+      "25",
+      "5"
+    ],
+    "value": "-5180"
+  },
+  "noninductive_true_control": {
+    "initial": [
+      0,
+      0
+    ],
+    "transition": "(x,y)->(y,y)",
+    "candidate": "x",
+    "closure": "fails",
+    "refutation_search": "unproved",
+    "complete_ideal": [
+      "x",
+      "y"
+    ]
+  },
+  "local_tests": {
+    "prior": 4,
+    "new": 4,
+    "passed": 8
+  },
+  "decision": "retain constructive witnesses and exact symbolic batch comparator; active witness refinement rejected as an efficiency improvement; no final M10-S scientific promotion."
+}

@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.5.0**
+**Structural mathematical discovery — v0.6.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -16,11 +16,13 @@ mkdir -p reports
 python -m aletheia.structural > reports/m02.json
 python -m aletheia.repair > reports/m03.json
 python -m aletheia.factor > reports/m04.json
+python -m aletheia.proofs > reports/m05.json
 python -m aletheia record research/journal.json research/M00.json
 python -m aletheia record research/journal.json research/M01.json
 python -m aletheia record research/journal.json research/M02.json
 python -m aletheia record research/journal.json research/M03.json
 python -m aletheia record research/journal.json research/M04.json
+python -m aletheia record research/journal.json research/M05.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -76,8 +78,8 @@ Generic operation-table congruence discovery recovers direct factors, with indep
 - M02: cumulative library induction, stronger prior-library baselines, cross-algebra transfer and scoped identity audit.
 - M03: counterexample-driven bounded hypothesis repair, cross-model tests, and product-composition obstruction.
 - M04: opaque finite factor discovery, checked product isomorphisms, model-level reducedness and compositional witness consistency.
-- M05 (next): anti-unification, proof factorization, reusable lemma schemas and checked proof DAGs. Context-conditioned activation remains open.
-- M06: pinned Lean integration with actual checker evidence and axiom auditing.
+- M05: [proof-trace anti-unification and checked lemma schemas](research/M05.md). Context-conditioned activation remains open.
+- M06 (next): pinned Lean integration with actual checker evidence and axiom auditing.
 - M07: model-guided proposal adapters and genuine open research.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.

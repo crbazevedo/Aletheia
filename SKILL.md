@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.5.0
+version: 0.6.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -31,6 +31,10 @@ Given P => Q, distinguish positive active instances P and Q from negative active
 ## Factorization and compositional inference gate
 
 When transfer fails, consider quotient maps, direct products and alternative representations. Discover candidates independently of the target law and verify the certificate separately: signatures, joint bijection, and preservation of every operation. Record bounded search completeness separately from certificate validity; absence of a split after a cap is not indecomposability. For a single target term equality, factor-specific sufficient guards can be combined when local sufficiency is established. For a global disjunction of conjunctions of term equalities, compute the intersection of local clause-index witness sets, not merely their individual nonemptiness. Distinguish finite-model verification, a written generic proof of the transport rule, and proof of the local hypotheses. Do not extrapolate to arbitrary first-order formulas. See research/M04.md.
+
+## Proof-schema gate
+
+Align checked proof fragments by primitive rule and redex path. Anti-unify all states with shared mismatch memo, check each generalized transition, and expand every use under its context to primitive steps. Do not infer proof validity from endpoint similarity. Compare against exact memoization and ordinary variable abstraction; charge induction and expansion work and distinguish macro steps from primitive steps. See research/M05.md.
 
 ## State
 

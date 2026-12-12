@@ -1,6 +1,6 @@
 ---
 name: aletheia-structural-discovery
-version: 0.8.0
+version: 0.9.0
 description: Discover and critically validate reusable mathematical structures across families of problems.
 ---
 
@@ -43,6 +43,10 @@ For supported equational proof traces, generate Lean source using `aletheia.lean
 ## Closed-loop law discovery gate (M07)
 
 Predeclare a mathematical grammar and generate candidate goals without encoding desired answers. Compare incomplete empirical filtering, direct exact validation and counterexample-guided refinement. Preserve shared refutations and quantify any search cost disadvantage. Factor valid quantitative relations into exact gap objects; minimize definitions, charge reference costs, and distinguish gap equivalence from proof equivalence. Certify predetermined representatives independently and report uncertified classes. Record failed kernel attempts and repairs without weakening the trust policy. Move beyond finite grammars by deriving explicit hypotheses and testing transfer. See research/M07.md.
+
+## Adaptive information and opportunity gate (M08)
+
+Separate state-dependent residual value from opportunity consumption and information updates. Fix the action, candidate, history and payoff before evaluating conditional branches. Use exact direct recomputation as oracle and positive-probability conditioning; compare single-effect baselines and report their sign errors. Distinguish pathwise, conditional and expected monotonicity. Do not infer policy optimality from a marginal decomposition. When claiming option value, state the feasible responses, outside payoff, timing, and costs; a refinement comparison requires the same underlying action and payoff. Separate written probability proofs from kernel-certified denominator-cleared mass identities. Mark post-hoc diagnostics, preserve failed certificates and do not weaken the axiom policy. See research/M08.md.
 
 ## State
 

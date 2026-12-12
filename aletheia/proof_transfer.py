@@ -106,8 +106,8 @@ def learn(rows):
     return tuple(selected), {p: {'support':support[p], 'families':sorted(families[p])} for p in PLANS if support[p]}
 
 
-def tactic(plan, t, extra=()):
-    names = ', '.join((*BASE[t.family], *extra))
+def tactic(plan, t, extra=(), vocabulary=None):
+    names = ', '.join((*(BASE[t.family] if vocabulary is None else vocabulary), *extra))
     simp = f'simp only [{names}]'
     allsimp = f'simp_all only [{names}]'
     v = t.variables[0]
@@ -151,8 +151,8 @@ def invoke(exe, path):
         return 124, output+'\nTIMEOUT\n', round(monotonic()-start,6)
 
 
-def attempt(exe, out, t, plan, extra, forbidden):
-    script = tactic(plan,t,extra)
+def attempt(exe, out, t, plan, extra, forbidden, vocabulary=None):
+    script = tactic(plan,t,extra,vocabulary)
     if any(re.search(r'(?<![\w.])'+re.escape(name)+r'(?![\w.])', script) for name in forbidden):
         raise ValueError('held-out theorem name in proof strategy')
     out.mkdir(parents=True,exist_ok=True)

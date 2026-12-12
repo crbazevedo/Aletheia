@@ -1,6 +1,6 @@
 # Aletheia
 
-**Structural mathematical discovery — v0.8.0**
+**Structural mathematical discovery — v0.9.0**
 
 Aletheia searches for mathematical objects, abstractions and representations that make families of results easier to derive. The research protocol is agent-neutral; the executable core is a finite-algebra discovery and transfer pilot, not a general theorem prover.
 
@@ -25,6 +25,7 @@ python -m aletheia record research/journal.json research/M04.json
 python -m aletheia record research/journal.json research/M05.json
 python -m aletheia record research/journal.json research/M06.json
 python -m aletheia record research/journal.json research/M07.json
+python -m aletheia record research/journal.json research/M08.json
 python -m aletheia verify research/journal.json
 python -m aletheia show research/journal.json
 ```
@@ -83,7 +84,8 @@ Generic operation-table congruence discovery recovers direct factors, with indep
 - M05: [proof-trace anti-unification and checked lemma schemas](research/M05.md). Context-conditioned activation remains open.
 - M06: pinned Lean integration with actual checker evidence and axiom auditing.
 - M07: bounded discovery and certification of weighted-coverage laws, reusable exact gap predicates.
-- M08 (next): hypothesis-bearing laws of information-conditioned/adaptive coverage; richer structural discovery. External model proposal APIs remain open.
+- M08: exact decomposition of conditional marginal coverage into information and overlap consumption; threshold-option value and constructive Lean mass certificates.
+- M09 (next): interaction of information, preparation and multiple responses under timing/capacity constraints; exact dynamic-programming comparison. External proposal APIs remain open.
 
 No external model API is required or wired up. No Lean verification or independent multi-agent execution is claimed. The protocol can be followed by a model manually using the files and CLI.
 
@@ -112,3 +114,14 @@ python -m aletheia.coverage reports/m07
 ```
 
 The engine generates 15,722 oriented comparisons, retains 756 exact laws, and groups their gaps into 99 classes. Actual CI certified 32 representatives and two generic theorems, with a false control rejected. See [M07](research/M07.md) for the finite scope, failed certification runs, exact baseline comparison, and reproducible evidence. Export alone is not kernel verification.
+
+## Adaptive coverage (M08)
+
+```sh
+mkdir -p reports/m08
+python -m aletheia.adaptive > reports/m08/report.json
+# With pinned Lean 4.19.0:
+lean formal/M08.lean
+```
+
+The exact decomposition and sign criterion passed 602,548 branch comparisons; all 379,896 partitions satisfy the expectation and positive-part identities. Eight natural-mass Lean declarations passed the strict axiom audit, with a false control rejected. See [M08](research/M08.md) for the proofs, scope, benchmark, negative results, and evidence. General conditional-expectation and option-value proofs are written, not Lean-certified.

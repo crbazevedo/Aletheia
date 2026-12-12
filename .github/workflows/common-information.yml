@@ -1,0 +1,51 @@
+name: Common information discovery
+on:
+  push:
+    branches: ['research/m10-u-*']
+  pull_request:
+    paths:
+      - 'aletheia/common_information.py'
+      - 'tests/test_common_information.py'
+      - '.github/workflows/common-information.yml'
+      - 'research/M10-U*'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact discovery and interpretation tests
+        run: |
+          python -m unittest discover -s tests -p test_common_information.py -v
+          python -m aletheia.common_information reports/m10u/report.json --lean-out reports/m10u/Discovered.lean
+          sha256sum reports/m10u/report.json reports/m10u/Discovered.lean
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --version | tee reports/m10u/version.log
+      - name: Verify generated integer identities and audit axioms
+        run: |
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          "$lean" reports/m10u/Discovered.lean > reports/m10u/lean.log 2>&1 || { cat reports/m10u/lean.log; exit 1; }
+          cat reports/m10u/lean.log
+          python - <<'PY'
+          from pathlib import Path
+          from aletheia.proof_transfer import audit
+          log=Path('reports/m10u/lean.log').read_text()
+          assert 'version 4.19.0' in Path('reports/m10u/version.log').read_text()
+          for n in [*(f'm10u_k{k}' for k in range(2,7)), 'm10u_compose']:
+              axioms=audit(0,log,n)
+              assert axioms is not None,(n,log)
+              print(n,axioms)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m10u-discovery-evidence
+          path: reports/m10u/

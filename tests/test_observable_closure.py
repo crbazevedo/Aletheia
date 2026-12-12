@@ -31,6 +31,16 @@ class ObservableClosureTests(unittest.TestCase):
                     self.assertEqual(z['Q'].rows,d['Q'].rows)
                     self.assertGreater(oc.predict(m,z)['output_checks'],0)
 
+    def test_reachable_but_unobservable_directions(self):
+        m=inv.model({'vars':['x','y','z'],'params':['u','v','t'],
+                     'initial':['u','v','t'],'updates':[['(y+z)**2','y','z']],'degree':1})
+        for method in ('ambient','support','demand'):
+            z=oc.construct(m,method)
+            self.assertTrue(oc.verify(m,z))
+            self.assertEqual(z['R'].cols,5 if method=='demand' else 7)
+            self.assertEqual(z['Q'].rows,5)
+            self.assertGreater(oc.predict(m,z)['output_checks'],0)
+
     def test_corrupted_certificate(self):
         m=self.models['ps3'];z=oc.construct(m,'demand')
         for key in ('A','Amin','R','Q','B0','Cmin'):

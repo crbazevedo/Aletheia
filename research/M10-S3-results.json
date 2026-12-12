@@ -1,0 +1,304 @@
+{
+  "status": "development_only",
+  "sympy": "1.14.0",
+  "full_local_report_sha256": "5c3ab6ae3865ff72de8024b8bb4d0a3fcdc953e0c91f986df05ccaf39c47a94d",
+  "local_test_result": "4/4 passed, 13.460 s",
+  "timing_scope": "process CPU construction and certificate verification, excludes post-construction output-report and direct prediction diagnostics",
+  "work_order": [
+    "monomial_compositions",
+    "linear_pullbacks",
+    "reachable_actions",
+    "observable_actions"
+  ],
+  "models": [
+    {
+      "id": "ps3",
+      "w": [
+        2,
+        1
+      ],
+      "seed": 10,
+      "ambient": 16,
+      "demand": 16,
+      "min": 10,
+      "relations": [
+        "-6*x + 2*y**3 + 3*y**2 + y"
+      ],
+      "prefix": {
+        "paths": 13,
+        "rank": 9,
+        "exact": 9
+      },
+      "checks": 70,
+      "times": {
+        "ambient": [
+          0.065727109,
+          0.032572877,
+          0.029512690000000008
+        ],
+        "support": [
+          0.03279362599999991,
+          0.030585591999999995,
+          0.03179977199999984
+        ],
+        "demand": [
+          0.10562686300000013,
+          0.06514035800000006,
+          0.06658094400000003
+        ]
+      },
+      "nnz": {
+        "ambient": 120,
+        "support": 120,
+        "demand": 68,
+        "reduced": 47
+      },
+      "work": {
+        "ambient": [
+          16,
+          16,
+          10,
+          10
+        ],
+        "support": [
+          16,
+          32,
+          10,
+          10
+        ],
+        "demand": [
+          16,
+          32,
+          10,
+          10
+        ]
+      },
+      "median_cpu_seconds": {
+        "ambient": 0.032572877,
+        "support": 0.03179977199999984,
+        "demand": 0.06658094400000003
+      }
+    },
+    {
+      "id": "ps5",
+      "w": [
+        4,
+        1
+      ],
+      "seed": 21,
+      "ambient": 66,
+      "demand": 57,
+      "min": 26,
+      "relations": [
+        "30*x - 6*y**5 - 15*y**4 - 10*y**3 + y"
+      ],
+      "prefix": {
+        "paths": 13,
+        "rank": 13,
+        "exact": 20
+      },
+      "checks": 147,
+      "times": {
+        "ambient": [
+          1.311442562,
+          0.8850208140000002,
+          0.8865513639999998
+        ],
+        "support": [
+          1.0107887670000002,
+          0.9916511769999996,
+          1.0168093850000002
+        ],
+        "demand": [
+          6.18925024,
+          2.9525659060000002,
+          2.892706855
+        ]
+      },
+      "nnz": {
+        "ambient": 1771,
+        "support": 1771,
+        "demand": 420,
+        "reduced": 232
+      },
+      "work": {
+        "ambient": [
+          66,
+          66,
+          26,
+          26
+        ],
+        "support": [
+          66,
+          132,
+          26,
+          26
+        ],
+        "demand": [
+          66,
+          114,
+          26,
+          26
+        ]
+      },
+      "median_cpu_seconds": {
+        "ambient": 0.8865513639999998,
+        "support": 1.0107887670000002,
+        "demand": 2.9525659060000002
+      }
+    },
+    {
+      "id": "egcd",
+      "w": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seed": 45,
+      "ambient": 45,
+      "demand": 45,
+      "min": 40,
+      "relations": [
+        "-p*s + q*r + 1",
+        "b - q*x - s*y",
+        "a - p*x - r*y",
+        "a*q - b*p + y",
+        "-a*s + b*r + x"
+      ],
+      "prefix": {
+        "paths": 128,
+        "rank": 40,
+        "exact": 40
+      },
+      "checks": 1485,
+      "times": {
+        "ambient": [
+          0.18914465599999986,
+          0.17011517300000278,
+          0.16002592099999902
+        ],
+        "support": [
+          0.1644277989999985,
+          0.16427511199999856,
+          0.16939413400000092
+        ],
+        "demand": [
+          0.16024862100000092,
+          0.16099075200000001,
+          0.16080233200000293
+        ]
+      },
+      "nnz": {
+        "ambient": 156,
+        "support": 156,
+        "demand": 156,
+        "reduced": 138
+      },
+      "work": {
+        "ambient": [
+          90,
+          90,
+          80,
+          80
+        ],
+        "support": [
+          90,
+          180,
+          80,
+          80
+        ],
+        "demand": [
+          90,
+          180,
+          80,
+          80
+        ]
+      },
+      "median_cpu_seconds": {
+        "ambient": 0.17011517300000278,
+        "support": 0.1644277989999985,
+        "demand": 0.16080233200000293
+      }
+    },
+    {
+      "id": "lcm2",
+      "w": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seed": 28,
+      "ambient": 28,
+      "demand": 28,
+      "min": 27,
+      "relations": [
+        "-2*a*b + u*x + v*y"
+      ],
+      "prefix": {
+        "paths": 128,
+        "rank": 27,
+        "exact": 27
+      },
+      "checks": 924,
+      "times": {
+        "ambient": [
+          0.10051268800000202,
+          0.08762231000000043,
+          0.09053815500000084
+        ],
+        "support": [
+          0.09133293300000034,
+          0.08887963499999785,
+          0.08818584599999824
+        ],
+        "demand": [
+          0.09052447499999872,
+          0.09064998999999929,
+          0.08748279400000314
+        ]
+      },
+      "nnz": {
+        "ambient": 90,
+        "support": 90,
+        "demand": 90,
+        "reduced": 88
+      },
+      "work": {
+        "ambient": [
+          56,
+          56,
+          54,
+          54
+        ],
+        "support": [
+          56,
+          112,
+          54,
+          54
+        ],
+        "demand": [
+          56,
+          112,
+          54,
+          54
+        ]
+      },
+      "median_cpu_seconds": {
+        "ambient": 0.09053815500000084,
+        "support": 0.08887963499999785,
+        "demand": 0.09052447499999872
+      }
+    }
+  ],
+  "future_output_checks_total": 7878,
+  "mismatches": 0,
+  "decision": "retain exact finite saturation; reject demand efficiency and stop invariant optimization; no M10-S promotion"
+}

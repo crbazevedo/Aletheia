@@ -53,6 +53,37 @@ theorem m08_nonpositive_information (w p l a r q : Nat)
     (Nat.le_trans hi (m08_le_add (w*l) (r*q)))
 #print axioms m08_nonpositive_information
 
+-- Explicit constructive arithmetic, avoiding library theorems with propext.
+private theorem m08_swap_middle (a b c : Nat) : a+b+c = a+c+b :=
+  (Nat.add_assoc a b c).trans
+    ((congrArg (fun n : Nat => a+n) (Nat.add_comm b c)).trans
+      (Nat.add_assoc a c b).symm)
+
+private theorem m08_zero_mul (b : Nat) : 0*b = 0 := by
+  induction b with
+  | zero => rfl
+  | succ b ih => exact ih
+
+private theorem m08_succ_mul (a b : Nat) : (a+1)*b = a*b+b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change (a+1)*b+(a+1) = (a*b+a)+(b+1)
+    calc
+      _ = (a*b+b)+(a+1) := congrArg (fun n : Nat => n+(a+1)) ih
+      _ = _ := congrArg (fun n : Nat => n+1) (m08_swap_middle (a*b) b a)
+
+private theorem m08_mul_comm : ∀ a b : Nat, a*b = b*a := by
+  intro a
+  induction a with
+  | zero => intro b; exact m08_zero_mul b
+  | succ a ih =>
+    intro b
+    calc
+      _ = a*b+b := m08_succ_mul a b
+      _ = b*a+b := congrArg (fun n : Nat => n+b) (ih b)
+      _ = _ := rfl
+
 -- The binary failure-branch covariance identity, expressed without subtraction.
 -- w=q+s and r=a+k partition history mass and residual mass respectively.
 theorem m08_covariance_balance (w q s r a k : Nat)
@@ -61,9 +92,8 @@ theorem m08_covariance_balance (w q s r a k : Nat)
     _ = w*(a+k) := (Nat.mul_add w a k).symm
     _ = w*r := congrArg (fun n : Nat => w*n) hr.symm
     _ = (q+s)*r := congrArg (fun n : Nat => n*r) hw
-    _ = q*r+s*r := Nat.add_mul q s r
-    _ = r*q+s*r := congrArg (fun n : Nat => n+s*r) (Nat.mul_comm q r)
-    _ = _ := congrArg (fun n : Nat => r*q+n) (Nat.mul_comm s r)
+    _ = r*(q+s) := m08_mul_comm (q+s) r
+    _ = _ := Nat.mul_add r q s
 #print axioms m08_covariance_balance
 
 -- Two equally weighted states with complementary successes:

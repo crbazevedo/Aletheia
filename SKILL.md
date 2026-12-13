@@ -101,6 +101,10 @@ Distinguish flat original-coordinate projection arity from factorized local rela
 
 Independent local minima need not be jointly attainable. For finite quartets, enumerate rectangular leaf supports, compute exact separate cover minima, and test the maximal safe central join; verify the raw edge tables and preserve a componentwise Pareto frontier rather than scalarizing. M11-A exhausts the binary universe (no obstruction), then finds a strict expanded-alphabet obstruction. Disjoint maximal rectangles at every hidden vertex give a sufficient general-tree gluing condition by splicing; overlapping rectangles need not fail. Distinguish this written theorem, post-hoc checks, and known nonlinear trellis precedents. Do not claim novelty or final external-family promotion without the corresponding evidence. See research/M11-A.md.
 
+## Universal interface compatibility (M11-B)
+
+For a fixed finite support family, distinguish its union-generated lattice's internal meet from ambient intersection. Distributivity is equivalent to every join-irreducible having a membership marker and to universal exact safe-rectangle composition with arbitrary locally exact opposite supports. A canonical incidence relation constructs a negative certificate for a nondistributive family. This does not imply that every particular pair of nondistributive families fails, nor characterize existence of jointly optimal covers. Compare with known finite-lattice and flat-semilattice theory; do not claim originality. See research/M11-B.md. Stop bounded Boolean support enumeration; investigate weighted sufficiency and substantive external transfer.
+
 ## Repository and review gate
 
 Use current main as the base. Review each focused PR, address material findings, verify the exact reviewed head passes relevant checks, and merge it. Close superseded PRs only after confirming ancestry in main. Keep downstream applications in experiments/ and immutable evidence in research/. CI success is not scientific promotion. Do not proceed on unresolved material reviews or failing checks.

@@ -1,0 +1,60 @@
+{
+  "atlas_graphs": 142,
+  "named_graphs": 11,
+  "independent_sets_atlas": 1868,
+  "independent_sets_named": 5506,
+  "bounded_rooted_cases": 2621,
+  "edge_inequalities_checked": 43764,
+  "decompositions": 486,
+  "ray_checks": 382,
+  "unbounded_controls": 65,
+  "seed": 20261213,
+  "source_git_blob": "72aa4e578dddb232dd1afc8c7a9663644a94d4d4",
+  "source_sha256": "30477fc4ed8ab129938d63adcd512a64d52a3db89c0d80f82daf066f4e49ae13",
+  "full_local_report_sha256": "b8fb76b5988c87a06e177047493a714127b5d69e0d73ef82f3fbb547a9f7689e",
+  "posthoc": {
+    "graph": "two edge-swapped K4,4-minus-matching blocks",
+    "vertices": 16,
+    "degree": 3,
+    "root": 0,
+    "minimum_neighborhood_sizes": [
+      3,
+      4,
+      5,
+      5,
+      7,
+      8,
+      8,
+      8
+    ],
+    "regimes": [
+      {
+        "R_from": "1",
+        "cost": "8R-8"
+      },
+      {
+        "R_from": "4/3",
+        "cost": "5R-4"
+      },
+      {
+        "R_from": "3/2",
+        "cost": "3R-1"
+      }
+    ],
+    "exact_rooted_checks": [
+      {
+        "R": "5/4",
+        "delta": "1/2"
+      },
+      {
+        "R": "7/5",
+        "delta": "1/3"
+      },
+      {
+        "R": "2",
+        "delta": "1/5"
+      }
+    ]
+  },
+  "status": "development; no promotion"
+}

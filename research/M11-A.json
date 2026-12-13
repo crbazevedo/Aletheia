@@ -1,0 +1,106 @@
+{
+  "question": "Do independently minimum hidden domains on a fixed leaf tree necessarily admit simultaneous realization outside group codes?",
+  "theory": "Finite nonempty relations on a quartet, arbitrary binary edge relations, rectangular leaf supports, exact local cover minima, safe central products, componentwise Pareto feasibility. Post-hoc maximal-rectangle partition theorem for general leaf trees.",
+  "baseline": "Exact independent local set-cover minima; maximal safe central pair criterion; direct raw edge table acceptance; established nonlinear trellis and Boolean factorization theory (10.1109/18.661506, 10.1038/s41598-022-12611-9).",
+  "next_question": "Identify intrinsic compatibility obstructions in overlapping maximal rectangles and compare with established trellis/factorization theory; transport to genuinely distinct external theorem families rather than optimize this finite search. No final M11 promotion.",
+  "nodes": [
+    {
+      "id": "M11A.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For any finite nonempty quartet relation T, two chosen collections F,G of nonempty rectangular leaf supports realize T iff the union of all products U x V contained in T (U in F,V in G) equals T. Separate minimum domains equal minimum local covers by U x N(U) and their transposes.",
+      "evidence": [
+        "research/M11-A.md",
+        "aletheia/rectangle_gluing.py"
+      ]
+    },
+    {
+      "id": "M11A.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All 65535 nonempty binary quartet relations admit their independently minimum domain pair; all 67 binary group codes included. Exact set-cover DP agrees and raw edge tables checked. No binary obstruction.",
+      "evidence": [
+        "research/M11-A-results.json",
+        "tests/test_rectangle_gluing.py",
+        "research/M11-A-plan.md"
+      ]
+    },
+    {
+      "id": "M11A.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "The explicit 2x3-by-2x3 quartet relation mask 65630339003 has unique local support minima (5,4) which cannot coexist. Its exact Pareto frontier is {(5,5),(6,4)}. One forbidden-cell argument excludes the minimum pair; fooling sets and exhaustive choice checks establish local minima and uniqueness.",
+      "evidence": [
+        "research/M11-A.md",
+        "research/M11-A-results.json",
+        "tests/test_rectangle_gluing.py"
+      ]
+    },
+    {
+      "id": "M11A.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Registered larger alphabet development corpus: 896 proposals, 890 distinct nonempty relations, 889 attainable and one obstruction, no unresolved. Four local tests pass; report SHA256 4515dc24c0ef3424cc6d76a4d9786873e3ffaa968bd4a184877b2efec4c42fb1.",
+      "evidence": [
+        "research/M11-A2-plan.md",
+        "research/M11-A-results.json",
+        "tests/test_rectangle_gluing.py"
+      ]
+    },
+    {
+      "id": "M11A.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For any finite nonempty relation on a leaf tree, if maximal nonempty rectangles across each hidden vertex's branch partition are pairwise disjoint, all minimum hidden-domain sizes are simultaneously attained by maximal-rectangle states and projected edge pairs. Conditioning supplies the lower bound; one-branch equivalence and iterative edge splicing supply exactness. This condition is sufficient, not necessary.",
+      "evidence": [
+        "research/M11-A.md#post-hoc-structural-theorem-maximal-rectangle-partitions"
+      ]
+    },
+    {
+      "id": "M11A.E3",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "Post-hoc diagnostic on reused corpora: 1851 binary relations (1784 non-group) and 28 expanded relations have disjoint maximal rectangles at both vertices; all canonical safe joins are exact. Binary mask 7 shows the property is not necessary, mask 37 shows a non-group example.",
+      "evidence": [
+        "research/M11-A.md#post-hoc-structural-theorem-maximal-rectangle-partitions"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M11A.T1",
+        "M11A.E2"
+      ],
+      "conclusion": "M11A.X1",
+      "assumptions": [
+        "Explicit relation mask and exact local cover certificates"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-A.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Universal local-minimum simultaneous realizability for arbitrary finite leaf relations",
+      "decision": "reject by exact quartet counterexample; preserve exhaustive binary negative"
+    },
+    {
+      "candidate": "Exact safe-rectangle compatibility and Pareto certificate",
+      "decision": "retain bounded instrument and scoped mathematical result"
+    },
+    {
+      "candidate": "Disjoint maximal rectangles",
+      "decision": "retain written sufficient-condition theorem; not necessary; further prior-art review required"
+    }
+  ],
+  "limitations": [
+    "Known nonlinear trellis conflicts and related Boolean factorization; originality of exact theorem/witness not established.",
+    "Generated development instances, no independent external theorem-family gate.",
+    "Post-hoc partition diagnostic reuses the corpus, not a new held-out experiment.",
+    "Written proofs and finite exact checking, not Lean or independent human/LLM review.",
+    "No runtime advantage or autonomous theory-invention claim; implementation bounded to equal side shapes with at most six tuples."
+  ]
+}

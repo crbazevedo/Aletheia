@@ -1,0 +1,96 @@
+{
+  "model_missing_rays": {
+    "square:1/1": 0,
+    "square:3/4": 4,
+    "square:1/2": 4,
+    "simplex2:1/1": 0,
+    "simplex2:3/4": 2,
+    "simplex2:1/2": 2,
+    "simplex3:1/1": 0,
+    "simplex3:3/4": 3,
+    "simplex3:1/2": 3,
+    "simplex3:1/2+1": 2,
+    "simplex3:1/2+2": 1
+  },
+  "groups": {
+    "bipartite:k=1": {
+      "cases": 121,
+      "missing_facets": 441,
+      "strict_cases": 64,
+      "repair_cost_sum": 133,
+      "checks": 13987,
+      "observed_test_rows": 2232,
+      "full_facet_rows": 1089
+    },
+    "tripartite:k=0": {
+      "cases": 125,
+      "missing_facets": 3032,
+      "strict_cases": 117,
+      "repair_cost_sum": 600,
+      "checks": 232266,
+      "observed_test_rows": 4096,
+      "full_facet_rows": 3375
+    },
+    "tripartite:k=1": {
+      "cases": 125,
+      "missing_facets": 1856,
+      "strict_cases": 81,
+      "repair_cost_sum": 244,
+      "checks": 276880,
+      "observed_test_rows": 9511,
+      "full_facet_rows": 3375
+    },
+    "tripartite:k=2": {
+      "cases": 125,
+      "missing_facets": 512,
+      "strict_cases": 27,
+      "repair_cost_sum": 56,
+      "checks": 74056,
+      "observed_test_rows": 8938,
+      "full_facet_rows": 3375
+    },
+    "tripartite:k=3": {
+      "cases": 125,
+      "missing_facets": 0,
+      "strict_cases": 0,
+      "repair_cost_sum": 0,
+      "checks": 0,
+      "observed_test_rows": 3375,
+      "full_facet_rows": 3375
+    }
+  },
+  "totals": {
+    "cases": 621,
+    "missing_facets": 5841,
+    "strict_cases": 289,
+    "checks": 597189
+  },
+  "repair_profiles": 133,
+  "repair_subsets": 38005,
+  "repaired_cases_checked": 621,
+  "noisy_square_witness": {
+    "models": [
+      "square:1/2",
+      "square:1/2"
+    ],
+    "k": 1,
+    "facet_indices": [
+      0,
+      0
+    ],
+    "witness": [
+      5,
+      -3,
+      0,
+      -3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_value": -1,
+    "test_min": 1
+  },
+  "controls": "passed"
+}

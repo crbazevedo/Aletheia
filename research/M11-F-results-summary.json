@@ -1,0 +1,41 @@
+{
+  "profiles": 80,
+  "primal_inequalities": 57855,
+  "dual_coefficients": 13095,
+  "regimes": {
+    "star": 37,
+    "alternating": 43,
+    "tie": 0
+  },
+  "max_lp_abs_error": 1.0480505352461478e-13,
+  "corruption_controls": 160,
+  "ternary": {
+    "tensor": [
+      "-1",
+      "1",
+      "1",
+      "1",
+      "-1/3",
+      "-1/3",
+      "1",
+      "-1/3",
+      "-1/3"
+    ],
+    "active_constraints": 10,
+    "active_rank": 8,
+    "minimum_mass": "5/3",
+    "negative_normalized": "3/5",
+    "simultaneous_cover_cost": "4",
+    "layer_cover_cost": "20/3",
+    "strict_gap": "8/3"
+  },
+  "versions": {
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "source_git_blob": "55a4d02d240d01b030245c4d7b73db8df250a94d",
+  "source_sha256": "3acff1e3614ed81a15259d9cc6d91d9b8eb405c50088a64da9bc680d1814b7d2",
+  "full_report_sha256": "3c703f074e42927040b3e422e93b7a2f08008f58d26083cfe281579847e87207",
+  "status": "development; not promoted"
+}

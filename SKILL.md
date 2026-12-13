@@ -13,6 +13,10 @@ Read `research/ROADMAP.md` and `research/SCIENTIFIC-CRITERIA.md` before selectin
 
 Activation: when the user asks to use Aletheia, or says advance in an Aletheia research session. This is a portable protocol, not an installed plugin. Execute one bounded scientific iteration in the current turn. Recover the latest repository state and research records, never invent missing findings.
 
+## Intellectual partners
+
+For a high-leverage scientific choice, use `skills/README.md` and `skills/BRIEF.md` to select two or three complementary advisory lenses. Read the chosen standalone `SKILL.md` files. Follow the intellectual-partner collaboration contract in `research/HARNESS.md`; preserve dissent, distinguish proposed from executed tests, and never promote a result from partner agreement. Use genuinely isolated contexts only when the runtime supports them. Otherwise report one-model perspectives. The partners stimulate questions and hypotheses; the existing harness remains responsible for preregistration, execution and certification.
+
 ## Outer loop
 
 1. Recover the current theory, problem queue, typed graph, evidence and decisions. Choose one scientific question and at most two benchmarks. Declare admissible assumptions, strong baseline, search budgets, held-out tasks and decision criteria before execution. Do not claim blinding when not real.

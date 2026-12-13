@@ -86,6 +86,10 @@ Two known DFZ inequalities distinguish separate from joint common-information wi
 
 The [research harness v3](research/HARNESS.md) adapts publicly documented Alpöge/Claude, Prove2Me and BootLoops principles; no external harness runtime dependency. A reusable exact [separator](aletheia/separation.py) accepts an extension problem and base point without a desired target inequality. On two planted M10-V obstruction vectors, it generated two valid cuts, both exactly implied by the complete five-variable DFZ comparator (1,905 rows); 20 fresh distinct random SI objective optima were all jointly extendible. No novelty claim. [Report](research/M10-W.md), [persistent certificates](research/M10-W-controls.json). Next: new domain/stronger known comparator and adversarial source selection rather than more five-variable recovery.
 
+## Intellectual partners
+
+Six standalone research-partner skills support scientific direction, structural abstraction, rigorous analogy, constructive disagreement, exact experiments and scientific taste. See the [partner library](skills/README.md), [standalone prompts](skills/PROMPTS.md), [mission brief](skills/BRIEF.md) and [illustrative exchange](skills/EXAMPLE.md). Their questions and proposals feed the existing [research harness](research/HARNESS.md), without adding a new runtime or granting proof authority. They are advisory lenses, not independently deployed agents.
+
 ## Reproducibility
 
 - [Scientific history and evidence index](research/README.md).

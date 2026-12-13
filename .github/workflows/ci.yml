@@ -66,6 +66,11 @@ jobs:
           python -m aletheia record research/journal.json research/M10-V.json
           python -m aletheia.target_free reports/m10w/report.json
           python -m aletheia record research/journal.json research/M10-W.json
+          python -m aletheia.binary_gluing > reports/m10x.txt
+          python -m aletheia.holonomy > reports/m10y.json
+          echo 'd3ef7de2d0b6b336e733cf1c250645472afae521661a3b079f24c3da0cd25dec  reports/m10y.json' | sha256sum -c -
+          python -m aletheia record research/journal.json research/M10-X.json
+          python -m aletheia record research/journal.json research/M10-Y.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

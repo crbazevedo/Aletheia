@@ -1,0 +1,39 @@
+{
+  "question": "Can local-to-joint obstruction discovery transfer to binary equality/disequality constraints?",
+  "theory": "Finite signed simple graphs, binary XOR constraints.",
+  "baseline": "Pairwise edge feasibility and known signed-graph balance; exhaustive assignments.",
+  "next_question": "M10-Y sharp fundamental-obligation order beyond binary XOR.",
+  "nodes": [
+    {
+      "id": "M10X.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Binary edge constraints admit a global assignment iff every closed walk has even XOR; odd closed walk certifies infeasibility.",
+      "evidence": [
+        "research/M10-X.md",
+        "Harary 1953, On the notion of balance of a signed graph"
+      ]
+    },
+    {
+      "id": "M10X.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "729 four-vertex signed simple graphs, 393 feasible and 336 infeasible. Python exhaustive regression including corruption controls passed in CI 49046642328, independent JavaScript assignment counts agree.",
+      "evidence": [
+        "research/M10-X.md",
+        "https://github.com/crbazevedo/Aletheia/actions/runs/49046642328",
+        "tests/test_binary_gluing.py"
+      ]
+    }
+  ],
+  "edges": [],
+  "decisions": [
+    {
+      "candidate": "Signed-graph transfer",
+      "decision": "retain as bounded known-theory calibration, no novelty or final promotion"
+    }
+  ],
+  "limitations": [
+    "Finite generated grammar; known balance theorem; sequential perspectives; bounded valid-input experiment."
+  ]
+}

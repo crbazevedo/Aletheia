@@ -41,3 +41,5 @@ M11-B: [universal compatibility theorem](M11-B.md), [plan](M11-B-plan.md), [reco
 M11-C: [plan](M11-C-plan.md), [weighted sufficiency and sharp retention](M11-C.md), [round record](M11-C.json), [measurements](M11-C-results.json). Append after M11-B. Known semiring regularity, exact one-sided guarantees, no final promotion. Report JSON is not a round.
 
 Strategic checkpoint: [scientific reorientation](SCIENTIFIC-REORIENTATION.md), including the exploratory distinction between intrinsic and representation-induced loss and exact paired-retention witnesses. Not a new journal round or promoted milestone.
+
+M11-D: [plan](M11-D-plan.md), [prior art, facet completion law and proofs](M11-D.md), [round record](M11-D.json), [results](M11-D-results.json), [reproduction script](m11d_completion.py). Append after M11-C. Finite polyhedral derived result, known generalized maximal tensor product and extreme-ray theory; no final promotion. The strategic checkpoint is not a separate journal round.

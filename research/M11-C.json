@@ -1,0 +1,108 @@
+{
+  "question": "What algebraic property makes locally sufficient fixed weighted interfaces compose, and can the same structure quantify sharp worst-case loss?",
+  "theory": "Matrices over unital semirings, von Neumann regularity, nonnegative rational primal/dual certificates, tropical residuation; exact fixed-interface factorization, not optimized rank.",
+  "baseline": "Boolean support-only sufficiency, established regular matrix and generalized inverse theory, exact monomial-submatrix classification and finite tropical coefficient enumeration.",
+  "next_question": "Find a substantive externally sourced consequence of weighted sufficiency; investigate sharp pair-specific and multi-interface loss rather than more toy enumeration. No final promotion.",
+  "nodes": [
+    {
+      "id": "M11C.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For any fixed matrix A over a unital semiring, every local factorization M=AP=QB admits M=AHB for arbitrary opposite B iff there exists K with AKA=A. The canonical choice M=B=A proves necessity.",
+      "evidence": [
+        "research/M11-C.md",
+        "10.1016/j.laa.2008.02.015"
+      ]
+    },
+    {
+      "id": "M11C.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For nonnegative A the maximum alpha in [0,1] with alpha A<=AKA<=A, K>=0, is attained and is the exact best uniform entrywise multiplicative retention for every locally factorizable M and arbitrary B; H=KQ gives the bound, canonical M=B=A shows sharpness.",
+      "evidence": [
+        "research/M11-C.md",
+        "aletheia/weighted_interfaces.py"
+      ]
+    },
+    {
+      "id": "M11C.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "Upper triangular all-one A_n is Boolean and log-support max-plus regular but its ordinary nonnegative worst-case retention is exactly 1/n. Thus support regularity alone gives no positive dimension-independent weighted retention.",
+      "evidence": [
+        "research/M11-C.md",
+        "tests/test_weighted_interfaces.py"
+      ]
+    },
+    {
+      "id": "M11C.T3",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Max-plus effective residual coefficients obtained by the minimum entrywise bounds yield the largest safe product AKA; its finite-entry additive deficit is the optimal universal worst-case additive guarantee. Lost finite entries imply infinite deficit.",
+      "evidence": [
+        "research/M11-C.md",
+        "aletheia/weighted_interfaces.py"
+      ]
+    },
+    {
+      "id": "M11C.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "145 nonnegative exact optima: 42 regular,100 partial,3 zero. All 81 tropical 2x2 cases exact; 50625 candidate coefficients checked. Eight chain cases match 1/n; 64 constructed transfer tests pass. Three unit tests including post-hoc tropical finite/infinite loss and invalid input pass. Report hash 317dab49b77cd2e88649e797c867b4f8b255037e50de7f68cdb707ff80797780.",
+      "evidence": [
+        "research/M11-C-results.json",
+        "tests/test_weighted_interfaces.py",
+        "research/M11-C.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M11C.T1"
+      ],
+      "conclusion": "M11C.T2",
+      "assumptions": [
+        "Nonnegative entrywise order, multiplication monotonicity; exact optimum and canonical test"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-C.md"
+      ]
+    },
+    {
+      "premises": [
+        "M11C.T2"
+      ],
+      "conclusion": "M11C.X1",
+      "assumptions": [
+        "Triangular family, different semiring operations, explicit upper and lower bounds"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-C.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Boolean support-only transfer",
+      "decision": "reject by sharp triangular family"
+    },
+    {
+      "candidate": "Semiring regularity and quantitative defect",
+      "decision": "retain scoped written theorem and exact certificate instrument; known theory comparison prevents novelty claim"
+    },
+    {
+      "candidate": "Final M11",
+      "decision": "not established; external independent theorem families and originality review missing"
+    }
+  ],
+  "limitations": [
+    "Known regular matrices and tropical residuation; no exhaustive prior-art audit.",
+    "Finite generated development cases; no external-family promotion or independent agents.",
+    "General proofs written, not Lean; numerical LP only proposer with exact rational checking.",
+    "Weighted retention is entrywise, not normalized probability or information divergence; no pair-specific optimum claim.",
+    "All registered tropical 2x2 instances exact; two negative cases are post-hoc. No runtime superiority."
+  ]
+}

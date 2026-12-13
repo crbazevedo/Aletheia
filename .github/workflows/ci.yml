@@ -80,6 +80,9 @@ jobs:
           python -m aletheia.interface_lattice > reports/m11b.json
           echo 'b3c31b6965da29d86ad2ef1e9820c7a82c8d0da57b8e0d441bfb88b5250bf4ca  reports/m11b.json' | sha256sum -c -
           python -m aletheia record research/journal.json research/M11-B.json
+          python -m aletheia.weighted_interfaces > reports/m11c.json
+          echo '317dab49b77cd2e88649e797c867b4f8b255037e50de7f68cdb707ff80797780  reports/m11c.json' | sha256sum -c -
+          python -m aletheia record research/journal.json research/M11-C.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

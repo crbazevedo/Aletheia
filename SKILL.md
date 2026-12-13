@@ -97,6 +97,10 @@ Represent local obligations in a common interface. For bijective edge maps, repl
 
 Distinguish flat original-coordinate projection arity from factorized local relation arity, hidden domain cardinality, total representation size and solver cost. In a finite group code on a fixed leaf tree, supported subgroups give exact coset states; vertex conditioning gives rectangles, and representative splices prove cardinality lower bounds even against arbitrary binary relations. Verify all boundary behaviors through a separate raw-table evaluator; check the rectangle cover and lower witness independently of the constructor. M10-Z recovers known graphical-code dimensions and refutes bounded flat arity at fixed treewidth and hidden alphabet. Do not extrapolate simultaneous quotient optimality to arbitrary relations without proof. See research/M10-Z.md; next test simultaneous local rectangle-cover minima outside group codes.
 
+## Simultaneous interface compatibility (M11-A)
+
+Independent local minima need not be jointly attainable. For finite quartets, enumerate rectangular leaf supports, compute exact separate cover minima, and test the maximal safe central join; verify the raw edge tables and preserve a componentwise Pareto frontier rather than scalarizing. M11-A exhausts the binary universe (no obstruction), then finds a strict expanded-alphabet obstruction. Disjoint maximal rectangles at every hidden vertex give a sufficient general-tree gluing condition by splicing; overlapping rectangles need not fail. Distinguish this written theorem, post-hoc checks, and known nonlinear trellis precedents. Do not claim novelty or final external-family promotion without the corresponding evidence. See research/M11-A.md.
+
 ## Repository and review gate
 
 Use current main as the base. Review each focused PR, address material findings, verify the exact reviewed head passes relevant checks, and merge it. Close superseded PRs only after confirming ancestry in main. Keep downstream applications in experiments/ and immutable evidence in research/. CI success is not scientific promotion. Do not proceed on unresolved material reviews or failing checks.

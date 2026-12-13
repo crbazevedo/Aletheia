@@ -93,6 +93,10 @@ Read research/HARNESS.md alongside the scientific criteria v2. Distinguish known
 
 Represent local obligations in a common interface. For bijective edge maps, replay rooted closed walks and intersect their fixed sets; do not confuse individual or pairwise feasibility with joint existence. Quantify minimal incompatible subfamilies relative to a declared obligation family, not arbitrary proofs or edge cores. A proof of a sharp bound requires an upper bound and a realizing family; random tests alone cannot establish it. M10-Y proves q-1 for permutation fixed sets and d+1 for affine bijections over F2^d, d>=2. Known propagation and Helly theory are comparators. Next investigate nonbijective relational interfaces, not more optimization of this bounded graph solver. See research/M10-Y.md.
 
+## Interface sufficiency and optimality (M10-Z)
+
+Distinguish flat original-coordinate projection arity from factorized local relation arity, hidden domain cardinality, total representation size and solver cost. In a finite group code on a fixed leaf tree, supported subgroups give exact coset states; vertex conditioning gives rectangles, and representative splices prove cardinality lower bounds even against arbitrary binary relations. Verify all boundary behaviors through a separate raw-table evaluator; check the rectangle cover and lower witness independently of the constructor. M10-Z recovers known graphical-code dimensions and refutes bounded flat arity at fixed treewidth and hidden alphabet. Do not extrapolate simultaneous quotient optimality to arbitrary relations without proof. See research/M10-Z.md; next test simultaneous local rectangle-cover minima outside group codes.
+
 ## Repository and review gate
 
 Use current main as the base. Review each focused PR, address material findings, verify the exact reviewed head passes relevant checks, and merge it. Close superseded PRs only after confirming ancestry in main. Keep downstream applications in experiments/ and immutable evidence in research/. CI success is not scientific promotion. Do not proceed on unresolved material reviews or failing checks.

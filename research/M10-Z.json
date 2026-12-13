@@ -1,0 +1,100 @@
+{
+  "question": "Can minimal hidden interface size be characterized exactly for finite group-code trees, and does bounded local arity/treewidth imply bounded flat boundary projection arity?",
+  "theory": "Finite group codes C<=G^n, arbitrary binary relations on a fixed tree with visible variables precisely at leaves; supported subgroups, cosets, rectangles, cyclic conservation and k-decomposability.",
+  "baseline": "Full-codeword clone as restricted representation, established Forney/Kashyap minimal tree realizations and vertex constraint complexity as strong expert, exact original-coordinate projection closure and direct code membership.",
+  "next_question": "Investigate whether independently minimum rectangle covers for non-group relations can be realized simultaneously on a fixed tree, against exact cover and network feasibility comparators; verify prior art before claiming novelty. No final M10-T/M11 promotion.",
+  "nodes": [
+    {
+      "id": "M10Z.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "For internal vertex v, H_v is the product of code subgroups supported in each component's leaf block; the quotient C/H_v represents inter-branch coupling.",
+      "evidence": [
+        "research/M10-Z.md",
+        "aletheia/interfaces.py"
+      ]
+    },
+    {
+      "id": "M10Z.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "On a fixed leaf tree with arbitrary binary edge relations, minimum hidden domain size at each internal vertex v of an exact finite group-code realization is |C|/product_{S in P_v}|C_S|; all minima are simultaneously attained by coset states and projected pairs. Rectangle-cover lower bound and edge splicing prove the statement, including nonabelian groups.",
+      "evidence": [
+        "research/M10-Z.md",
+        "tests/test_interfaces.py",
+        "https://arxiv.org/abs/0711.1383",
+        "https://arxiv.org/abs/1306.6264"
+      ]
+    },
+    {
+      "id": "M10Z.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "Cyclic sum-zero relation on n>=3 visible leaves has minimum flat original-coordinate projection arity n. A cubic tree realizes it with optimal maximum hidden domain q^2, while local arity is two and graph treewidth one; no uniform flat-arity bound follows from these local quantities even at q=2.",
+      "evidence": [
+        "research/M10-Z.md",
+        "tests/test_interfaces.py"
+      ]
+    },
+    {
+      "id": "M10Z.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "310 generated realization runs, 99,666 boundary tuple checks and 599,953 representative-pair checks agree, 183 strict maximum-domain reductions versus full-codeword clone. All 67 binary four-coordinate subgroups and 25 Z3,25 Z4,26 S3 codes (17 nonabelian) tested. Two local tests pass; original report SHA256 378ee10fc4e9dbd921e04f457ecf08e069788941c8268683ccd2711e2574b7c0.",
+      "evidence": [
+        "research/M10-Z-results.json",
+        "aletheia/interfaces.py",
+        "tests/test_interfaces.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10Z.D1"
+      ],
+      "conclusion": "M10Z.T1",
+      "assumptions": [
+        "Finite group code and fixed leaf tree; arbitrary binary edge relations; rectangle cover and edge-splicing proofs"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-Z.md"
+      ]
+    },
+    {
+      "premises": [
+        "M10Z.T1"
+      ],
+      "conclusion": "M10Z.X1",
+      "assumptions": [
+        "Cyclic sum-zero code, q>=2 and n>=3; flat projections on original coordinates"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-Z.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Optimal quotient interfaces",
+      "decision": "retain scoped constructive result and checker, known-code theory comparator not surpassed"
+    },
+    {
+      "candidate": "Local arity/treewidth implies bounded flat width",
+      "decision": "reject by sharp conservation family"
+    },
+    {
+      "candidate": "Continue optimizing group code trees",
+      "decision": "stop; investigate simultaneous rectangle-cover realization for arbitrary relations"
+    }
+  ],
+  "limitations": [
+    "Known linear-code realization formula and related group code theory; no exhaustive novelty audit.",
+    "Generated development cases, not independent external theorem families; mathematical definition and proof manually designed.",
+    "No general nonlinear-relation simultaneous optimality result; fixed tree and visible leaves required.",
+    "Exact finite verification and written proofs, not Lean or independent human/LLM review.",
+    "Explicit codeword enumeration, no runtime superiority."
+  ]
+}

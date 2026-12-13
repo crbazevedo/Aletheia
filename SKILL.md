@@ -105,6 +105,10 @@ Independent local minima need not be jointly attainable. For finite quartets, en
 
 For a fixed finite support family, distinguish its union-generated lattice's internal meet from ambient intersection. Distributivity is equivalent to every join-irreducible having a membership marker and to universal exact safe-rectangle composition with arbitrary locally exact opposite supports. A canonical incidence relation constructs a negative certificate for a nondistributive family. This does not imply that every particular pair of nondistributive families fails, nor characterize existence of jointly optimal covers. Compare with known finite-lattice and flat-semilattice theory; do not claim originality. See research/M11-B.md. Stop bounded Boolean support enumeration; investigate weighted sufficiency and substantive external transfer.
 
+## Weighted interface sufficiency (M11-C)
+
+Distinguish the algebra of values from their supports. For fixed A over a unital semiring, universal gluing of M=AP=QB into M=AHB is equivalent to AKA=A. Canonical M=B=A supplies a necessary adversarial control. Nonnegative entrywise retention and max-plus additive deficit quantify sharp worst-case guarantees by safe underapproximation of AKA. Verify exact primal/dual or residual bounds; do not transfer support-only exactness to weighted arithmetic, normalized probabilities or pair-specific optima. Triangular A_n has ordinary retention 1/n but is regular in Boolean/log-support max-plus. Compare against known regular matrices/residuation; see research/M11-C.md. Next seek genuine external mathematical consequences, not more toy enumeration.
+
 ## Repository and review gate
 
 Use current main as the base. Review each focused PR, address material findings, verify the exact reviewed head passes relevant checks, and merge it. Close superseded PRs only after confirming ancestry in main. Keep downstream applications in experiments/ and immutable evidence in research/. CI success is not scientific promotion. Do not proceed on unresolved material reviews or failing checks.

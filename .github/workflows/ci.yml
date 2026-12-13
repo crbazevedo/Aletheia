@@ -74,6 +74,9 @@ jobs:
           python -m aletheia.interfaces > reports/m10z.json
           echo '378ee10fc4e9dbd921e04f457ecf08e069788941c8268683ccd2711e2574b7c0  reports/m10z.json' | sha256sum -c -
           python -m aletheia record research/journal.json research/M10-Z.json
+          python -m aletheia.rectangle_gluing > reports/m11a.json
+          echo '4515dc24c0ef3424cc6d76a4d9786873e3ffaa968bd4a184877b2efec4c42fb1  reports/m11a.json' | sha256sum -c -
+          python -m aletheia record research/journal.json research/M11-A.json
           python -m aletheia verify research/journal.json
       - uses: actions/upload-artifact@v4
         with:

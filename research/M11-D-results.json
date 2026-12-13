@@ -1,0 +1,69 @@
+{
+  "no_signalling": {
+    "corruption_controls": 2,
+    "deterministic_strategies_checked": 16,
+    "forbidden_support_counts": [
+      1,
+      1,
+      3,
+      3,
+      1,
+      3,
+      1,
+      3,
+      3,
+      1,
+      3,
+      1,
+      3,
+      3,
+      1,
+      1
+    ],
+    "local_membership": true,
+    "pr_separator_value": -4,
+    "retention_exact": 0,
+    "separator_values": [
+      0,
+      0,
+      4,
+      4,
+      0,
+      4,
+      0,
+      4,
+      4,
+      0,
+      4,
+      0,
+      4,
+      4,
+      0,
+      0
+    ]
+  },
+  "triangular": {
+    "corruption_controls": 2,
+    "left_augmented_row": [
+      0,
+      1
+    ],
+    "local_membership": true,
+    "missing_pair_value": -1,
+    "retention_exact": "1/2 (upper bound written in report)",
+    "right_augmented_column": [
+      0,
+      1
+    ],
+    "twice_retained_matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  }
+}

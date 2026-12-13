@@ -42,7 +42,7 @@ flowchart TD
 
 ## Scientific status
 
-Verified bounded capabilities include coordinate discovery, hypothesis repair, invariant synthesis, abstract proof transport and target-free polyhedral separation. The five-variable separator calibration recovered known consequences, not original inequalities. General mathematical discovery superiority and original mathematics remain unestablished.
+Verified bounded capabilities include coordinate discovery, hypothesis repair, invariant synthesis, abstract proof transport, target-free polyhedral separation and certified local-to-joint obstructions. The five-variable separator calibration recovered known consequences, not original inequalities. General mathematical discovery superiority and original mathematics remain unestablished.
 
 Correctness is mandatory. Scientific benefit is evaluated through strength, unification, generativity, transfer, explanation, novelty and cost. See the [evaluation contract](research/SCIENTIFIC-CRITERIA.md) and [evidence index](research/README.md).
 

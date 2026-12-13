@@ -141,7 +141,7 @@ def run():
                 if a!=d and F(b-e,a-d)>1: cuts.add(F(b-e,a-d))
         cuts=sorted(cuts);intervals=[]
         for l,h in zip(cuts,cuts[1:]+[cuts[-1]+1]):
-            t=(l+h)/2; a,b=min(lines,key=lambda ab: t*ab[0]-ab[1])
+            t=(l+h)/2; a,b=min(lines,key=lambda ab: t*ab[0]-ab[1]);
             if not intervals or intervals[-1]['line']!=[a,b]:intervals.append({'R_from':str(l),'line':[a,b]})
         phases[name]=intervals
     return {'counts':dict(c),'named':report,'phases':phases,'seed':20261213,'versions':{'networkx':nx.__version__,'sympy':sp.__version__}}

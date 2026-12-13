@@ -35,3 +35,5 @@ M10-X: [binary gluing](M10-X.md), [plan](M10-X-plan.md), [record](M10-X.json), [
 M10-Z: [minimal group-code interfaces](M10-Z.md), [plan](M10-Z-plan.md), [record](M10-Z.json), [measurements](M10-Z-results.json). Append M10-Z after M10-Y. Sharp domain cardinalities and separation of flat arity from local treewidth; known graphical realization theory, no final promotion. Measurement JSON is not a round.
 
 M11-A: [binary plan](M11-A-plan.md), [expanded plan](M11-A2-plan.md), [proof, negative result and obstruction](M11-A.md), [round record](M11-A.json), [deterministic report](M11-A-results.json). Append M11-A after M10-Z. The result is a scoped development falsification plus a post-hoc sufficient-condition theorem, not final scientific promotion. Report JSON is not a round.
+
+M11-B: [universal compatibility theorem](M11-B.md), [plan](M11-B-plan.md), [record](M11-B.json), [deterministic report](M11-B-results.json). Append M11-B after M11-A. The report is not a round. Retain the scoped equivalence and constructive incidence obstruction; established lattice/semilattice theory remains the comparator, no final promotion.

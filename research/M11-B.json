@@ -1,0 +1,114 @@
+{
+  "question": "What intrinsic property of a fixed finite support family guarantees exact composition with every locally sufficient opposite interface?",
+  "theory": "Finite union-generated set lattices; arbitrary finite relation supports; join-irreducible markers; canonical incidence obstruction; known distributive semilattice and Boolean factorization theory.",
+  "baseline": "Local exactness alone, ambient intersection closure, exact safe-rectangle union, standard finite distributivity and Grätzer–Wehrung flat semilattice theorem.",
+  "next_question": "Investigate weighted sufficient interfaces across semirings and externally sourced distinct theorem families; compare with established factorization and sufficient-statistic theory. Avoid further toy support-family enumeration. No final promotion.",
+  "nodes": [
+    {
+      "id": "M11B.D1",
+      "kind": "structure",
+      "status": "proof_written",
+      "statement": "L_F is the finite union closure lattice of a fixed support family F; its internal meet is the greatest generated subset of ambient intersection. A marker p_J identifies containment of an irreducible J in any generated support by membership of p_J.",
+      "evidence": [
+        "research/M11-B.md",
+        "aletheia/interface_lattice.py"
+      ]
+    },
+    {
+      "id": "M11B.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For arbitrary finite set supports, L_F is distributive iff every join-irreducible has a marker iff for every finite opposite family G and locally exact relation T the maximal safe product union equals T. Testing the canonical incidence relation of F with opposite row-neighborhood supports suffices. A missing marker constructs an exact counterexample.",
+      "evidence": [
+        "research/M11-B.md",
+        "https://arxiv.org/abs/math/0501431",
+        "tests/test_interface_lattice.py"
+      ]
+    },
+    {
+      "id": "M11B.X1",
+      "kind": "counterexample",
+      "status": "proof_written",
+      "statement": "F={ab,bc} generates an internally distributive Boolean square but lacks ambient intersection ab intersect bc={b}; thus ambient meet closure is not necessary. F=G={ab,ac,bc} has locally exact canonical incidence matrix 110/101/011 but empty safe join.",
+      "evidence": [
+        "research/M11-B.md",
+        "tests/test_interface_lattice.py"
+      ]
+    },
+    {
+      "id": "M11B.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All 32906 support families on q=1..4 agree between marker verdict, lattice distributivity identity, canonical incidence check and certificate. 6726 distributive, 26180 nondistributive, 562 distributive but not ambient-meet-closed.",
+      "evidence": [
+        "research/M11-B-results.json",
+        "tests/test_interface_lattice.py"
+      ]
+    },
+    {
+      "id": "M11B.E2",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "All 1232381 locally exact 3x3 triples enumerated. 1120653 with at least one distributive side all glue; 4416 joint failures occur only among 111728 with both nondistributive; 107312 of those still glue. M11-A missing cells reproduced. Three local tests pass.",
+      "evidence": [
+        "research/M11-B-results.json",
+        "research/M11-B.md",
+        "tests/test_interface_lattice.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M11B.D1"
+      ],
+      "conclusion": "M11B.T1",
+      "assumptions": [
+        "Finite set support families; arbitrary finite opposite support family; local exactness of all rows and columns"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-B.md"
+      ]
+    },
+    {
+      "premises": [
+        "M11B.T1"
+      ],
+      "conclusion": "M11B.X1",
+      "assumptions": [
+        "Explicit three-element support examples"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-B.md",
+        "tests/test_interface_lattice.py"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Universal compatibility iff internal distributivity",
+      "decision": "retain exact scoped theorem and constructive positive/negative certificates; related to known semilattice theory, no originality claim"
+    },
+    {
+      "candidate": "Ambient intersection closure necessary",
+      "decision": "reject by overlapping distributive square"
+    },
+    {
+      "candidate": "Nondistributivity implies every chosen pair is incompatible",
+      "decision": "reject; 107312 locally exact triples with both nondistributive still glue"
+    },
+    {
+      "candidate": "Further bounded support enumeration",
+      "decision": "stop; seek weighted compositional sufficiency and meaningful external transfer"
+    }
+  ],
+  "limitations": [
+    "Known distributive-lattice and flat-semilattice precedents; exact concrete theorem not exhaustively audited for novelty.",
+    "Fixed arbitrary support families, not minimum-support existence or product-restricted opposite supports.",
+    "Generated development cases, not independent external theorem families.",
+    "Written proofs and exact finite checks, not Lean or independent human/LLM review.",
+    "No runtime superiority or autonomous invention claim."
+  ]
+}

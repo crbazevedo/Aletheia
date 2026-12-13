@@ -1,0 +1,122 @@
+{
+  "status": "development",
+  "source_blob": "fd201e6d988733a4266e811592c01a2eb12ca980",
+  "test_blob": "fb743dfa4ea52b586ec864b7f4d25b6e5c532263",
+  "original_report_sha256": "378ee10fc4e9dbd921e04f457ecf08e069788941c8268683ccd2711e2574b7c0",
+  "local_tests": {
+    "passed": 2,
+    "failed": 0,
+    "seconds": 1.27
+  },
+  "four_leaf_codes": [
+    {
+      "group": "Z2",
+      "codes": 67,
+      "nonabelian_codes": 0,
+      "realizations": 134,
+      "flat_width_histogram": {
+        "1": 16,
+        "2": 36,
+        "3": 14,
+        "4": 1
+      },
+      "star_max_domain": 8,
+      "cubic_max_domain": 4,
+      "strict_reductions": 84,
+      "boundary_checks": 2144,
+      "lower_bound_pairs": 377,
+      "edge_rows": 1534
+    },
+    {
+      "group": "Z3",
+      "codes": 25,
+      "nonabelian_codes": 0,
+      "realizations": 50,
+      "flat_width_histogram": {
+        "1": 5,
+        "2": 11,
+        "3": 7,
+        "4": 2
+      },
+      "star_max_domain": 27,
+      "cubic_max_domain": 9,
+      "strict_reductions": 22,
+      "boundary_checks": 4050,
+      "lower_bound_pairs": 1602,
+      "edge_rows": 1401
+    },
+    {
+      "group": "Z4",
+      "codes": 25,
+      "nonabelian_codes": 0,
+      "realizations": 50,
+      "flat_width_histogram": {
+        "2": 16,
+        "3": 8,
+        "4": 1
+      },
+      "star_max_domain": 16,
+      "cubic_max_domain": 16,
+      "strict_reductions": 29,
+      "boundary_checks": 12800,
+      "lower_bound_pairs": 1707,
+      "edge_rows": 1626
+    },
+    {
+      "group": "S3",
+      "codes": 26,
+      "nonabelian_codes": 17,
+      "realizations": 52,
+      "flat_width_histogram": {
+        "1": 5,
+        "2": 14,
+        "3": 7
+      },
+      "star_max_domain": 36,
+      "cubic_max_domain": 36,
+      "strict_reductions": 39,
+      "boundary_checks": 67392,
+      "lower_bound_pairs": 2415,
+      "edge_rows": 1806
+    }
+  ],
+  "conservation_n6": [
+    {
+      "q": 2,
+      "n": 6,
+      "flat_width": 6,
+      "star": 32,
+      "cubic": 4,
+      "star_rows": 192,
+      "cubic_rows": 48
+    },
+    {
+      "q": 3,
+      "n": 6,
+      "flat_width": 6,
+      "star": 243,
+      "cubic": 9,
+      "star_rows": 1458,
+      "cubic_rows": 135
+    },
+    {
+      "q": 4,
+      "n": 6,
+      "flat_width": 6,
+      "star": 1024,
+      "cubic": 16,
+      "star_rows": 6144,
+      "cubic_rows": 288
+    }
+  ],
+  "conservation_realizations": 24,
+  "totals": {
+    "realizations": 310,
+    "four_coordinate_codes": 143,
+    "boundary_checks": 99666,
+    "lower_bound_pairs": 599953,
+    "edge_rows": 17525,
+    "strict_reductions": 183
+  },
+  "controls": "passed"
+}

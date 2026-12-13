@@ -19,7 +19,7 @@ def triangular():
     assert contraction(f,M,f)==-1
     assert M==[[a-b for a,b in zip(r,s)] for r,s in zip(outer(x,x),outer(u,u))]
     # Explicit one-sided observation extension fails row/column membership.
-    fM=mm([f],M)[0]; Mf=mm(M,[[v] for v in f])
+    fM=mm([f],M)[0]; Mf=mm(M,[[v] for v in f]);
     assert not inside_tri(fM) and not inside_tri([r[0] for r in Mf])
     # At t=1/2, twice the nonnegative coupling has off-diagonal ones.
     H2=[[0,1],[1,0]]; N2=mm(mm(A,H2),B)

@@ -49,3 +49,5 @@ M11-D quantitative supplements: [asymmetric two-factor bound](M11-D-quantitative
 M11-E: [graph obstruction geometry](M11-E.md), [plan](M11-E-plan.md), [summary](M11-E-results-summary.json). Exact weighted neighborhood law, nested regimes, and counterexample to universal two-regime behavior. Research supplement; not a journal round.
 
 M11-F: [plan](M11-F-plan.md), [proofs and counterexample](M11-F.md), [summary](M11-F-results-summary.json), [reproduction](m11f_hyperedges.py). Refutes uniform-negative atom decomposition for higher-order tests; identifies common dual optimality criterion and exact homogeneous q-ary law. Development supplement, not a journal round or final promotion.
+
+M11-G: [plan](M11-G-plan.md), [fractional interaction and upper-image duality](M11-G.md), [summary](M11-G-results-summary.json), [reproduction](m11g_interaction_order.py). Sharp dimension bound and complete-graph hierarchy; strict fractional-versus-disjoint scenario grouping comparison. Development supplement, not a journal round or final promotion.

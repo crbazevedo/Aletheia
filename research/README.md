@@ -31,3 +31,5 @@ M10-V: [plan](M10-V-plan.md), [exact joint-extension separation and certificates
 M10-W: [harness v3](HARNESS.md), [plan](M10-W-plan.md), [calibration and negative results](M10-W.md), [round record](M10-W.json), [persistent controls](M10-W-controls.json). Append M10-W after M10-V; do not append controls as a round.
 
 M10-X: [binary gluing](M10-X.md), [plan](M10-X-plan.md), [record](M10-X.json), [CI](https://github.com/crbazevedo/Aletheia/actions/runs/49046642328). M10-Y: [sharp obstruction order](M10-Y.md), [plan](M10-Y-plan.md), [record](M10-Y.json), [measurements](M10-Y-results.json). Append M10-X then M10-Y after M10-W; the measurement JSON is not a round. Known graph propagation and Helly-based bounds, no final promotion. [Archived detailed README and reproduction commands](README-history-M10-W.md).
+
+M10-Z: [minimal group-code interfaces](M10-Z.md), [plan](M10-Z-plan.md), [record](M10-Z.json), [measurements](M10-Z-results.json). Append M10-Z after M10-Y. Sharp domain cardinalities and separation of flat arity from local treewidth; known graphical realization theory, no final promotion. Measurement JSON is not a round.

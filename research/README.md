@@ -43,3 +43,9 @@ M11-C: [plan](M11-C-plan.md), [weighted sufficiency and sharp retention](M11-C.m
 Strategic checkpoint: [scientific reorientation](SCIENTIFIC-REORIENTATION.md), including the exploratory distinction between intrinsic and representation-induced loss and exact paired-retention witnesses. Not a new journal round or promoted milestone.
 
 M11-D: [plan](M11-D-plan.md), [prior art, facet completion law and proofs](M11-D.md), [round record](M11-D.json), [results](M11-D-results.json), [reproduction script](m11d_completion.py). Append after M11-C. Finite polyhedral derived result, known generalized maximal tensor product and extreme-ray theory; no final promotion. The strategic checkpoint is not a separate journal round.
+
+M11-D quantitative supplements: [asymmetric two-factor bound](M11-D-quantitative-supplement.md), [multipartite bound and binary retraction](M11-D-multipartite.md). Written proofs and local exact certificates; no new journal round or promotion.
+
+M11-E: [graph obstruction geometry](M11-E.md), [plan](M11-E-plan.md), [summary](M11-E-results-summary.json). Exact weighted neighborhood law, nested regimes, and counterexample to universal two-regime behavior. Research supplement; not a journal round.
+
+M11-F: [plan](M11-F-plan.md), [proofs and counterexample](M11-F.md), [summary](M11-F-results-summary.json), [reproduction](m11f_hyperedges.py). Refutes uniform-negative atom decomposition for higher-order tests; identifies common dual optimality criterion and exact homogeneous q-ary law. Development supplement, not a journal round or final promotion.

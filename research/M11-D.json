@@ -1,0 +1,97 @@
+{
+  "question": "What is the exact qualitative and cardinality cost of completing local restricted tensor tests, and how is this distinguished from intrinsic non-simplicial obstruction?",
+  "theory": "Proper finite polyhedral cones, dual extreme rays, restricted-effect generalized maximal tensor products, product-test order k; finite exposed-facet separation.",
+  "baseline": "Janotta–Lal generalized maximal tensor product (2013 eq.41), one-unrestricted sufficient condition (2014 p.87), Aubrun et al. min/max theorem, known extremal product rays; exact raw product tests and subset enumeration.",
+  "next_question": "Quantify the magnitude rather than count of representation-induced violations in externally specified noisy models; compare existing restricted-effect GPT state descriptions, tensor norms and resource robustness; pivot if no headroom. No further finite count sweeps.",
+  "nodes": [
+    {
+      "id": "M11D.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For p nonzero proper polyhedral cones and restricted finitely generated spanning effect cones E_i, positivity on products with at most k unrestricted factors equals full maximal positivity iff the number u of strict restrictions is at most k. A missing product ray admits a tensor violating exactly its facet and satisfying all original tests.",
+      "evidence": [
+        "research/M11-D.md",
+        "https://arxiv.org/abs/1302.2632",
+        "https://arxiv.org/abs/1412.8524"
+      ]
+    },
+    {
+      "id": "M11D.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "With a_i present and b_i missing dual extreme rays, the exact number of missing full facets is the sum of coefficients of degree >k in product_i(a_i+b_i z). This equals minimum additional valid homogeneous global tests. Minimum added local effect rays equals sum of cheapest max(0,u-k) positive b_i.",
+      "evidence": [
+        "research/M11-D.md",
+        "research/m11d_completion.py"
+      ]
+    },
+    {
+      "id": "M11D.T3",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "Minimal primal tensor equals restricted R_k iff u<=k and at most one primal cone is nonsimplicial, by the known bipartite theorem, positive contraction and decomposition of simplex factors.",
+      "evidence": [
+        "research/M11-D.md",
+        "https://arxiv.org/abs/1911.09663"
+      ]
+    },
+    {
+      "id": "M11D.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "621 generated profiles, 289 strict, 5841 individual missing-facet witnesses, 597189 raw integer dot checks, 38005 repair subsets over 133 profiles; all checks and controls passed. Report SHA256 ba321af9dfba0b66b67035e988696d5d3e2afe51f9bd7244c92ecd67b2aa3dbb.",
+      "evidence": [
+        "research/M11-D-results.json",
+        "research/m11d_completion.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M11D.T1"
+      ],
+      "conclusion": "M11D.T2",
+      "assumptions": [
+        "Finite polyhedral product extreme rays and valid homogeneous added tests; independent unit-cost local effect rays"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-D.md"
+      ]
+    },
+    {
+      "premises": [
+        "M11D.T1"
+      ],
+      "conclusion": "M11D.T3",
+      "assumptions": [
+        "Established bipartite min/max theorem and positive contraction"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M11-D.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Universal sufficiency with multiple strict effect restrictions",
+      "decision": "reject by exact finite polyhedral converse"
+    },
+    {
+      "candidate": "Facet and observation completion law",
+      "decision": "retain scoped derived result; no novelty or final scientific promotion"
+    },
+    {
+      "candidate": "Continue enumerating small cone cases",
+      "decision": "stop; test meaningful quantitative external question or pivot"
+    }
+  ],
+  "limitations": [
+    "Known generalized maximal tensor product, min/max and extreme ray theory; targeted primary-source comparison, no complete prior-art audit.",
+    "Generated development profiles, not two independent external theorem families.",
+    "Effect-ray counts are not measurement settings, statistical costs or magnitude of loss.",
+    "Written proofs and exact local arithmetic, not Lean or independent researcher verification."
+  ]
+}

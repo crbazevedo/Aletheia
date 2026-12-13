@@ -19,7 +19,7 @@ At the user's direction after M10-S3, [SCIENTIFIC-CRITERIA.md](SCIENTIFIC-CRITER
 
 ## Current direction
 
-[M10-X](M10-X.md) transfers local-to-joint obstruction reasoning to binary constraint gluing. [M10-Y](M10-Y.md) generalizes to bijective graph transport and sharp fundamental-obligation order: q-1 for permutations, d+1 for affine maps on F2^d (d>=2). Exact finite tests and written proofs support the scoped bounds, not novelty or superiority over established propagation. Next: boundary tuples and exact relational gluing for nonbijective constraints; compare with known CSP, join-tree and Helly theory. Distinguish representation-dependent order from intrinsic compatibility. No final M10-T/M11 promotion.
+[M10-X](M10-X.md) transfers local-to-joint obstruction reasoning to binary constraint gluing. [M10-Y](M10-Y.md) generalizes to bijective graph transport and sharp fundamental-obligation order: q-1 for permutations, d+1 for affine maps on F2^d (d>=2). Exact finite tests and written proofs support the scoped bounds, not novelty or superiority over established propagation. [M10-Z](M10-Z.md) constructs simultaneously minimum hidden domains for finite group codes on a fixed leaf tree using supported-subgroup quotients and rectangle lower bounds; cyclic conservation gives unbounded flat projection arity despite binary constraints, treewidth one and fixed hidden domain q^2. Standard minimal graphical realizations remain the strong comparator. Next: arbitrary non-group relations, simultaneous attainability of independently minimum rectangle covers; test against exact cover/network feasibility and known theory, not further group-code optimization. No final M10-T/M11 promotion.
 
 ## Historical decisions (M10-R1 onward)
 

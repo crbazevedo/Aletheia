@@ -1,0 +1,71 @@
+{
+  "question": "How does the geometry of a finite label space control the minimum number of simultaneous fundamental cycle obligations needed to certify incompatibility?",
+  "theory": "Finite simple graphs with bijective edge maps, rooted spanning trees, fixed-point families of symmetric and affine permutation groups over F2, Helly numbers.",
+  "baseline": "Established exact propagation for satisfiable unique games, direct exhaustive assignment/intersection, individual and pairwise fundamental cycle tests, general q-state set-system bound.",
+  "next_question": "Investigate boundary tuples and exact relational gluing for nonbijective constraints, with established join-tree/CSP theory as strongest comparator; distinguish representation-dependent obstruction order from intrinsic compatibility. No final M10-T/M11 promotion.",
+  "nodes": [
+    {
+      "id": "M10Y.T1",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "For a connected finite graph with bijective edge maps, rooted tree transports P_v give a global solution iff the fixed sets of all fundamental cycle maps P_v^{-1}p_uv P_u intersect. Components separate. Replayed closed walks with empty common fixed set certify incompatibility.",
+      "evidence": [
+        "research/M10-Y.md",
+        "aletheia/holonomy.py"
+      ]
+    },
+    {
+      "id": "M10Y.T2",
+      "kind": "theorem",
+      "status": "proof_written",
+      "statement": "The largest minimal empty fixed-set subfamily for S_q has size q-1 (q>=2); private witnesses give the upper bound, star transpositions attain it. For affine bijections of F2^d, d>=2, the sharp bound is d+1 by affine dimension descent and minimally inconsistent hyperplanes realized as fixed sets.",
+      "evidence": [
+        "research/M10-Y.md#sharp-bounds-written-proofs",
+        "tests/test_holonomy.py"
+      ]
+    },
+    {
+      "id": "M10Y.E1",
+      "kind": "evidence",
+      "status": "finite_tested",
+      "statement": "4132 exhaustive permutation fixed-set families, 256 seeded affine families, 14 sharp constructions and 256 random graph draws verified. Among 96 incompatible random graph draws, 21 require multiple fundamental obligations and one requires three. Two final local unit tests pass; report hash d3ef7de2d0b6b336e733cf1c250645472afae521661a3b079f24c3da0cd25dec.",
+      "evidence": [
+        "research/M10-Y-results.json",
+        "tests/test_holonomy.py",
+        "research/M10-Y.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "premises": [
+        "M10Y.T1"
+      ],
+      "conclusion": "M10Y.T2",
+      "assumptions": [
+        "Fixed fundamental obligations, all labels in common finite set; affine case F2 and d>=2; bouquet realizability"
+      ],
+      "status": "proof_written",
+      "evidence": [
+        "research/M10-Y.md"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "candidate": "Sharp fixed-set obstruction order",
+      "decision": "retain scoped development theorem and exact certificate instrument; no novelty or efficiency claim"
+    },
+    {
+      "candidate": "General relational gluing",
+      "decision": "next distinct mathematical question; not established by bijective pilot"
+    }
+  ],
+  "limitations": [
+    "Known graph propagation and Helly framework; no independent novelty review.",
+    "Affine maps are a specialization of permutations; not independent external theorem-family evaluation.",
+    "Cardinality minimum for selected tree obligations, not minimum edge core or arbitrary closed-walk basis.",
+    "Written proofs and finite exact checks, no Lean certification.",
+    "Sequential partner perspectives, not independent agents."
+  ]
+}

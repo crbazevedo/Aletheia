@@ -17,7 +17,11 @@ At the user's direction after M10-S3, [SCIENTIFIC-CRITERIA.md](SCIENTIFIC-CRITER
 - The core must be callable with a new corpus without application-specific target code. Domain adapters may specify the signature and admissible input facts, not embed the sought theorem or solution.
 - After a failed capability gate, perform root-cause analysis and one discriminating repair or alternative. After two consecutive failures of the same approach, reconsider the research direction rather than accumulate components. Do not execute the next milestone simply because the calendar or version changes.
 
-## Current decision (M10-R1)
+## Current direction
+
+[M10-X](M10-X.md) transfers local-to-joint obstruction reasoning to binary constraint gluing. Known signed-graph balance is the expert comparator. Next investigate richer relational constraints, not another five-variable inequality calibration.
+
+## Historical decisions (M10-R1 onward)
 
 [M10](M10.md) and [M10-R1](M10-R1.md) both failed the registered benefit gates. The guarded repair on 32 fresh Sum/Int tasks tied global ranking at 50/87 paid credits; expert dispatch solved all at 20/17. The preregistered feasibility diagnostic shows no attainable coverage or paid-credit gain at the observed ceiling and training floor. Retain both benchmarks and their negative evidence; stop optimizing fixed proof-plan order. No third scheduling variant.
 

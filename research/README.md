@@ -39,3 +39,5 @@ M11-A: [binary plan](M11-A-plan.md), [expanded plan](M11-A2-plan.md), [proof, ne
 M11-B: [universal compatibility theorem](M11-B.md), [plan](M11-B-plan.md), [record](M11-B.json), [deterministic report](M11-B-results.json). Append M11-B after M11-A. The report is not a round. Retain the scoped equivalence and constructive incidence obstruction; established lattice/semilattice theory remains the comparator, no final promotion.
 
 M11-C: [plan](M11-C-plan.md), [weighted sufficiency and sharp retention](M11-C.md), [round record](M11-C.json), [measurements](M11-C-results.json). Append after M11-B. Known semiring regularity, exact one-sided guarantees, no final promotion. Report JSON is not a round.
+
+Strategic checkpoint: [scientific reorientation](SCIENTIFIC-REORIENTATION.md), including the exploratory distinction between intrinsic and representation-induced loss and exact paired-retention witnesses. Not a new journal round or promoted milestone.

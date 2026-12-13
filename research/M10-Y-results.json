@@ -1,0 +1,169 @@
+{
+  "permutation_families": [
+    {
+      "q": 2,
+      "distinct_fixed_sets": 2,
+      "families": 4,
+      "minimum_order": {
+        "1": 2,
+        "feasible": 2
+      }
+    },
+    {
+      "q": 3,
+      "distinct_fixed_sets": 5,
+      "families": 32,
+      "minimum_order": {
+        "1": 16,
+        "2": 8,
+        "feasible": 8
+      }
+    },
+    {
+      "q": 4,
+      "distinct_fixed_sets": 12,
+      "families": 4096,
+      "minimum_order": {
+        "1": 2048,
+        "2": 1930,
+        "3": 8,
+        "feasible": 110
+      }
+    }
+  ],
+  "affine_families": [
+    {
+      "dimension": 2,
+      "maps": 24,
+      "distinct_fixed_sets": 12,
+      "families": 128,
+      "minimum_order": {
+        "1": 54,
+        "2": 48,
+        "feasible": 26
+      }
+    },
+    {
+      "dimension": 3,
+      "maps": 1344,
+      "distinct_fixed_sets": 52,
+      "families": 128,
+      "minimum_order": {
+        "1": 8,
+        "2": 86,
+        "3": 2,
+        "feasible": 32
+      }
+    }
+  ],
+  "sharp_examples": [
+    {
+      "family": "permutation",
+      "parameter": 2,
+      "labels": 2,
+      "minimum_order": 1
+    },
+    {
+      "family": "permutation",
+      "parameter": 3,
+      "labels": 3,
+      "minimum_order": 2
+    },
+    {
+      "family": "permutation",
+      "parameter": 4,
+      "labels": 4,
+      "minimum_order": 3
+    },
+    {
+      "family": "permutation",
+      "parameter": 5,
+      "labels": 5,
+      "minimum_order": 4
+    },
+    {
+      "family": "permutation",
+      "parameter": 6,
+      "labels": 6,
+      "minimum_order": 5
+    },
+    {
+      "family": "permutation",
+      "parameter": 7,
+      "labels": 7,
+      "minimum_order": 6
+    },
+    {
+      "family": "permutation",
+      "parameter": 8,
+      "labels": 8,
+      "minimum_order": 7
+    },
+    {
+      "family": "permutation",
+      "parameter": 9,
+      "labels": 9,
+      "minimum_order": 8
+    },
+    {
+      "family": "permutation",
+      "parameter": 10,
+      "labels": 10,
+      "minimum_order": 9
+    },
+    {
+      "family": "affine",
+      "parameter": 2,
+      "labels": 4,
+      "minimum_order": 3
+    },
+    {
+      "family": "affine",
+      "parameter": 3,
+      "labels": 8,
+      "minimum_order": 4
+    },
+    {
+      "family": "affine",
+      "parameter": 4,
+      "labels": 16,
+      "minimum_order": 5
+    },
+    {
+      "family": "affine",
+      "parameter": 5,
+      "labels": 32,
+      "minimum_order": 6
+    },
+    {
+      "family": "affine",
+      "parameter": 6,
+      "labels": 64,
+      "minimum_order": 7
+    }
+  ],
+  "random_graphs": [
+    {
+      "q": 3,
+      "graphs": 128,
+      "minimum_order": {
+        "1": 36,
+        "2": 9,
+        "feasible": 83
+      }
+    },
+    {
+      "q": 4,
+      "graphs": 128,
+      "minimum_order": {
+        "1": 39,
+        "2": 11,
+        "3": 1,
+        "feasible": 77
+      }
+    }
+  ],
+  "corruption_controls": "passed",
+  "status": "development",
+  "original_report_sha256": "d3ef7de2d0b6b336e733cf1c250645472afae521661a3b079f24c3da0cd25dec"
+}
